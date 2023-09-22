@@ -1,3 +1,5 @@
+The ccmjs framework is automatically loaded as soon as a ccmjs-based web component is integrated into a webpage. It sets an object in the namespace [window.ccm](http://localhost:63342/framework/api_docs/ccm.html) that represents the loaded ccmjs framework version and defines the Custom Element <code>\<ccm-app></code>.
+
 Everything around _ccmjs_ is capsuled in the single global namespace <code>window.ccm</code>.
 
 The namespace contains the latest version of _ccmjs_ that has been loaded so far within the webpage.
