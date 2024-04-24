@@ -1,4 +1,4 @@
-> content is up-to-date for *ccm.js* v27.5.0
+> content is up-to-date for `ccm.js` v27.5.0
 
 [[Click here for the German version.|Einstieg]]
 
