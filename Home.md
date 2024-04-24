@@ -1,8 +1,8 @@
-> content is up-to-date for *ccmjs* v27.5.0
+> content is up-to-date for *ccm.js* v27.5.0
 
 [[Click here for the German version.|Einstieg]]
 
-# Client-side Component Model (_ccmjs_)
+# Client-side Component Model (_ccm_)
 
 ## Basic Principle
 
@@ -36,7 +36,7 @@ Here is an example of embedding a quiz app:
 ## Differentiation
 
 [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on HTML and the extension of HTML elements.
-The _ccmjs_ web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
+The _ccm_ web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
 Unlike [Angular](https://angular.io/), [React](https://react.dev/) and [Vue.js](https://vuejs.org/), components can be subsequently embedded and combined in web pages at runtime.
 The embedding also works multiple times in the same website without conflict in different versions and configurations.
 
