@@ -91,4 +91,4 @@ Nutzung der `hello`-Komponente:
 </script>
 ```
 
-Im `<body>` der Webseite enthält dann `Hello Mika`.
+Der `<body>` der Webseite enthält dann `Hello Mika`.
