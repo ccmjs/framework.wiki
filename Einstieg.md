@@ -86,7 +86,7 @@ Nutzung der `hello`-Komponente:
 <script src="https://ccmjs.github.io/ccm/ccm.js"></script>
 <script>
   ccm.start( './ccm.hello.js', {
-    name: John"                   // gezieltes überschreiben von einzelnen Einträgen der Standardkonfiguration
+    name: John"                   // Überschreiben einzelner Einträge der Standardkonfiguration
   }, document.body );
 </script>
 ```
