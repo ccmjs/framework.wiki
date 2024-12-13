@@ -21,11 +21,11 @@ Hier ein Beispiel für die Einbettung einer Quiz-App:
     feedback: true,
     questions: [
       {
-        "text": "Funktioniert dieses Beispiel?",
-        "input": "radio",
-        "answers": [
-          { "text": "Ja", "correct": true },
-          { "text": "Nein" }
+        text: "Funktioniert dieses Beispiel?",
+        input: "radio",
+        answers: [
+          {text: "Ja", correct: true},
+          {text: "Nein"}
         ]
       }
     ]
