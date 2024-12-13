@@ -40,7 +40,7 @@ Bei der _ccm_-Webtechnologie liegt der Fokus auf [JavaScript](https://de.wikiped
 Anders als bei [Angular](https://angular.io/), [React](https://react.dev/) und [Vue.js](https://vuejs.org/) können Komponenten nachträglich zur Laufzeit in Webseiten eingebettet und kombiniert werden.
 Die Einbettung funktioniert auch mehrfach in der selben Webseite konfliktfrei in unterschiedlichen Versionen und Konfigurationen.
 
-## Aufbau einer Webkomponente
+## Aufbau einer Komponente
 
 Eine *ccm*-Webkomponente ist eine Datei, deren Name mit `ccm.` startet, gefolgt vom eindeutigen Namen der Komponente und mit `.js` endet. Beispiel: `ccm.quiz.js`.
 
