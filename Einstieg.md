@@ -85,11 +85,13 @@ Nutzung der `hello`-Komponente:
 <body>
 <script src="https://ccmjs.github.io/ccm/ccm.js"></script>
 <script>
-  ccm.start( './ccm.hello.js', {
-    name: John"                   // Überschreiben einzelner Einträge der Standardkonfiguration
-  }, document.body );
+  ccm.start("./ccm.hello.js", {
+    name: "Mika"                 // überschreibt `World` in der Standardkonfiguration
+  }, document.body);
 </script>
 ```
+
+Das Ergebnis im `<body>` ist dann `Hello Mika`.
 
 ## Abhängigkeiten
 
