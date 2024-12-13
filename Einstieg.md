@@ -102,7 +102,7 @@ Der `<body>` der Webseite enthält dann `Hello Mika`.
 
 Zusätzlich bietet *ccm* noch unter `ccm.helper` nützliche [[Hilfsfunktionen]] für Komponentenentwickler an.
 
-## Einbindung von Ressources
+## Einbindung von Ressourcen
 
 Über die `config` einer Komponente können weitere abhängige Ressourcen dynamisch zur Laufzeit eingebunden werden.
 Abhängigkeiten zu anderen Ressourcen werden als Array in der Form `[functionName, ...params]` angegeben. Beispiele:
