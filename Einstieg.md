@@ -92,17 +92,3 @@ Nutzung der `hello`-Komponente:
 ```
 
 Im `<body>` der Webseite steht dann `Hello Mika`.
-
-## Abhängigkeiten
-
-Alle abhängigen Ressourcen wie [HTML](https://de.wikipedia.org/wiki/Hypertext_Markup_Language)-Templates und [CSS](https://de.wikipedia.org/wiki/Cascading_Style_Sheets) sind über die Konfiguration ohne Codeänderung austauschbar.
-
-Hier ein Beispiel für den Austausch des HTML-Templates und des CSS:
-
-```js
-ccm.start( 'https://ccmjs.github.io/akless-components/quiz/ccm.quiz.js', {
-  css: [ 'ccm.load', 'https://ccmjs.github.io/akless-components/quiz/resources/weblysleek-v2.css' ],
-  html: [ 'ccm.load', 'https://ccmjs.github.io/akless-components/quiz/resources/templates-v3.html' ],
-  // ...
-}, document.body );
-```
