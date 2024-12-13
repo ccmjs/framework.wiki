@@ -109,12 +109,12 @@ Abhängigkeiten zu anderen Ressourcen werden als Array in der Form `[functionNam
 
 ```js
 const config = {
-  html: ["ccm.load", "./templates.html"],                      // HTML-Templates
-  css: ["ccm.load", "./styles.css"],                           // CSS
-  store: ["ccm.store", {name:"mycollection1"}],                // Datenspeicher
-  dataset: ["ccm.get", {name:"mycollection2"}, "mykey"],       // einzelner Datensatz
-  app: ["ccm.start", "./ccm.component.js", {/*config*/}],      // App
-  inst: ["ccm.instance", "./ccm.component.js", {/*config*/}],  // Instanz aus einer Komponente
-  comp: ["ccm.component", "./ccm.component.js", {/*config*/}]  // Komponentenobjekt
+  html: ["ccm.load", "./templates.html"],                       // HTML-Templates
+  css: ["ccm.load", "./styles.css"],                            // CSS
+  store: ["ccm.store", {name:"mycollection1"}],                 // Datenspeicher
+  dataset: ["ccm.get", {name:"mycollection2"}, "mykey"],        // einzelner Datensatz
+  comp: ["ccm.component", "./ccm.component.js", {/*config*/}],  // Komponentenobjekt
+  inst: ["ccm.instance", "./ccm.component.js", {/*config*/}],   // Instanz aus einer Komponente
+  app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // gestartete Instanz aus einer Komponente
 };
 ```
