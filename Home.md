@@ -112,8 +112,8 @@ Dependencies to other resources are specified as an array in the form `[function
 const config = {
   html: ["ccm.load", "./templates.html"],                       // HTML templates
   css: ["ccm.load", "./styles.css"],                            // CSS
-  store: ["ccm.store", {name:"mycollection1"}],                 // datastore
-  dataset: ["ccm.get", {name:"mycollection2"}, "mykey"],        // single dataset
+  store: ["ccm.store", {name: "mycollection1"}],                // datastore
+  dataset: ["ccm.get", {name: "mycollection2"}, "mykey"],       // single dataset
   comp: ["ccm.component", "./ccm.component.js", {/*config*/}],  // component object
   inst: ["ccm.instance", "./ccm.component.js", {/*config*/}],   // instance from a component
   app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // directly started instance
