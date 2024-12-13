@@ -21,11 +21,11 @@ Here is an example of embedding a quiz app:
     feedback: true,
     questions: [
       {
-        "text": "Does this example work?",
-        "input": "radio",
-        "answers": [
-          { "text": "Yes", "correct": true },
-          { "text": "No" }
+        text: "Does this example work?",
+        input: "radio",
+        answers: [
+          {text: "Yes", correct: true},
+          {text: "No"}
         ]
       }
     ]
