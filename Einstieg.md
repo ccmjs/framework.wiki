@@ -111,8 +111,8 @@ Abhängigkeiten zu anderen Ressourcen werden als Array in der Form `[functionNam
 const config = {
   html: ["ccm.load", "./templates.html"],                       // HTML-Templates
   css: ["ccm.load", "./styles.css"],                            // CSS
-  store: ["ccm.store", {name: "mycollection1"}],                // Datenspeicher
-  dataset: ["ccm.get", {name: "mycollection2"}, "mykey"],       // einzelner Datensatz
+  store: ["ccm.store", {name: "mycollection"}],                 // Datenspeicher
+  dataset: ["ccm.get", {name: "mycollection"}, "mykey"],        // einzelner Datensatz
   comp: ["ccm.component", "./ccm.component.js", {/*config*/}],  // Komponentenobjekt
   inst: ["ccm.instance", "./ccm.component.js", {/*config*/}],   // Instanz aus einer Komponente
   app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // direkt gestartete Instanz
