@@ -96,9 +96,11 @@ Der `<body>` der Webseite enthält dann `Hello Mika`.
 ## Services
 
 *ccm* bietet folgende Services an:
-* Einbettung von Komponenten: `ccm.start()`, `ccm.component()`, `ccm.instance()`
+* [[Einbettung von Komponenten]]: `ccm.start()`, `ccm.component()`, `ccm.instance()`
 * [[Laden von Ressourcen]]: `ccm.load()`
-* Datenhaltung: `ccm.store()`, `ccm.get()`
+* [[Datenhaltung]]: `ccm.store()`, `ccm.get()`
+
+Zusätzlich bietet *ccm* noch unter `ccm.helper` nützliche Hilfsfunktionen für Komponentenentwickler an.
 
 ## Einbindung weiterer Ressources
 
