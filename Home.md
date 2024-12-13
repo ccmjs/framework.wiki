@@ -106,7 +106,7 @@ In addition, *ccm* also offers useful [[helper functions]] for component develop
 ## Integration of Resources
 
 Additional dependent resources can be dynamically integrated at runtime via the `config` of a component.
-Dependencies to other resources are specified as an array in the form `[functionName, ...params]`. Examples:
+Dependencies to other resources are specified as an array in the form of `[functionName, ...params]`. Examples:
 
 ```js
 const config = {
