@@ -40,16 +40,55 @@ The _ccm_ web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/J
 Unlike [Angular](https://angular.io/), [React](https://react.dev/) and [Vue.js](https://vuejs.org/), components can be subsequently embedded and combined in web pages at runtime.
 The embedding also works multiple times in the same website without conflict in different versions and configurations.
 
-## Dependencies
+## Aufbau einer Komponente
 
-All dependent resources like [HTML](https://en.wikipedia.org/wiki/Hypertext_Markup_Language) templates and [CSS](https://en.wikipedia.org/wiki/Cascading_Style_Sheets) are interchangeable via configuration without any code change.
+A *ccm* web component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.js`. Example: `ccm.quiz.js`.
 
-Here is an example of replacing the HTML template and the CSS:
+The content of a component has the following structure:
 
 ```js
-ccm.start( 'https://ccmjs.github.io/akless-components/quiz/ccm.quiz.js', {
-  css: [ 'ccm.load', 'https://ccmjs.github.io/akless-components/quiz/resources/weblysleek-v2.css' ],
-  html: [ 'ccm.load', 'https://ccmjs.github.io/akless-components/quiz/resources/templates-v3.html' ],
-  // ...
-}, document.body );
+ccm.files["ccm.quiz.js"] = {
+  name: "quiz",                               // unique name
+  ccm: "https://ccmjs.github.io/ccm/ccm.js",  // URL to ccm.js
+  config: {/*...*/},                          // enthält die Standardkonfiguration
+  Instance: function () {
+    this.start = async () => {/*...*/};       // contains the default configuration
+  }
+};
 ```
+
+Within the `start()` the website area to be designed can be accessed with `this.element`.
+Every entry in the `config` can be accessed via `this`.
+
+Complete example of a `hello` component:
+
+```js
+ccm.files["ccm.hello.js"] = {
+  name: "hello",
+  ccm: "https://ccmjs.github.io/ccm/ccm.js",
+  config: {
+    name: "World"
+  },
+  Instance: function () {
+    this.start = async () => {
+      this.element.innerHTML = "Hello " + this.name;
+    };
+  }
+};
+```
+
+Usage of the `hello` component:
+
+```html
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<body>
+<script src="https://ccmjs.github.io/ccm/ccm.js"></script>
+<script>
+  ccm.start("./ccm.hello.js", {
+    name: "Mika"                 // overrides "World" in the default configuration
+  }, document.body);
+</script>
+```
+
+The `<body>` of the website then contains `Hello Mika`.
