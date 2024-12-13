@@ -59,6 +59,7 @@ ccm.files["ccm.quiz.js"] = {
 
 Within the `start()` the website area to be designed can be accessed with `this.element`.
 Every entry in the `config` can be accessed via `this`.
+
 Example of a `hello` component:
 
 ```js
