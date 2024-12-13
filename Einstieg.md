@@ -4,8 +4,6 @@
 
 # Client-side Component Model (*ccm*)
 
-*ccm* steht für **C**lientside **C**omponent **M**odel, also ein clientseitiges Komponentenmodell.
-
 ## Grundprinzip
 
 Mit dem JavaScript-Befehl `ccm.start(component, config, element)` kann eine Komponente (`component`) mit einer konkreten Konfiguration (`config`) in einen Webseitenbereich (`element`) eingebettet werden. Die von der Komponente realisierte App wird dann mit dieser Konfiguration im Webseitenbereich angezeigt.
