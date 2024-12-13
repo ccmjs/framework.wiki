@@ -40,6 +40,24 @@ Bei der _ccm_-Webtechnologie liegt der Fokus auf [JavaScript](https://de.wikiped
 Anders als bei [Angular](https://angular.io/), [React](https://react.dev/) und [Vue.js](https://vuejs.org/) können Komponenten nachträglich zur Laufzeit in Webseiten eingebettet und kombiniert werden.
 Die Einbettung funktioniert auch mehrfach in der selben Webseite konfliktfrei in unterschiedlichen Versionen und Konfigurationen.
 
+## Aufbau einer Webkomponente
+
+Eine *ccm*-Webkomponente ist eine Datei, deren Name mit `ccm.` startet, gefolgt vom eindeutigen Namen der Komponente und mit `.js` endet. Beispiel: `ccm.quiz.js`.
+
+Der Inhalt einer Komponente hat folgende Struktur:
+
+```js
+ccm.files["ccm.quiz.js"] = {
+  name: "quiz",                               // Eindeutiger Name
+  ccm: "https://ccmjs.github.io/ccm/ccm.js",  // URL zur ccm.js
+  config: {/*...*/},                          // enthält die Standardkonfiguration
+  Instance: function () {
+    /** wird beim Starten aufgerufen */
+    this.start = async () => {/*...*/};       // hier wird der eigene Webseitenbereich gestaltet
+  }
+};
+```
+
 ## Abhängigkeiten
 
 Alle abhängigen Ressourcen wie [HTML](https://de.wikipedia.org/wiki/Hypertext_Markup_Language)-Templates und [CSS](https://de.wikipedia.org/wiki/Cascading_Style_Sheets) sind über die Konfiguration ohne Codeänderung austauschbar.
