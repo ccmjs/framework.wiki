@@ -52,9 +52,43 @@ ccm.files["ccm.quiz.js"] = {
   ccm: "https://ccmjs.github.io/ccm/ccm.js",  // URL zur ccm.js
   config: {/*...*/},                          // enthält die Standardkonfiguration
   Instance: function () {
-    this.start = async () => {/*...*/};       // hier wird der eigene Webseitenbereich gestaltet
+    this.start = async () => {/*...*/};       // hier wird der Webseitenbereich der Komponente gestaltet
   }
 };
+```
+
+Innerhalb der `start()` kann mit `this.element` auf den zu gestaltenden Webseitenbereich zugegriffen werden.
+Jeder Eintrag in der `config` ist über `this` erreichbar.
+
+Vollständiges Beispiel einer `hello`-Komponente:
+
+```js
+ccm.files["ccm.hello.js"] = {
+  name: "hello",
+  ccm: "https://ccmjs.github.io/ccm/ccm.js",
+  config: {
+    name: "World"
+  },
+  Instance: function () {
+    this.start = async () => {
+      this.element.innerHTML = "Hello " + this.name;
+    };
+  }
+};
+```
+
+Nutzung der `hello`-Komponente:
+
+```html
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<body>
+<script src="https://ccmjs.github.io/ccm/ccm.js"></script>
+<script>
+  ccm.start( './ccm.hello.js', {
+    name: John"                   // gezieltes überschreiben von einzelnen Einträgen der Standardkonfiguration
+  }, document.body );
+</script>
 ```
 
 ## Abhängigkeiten
