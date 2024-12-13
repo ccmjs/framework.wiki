@@ -104,8 +104,8 @@ Zusätzlich bietet *ccm* noch unter `ccm.helper` nützliche [[Hilfsfunktionen]] 
 
 ## Einbindung von Ressources
 
-Über die `config` einer Komponente können weitere Ressourcen dynamisch zur Laufzeit eingebunden werden.
-Abhängigkeiten zu anderen Ressourcen werden als Array der Form `[functionName, ...params]` angegeben.
+Über die `config` einer Komponente können weitere abhängige Ressourcen dynamisch zur Laufzeit eingebunden werden.
+Abhängigkeiten zu anderen Ressourcen werden als Array in der Form `[functionName, ...params]` angegeben.
 Bei der Einbettung werden diese Abhängigkeiten dann dynamisch zur Laufzeit aufgelöst.
 
 Beispiele für Abhängigkeiten:
