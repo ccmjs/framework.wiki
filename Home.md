@@ -63,7 +63,6 @@ Every entry in the `config` can be accessed via `this`.
 Example of a `hello` component:
 
 ```js
-// ccm.hello.js
 ccm.files["ccm.hello.js"] = {
   name: "hello",
   ccm: "https://ccmjs.github.io/ccm/ccm.js",
