@@ -86,12 +86,12 @@ Nutzung der `hello`-Komponente:
 <script src="https://ccmjs.github.io/ccm/ccm.js"></script>
 <script>
   ccm.start("./ccm.hello.js", {
-    name: "Mika"                 // überschreibt `World` in der Standardkonfiguration
+    name: "Mika"                 // überschreibt "World" in der Standardkonfiguration
   }, document.body);
 </script>
 ```
 
-Das Ergebnis im `<body>` ist dann `Hello Mika`.
+Im `<body>` der Webseite steht dann `Hello Mika`.
 
 ## Abhängigkeiten
 
