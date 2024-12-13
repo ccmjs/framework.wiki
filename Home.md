@@ -92,3 +92,30 @@ Usage of the `hello` component:
 ```
 
 The `<body>` of the website then contains `Hello Mika`.
+
+## Services
+
+*ccm* offers the following services:
+
+* [[Embedding Components]]: `ccm.start()`, `ccm.component()`, `ccm.instance()`
+* [[Loading Resources]]: `ccm.load()`
+* [[Data Management]]: `ccm.store()`, `ccm.get()`
+
+In addition, *ccm* also offers useful [[helper functions]] for component developers under `ccm.helper`.
+
+## Integration of Resources
+
+Additional dependent resources can be dynamically integrated at runtime via the `config` of a component.
+Dependencies to other resources are specified as an array in the form `[functionName, ...params]`. Examples:
+
+```js
+const config = {
+  html: ["ccm.load", "./templates.html"],                       // HTML templates
+  css: ["ccm.load", "./styles.css"],                            // CSS
+  store: ["ccm.store", {name:"mycollection1"}],                 // datastore
+  dataset: ["ccm.get", {name:"mycollection2"}, "mykey"],        // single dataset
+  comp: ["ccm.component", "./ccm.component.js", {/*config*/}],  // component object
+  inst: ["ccm.instance", "./ccm.component.js", {/*config*/}],   // instance from a component
+  app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // directly started instance
+};
+```
