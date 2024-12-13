@@ -40,7 +40,7 @@ The _ccm_ web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/J
 Unlike [Angular](https://angular.io/), [React](https://react.dev/) and [Vue.js](https://vuejs.org/), components can be subsequently embedded and combined in web pages at runtime.
 The embedding also works multiple times in the same website without conflict in different versions and configurations.
 
-## Aufbau einer Komponente
+## Structure of a Component
 
 A *ccm* web component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.js`. Example: `ccm.quiz.js`.
 
