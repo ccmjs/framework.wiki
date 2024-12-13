@@ -50,9 +50,9 @@ The content of a component has the following structure:
 ccm.files["ccm.quiz.js"] = {
   name: "quiz",                               // unique name
   ccm: "https://ccmjs.github.io/ccm/ccm.js",  // URL to ccm.js
-  config: {/*...*/},                          // enthält die Standardkonfiguration
+  config: {/*...*/},                          // contains the default configuration
   Instance: function () {
-    this.start = async () => {/*...*/};       // contains the default configuration
+    this.start = async () => {/*...*/};       // the website area of ​​the component is designed here
   }
 };
 ```
