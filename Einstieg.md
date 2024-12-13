@@ -100,7 +100,7 @@ Der `<body>` der Webseite enthält dann `Hello Mika`.
 * [[Laden von Ressourcen]]: `ccm.load()`
 * [[Datenhaltung]]: `ccm.store()`, `ccm.get()`
 
-Zusätzlich bietet *ccm* noch unter `ccm.helper` nützliche Hilfsfunktionen für Komponentenentwickler an.
+Zusätzlich bietet *ccm* noch unter `ccm.helper` nützliche [[Hilfsfunktionen]] für Komponentenentwickler an.
 
 ## Einbindung weiterer Ressources
 
