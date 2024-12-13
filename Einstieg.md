@@ -92,3 +92,23 @@ Nutzung der `hello`-Komponente:
 ```
 
 Der `<body>` der Webseite enthält dann `Hello Mika`.
+
+## Services
+
+*ccm* bietet folgende Services an:
+* Einbettung von Komponenten: `ccm.start()`, `ccm.component()`, `ccm.instance()`
+* [[Laden von Ressourcen]]: `ccm.load()`
+* Datenhaltung: `ccm.store()`, `ccm.get()`
+
+## Einbindung weiterer Ressources
+
+Alle abhängigen Ressourcen wie [HTML](https://de.wikipedia.org/wiki/Hypertext_Markup_Language)-Templates und [CSS](https://de.wikipedia.org/wiki/Cascading_Style_Sheets) sind über die Konfiguration ohne Codeänderung austauschbar.
+Abhängigkeiten werden dabei als Array angegeben
+
+Hier ein Beispiel für den Austausch des HTML-Templates und des CSS:
+
+ccm.start( 'https://ccmjs.github.io/akless-components/quiz/ccm.quiz.js', {
+  css: [ 'ccm.load', 'https://ccmjs.github.io/akless-components/quiz/resources/weblysleek-v2.css' ],
+  html: [ 'ccm.load', 'https://ccmjs.github.io/akless-components/quiz/resources/templates-v3.html' ],
+  // ...
+}, document.body );
