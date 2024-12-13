@@ -118,3 +118,6 @@ const config = {
   app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // direkt gestartete Instanz
 };
 ```
+
+ToDo: HTML-Templating
+ToDo: Versionierung
