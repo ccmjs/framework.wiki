@@ -60,7 +60,7 @@ ccm.files["ccm.quiz.js"] = {
 Innerhalb der `start()` kann mit `this.element` auf den zu gestaltenden Webseitenbereich zugegriffen werden.
 Jeder Eintrag in der `config` ist über `this` erreichbar.
 
-Vollständiges Beispiel einer `hello`-Komponente:
+Beispiel einer `hello`-Komponente:
 
 ```js
 ccm.files["ccm.hello.js"] = {
