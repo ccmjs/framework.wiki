@@ -2,7 +2,9 @@
 
 [[Klicke hier für die englische Version.|Home]]
 
-# Client-side Component Model (_ccm_)
+# Client-side Component Model (*ccm*)
+
+*ccm* steht für **C**lientside **C**omponent **M**odel, also ein clientseitiges Komponentenmodell.
 
 ## Grundprinzip
 
