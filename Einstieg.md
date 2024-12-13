@@ -108,13 +108,16 @@ Zusätzlich bietet *ccm* noch unter `ccm.helper` nützliche [[Hilfsfunktionen]] 
 Abhängigkeiten zu anderen Ressourcen werden als Array der Form `[functionName, ...params]` angegeben.
 Bei der Einbettung werden diese Abhängigkeiten dann dynamisch zur Laufzeit aufgelöst.
 
-Beispiele für Abhängigkeiten in einer `config`:
+Beispiele für Abhängigkeiten:
 
 ```js
 const config = {
-  html: ["ccm.load", "./templates.html"],                // HTML-Templates
-  css: ["ccm.load", "./styles.css"],                     // CSS
-  store: ["ccm.store", {name:"mycollection1"}],          // Datenspeicher
-  dataset: ["ccm.get", {name:"mycollection2"}, "mykey"]  // einzelner Datensatz
+  html: ["ccm.load", "./templates.html"],                 // HTML-Templates
+  css: ["ccm.load", "./styles.css"],                      // CSS
+  store: ["ccm.store", {name:"mycollection1"}],           // Datenspeicher
+  dataset: ["ccm.get", {name:"mycollection2"}, "mykey"],  // einzelner Datensatz
+  app: ["ccm.start", "./ccm.component.js", {/*config*/}],           // App
+  instance: ["ccm.instance", "./ccm.component.js", {/*config*/}],   // Instanz aus einer Komponente
+  component: ["ccm.component", "./ccm.component.js", {/*config*/}]  // Komponentenobjekt
 };
 ```
