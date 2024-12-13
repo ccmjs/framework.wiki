@@ -115,6 +115,6 @@ const config = {
   dataset: ["ccm.get", {name:"mycollection2"}, "mykey"],        // einzelner Datensatz
   comp: ["ccm.component", "./ccm.component.js", {/*config*/}],  // Komponentenobjekt
   inst: ["ccm.instance", "./ccm.component.js", {/*config*/}],   // Instanz aus einer Komponente
-  app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // gestartete Instanz aus einer Komponente
+  app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // direkt gestartete Instanz
 };
 ```
