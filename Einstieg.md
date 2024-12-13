@@ -17,7 +17,7 @@ Hier ein Beispiel für die Einbettung einer Quiz-App:
 <body>
 <script src="https://ccmjs.github.io/ccm/ccm.js"></script>
 <script>
-  ccm.start( 'https://ccmjs.github.io/akless-components/quiz/ccm.quiz.js', {
+  ccm.start("https://ccmjs.github.io/akless-components/quiz/ccm.quiz.js", {
     feedback: true,
     questions: [
       {
@@ -29,7 +29,7 @@ Hier ein Beispiel für die Einbettung einer Quiz-App:
         ]
       }
     ]
-  }, document.body );
+  }, document.body);
 </script>
 ```
 
