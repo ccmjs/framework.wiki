@@ -52,7 +52,6 @@ ccm.files["ccm.quiz.js"] = {
   ccm: "https://ccmjs.github.io/ccm/ccm.js",  // URL zur ccm.js
   config: {/*...*/},                          // enthält die Standardkonfiguration
   Instance: function () {
-    /** wird beim Starten aufgerufen */
     this.start = async () => {/*...*/};       // hier wird der eigene Webseitenbereich gestaltet
   }
 };
