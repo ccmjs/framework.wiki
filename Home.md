@@ -2,7 +2,9 @@
 
 [[Click here for the German version.|Einstieg]]
 
-# Client-side Component Model (_ccm_)
+# Client-side Component Model (CCM)
+
+The Client-side Component Model (CCM) defines a conceptual framework for developing modular and reusable web components. Such abstract components are referred to as CCM components. Our JavaScript reference implementation of this model, ccmjs, manages the lifecycle of components in the web browser and provides supporting utility functions to facilitate the practical development and execution of these components. For clarity, we refer to components implemented using the ccmjs framework as ccmjs components. In the following, unless stated otherwise, the term “component” is used as a shorthand for ccmjs components.
 
 ## Basic Principle
 
@@ -36,13 +38,13 @@ Here is an example of embedding a quiz app:
 ## Differentiation
 
 [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on HTML and the extension of HTML elements.
-The _ccm_ web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
+The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
 Unlike [Angular](https://angular.io/), [React](https://react.dev/) and [Vue.js](https://vuejs.org/), components can be subsequently embedded and combined in web pages at runtime.
 The embedding also works multiple times in the same website without conflict in different versions and configurations.
 
 ## Structure of a Component
 
-A *ccm* web component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.js`. Example: `ccm.quiz.js`.
+A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.js`. Example: `ccm.quiz.js`.
 
 The content of a component has the following structure:
 
@@ -101,7 +103,7 @@ The `<body>` of the website then contains `Hello Mika`.
 * [[Loading Resources]]: `ccm.load()`
 * [[Data Management]]: `ccm.store()`, `ccm.get()`
 
-In addition, *ccm* also offers useful [[helper functions]] for component developers under `ccm.helper`.
+In addition, CCM also offers useful [[helper functions]] for component developers under `ccm.helper`.
 
 ## Integration of Resources
 
