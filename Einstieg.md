@@ -38,13 +38,13 @@ Hier ein Beispiel für die Einbettung einer Quiz-App:
 ## Abgrenzung
 
 Bei [W3C-Webkomponenten](https://developer.mozilla.org/en-US/docs/Web/Web_Components) liegt der Fokus auf HTML und der Erweiterung von HTML-Elementen.
-Bei der _ccm_-Webtechnologie liegt der Fokus auf [JavaScript](https://de.wikipedia.org/wiki/JavaScript) und der Konfigurierbarkeit mittels [JSON](https://de.wikipedia.org/wiki/JavaScript_Object_Notation).
+Bei der CCM-Webtechnologie liegt der Fokus auf [JavaScript](https://de.wikipedia.org/wiki/JavaScript) und der Konfigurierbarkeit mittels [JSON](https://de.wikipedia.org/wiki/JavaScript_Object_Notation).
 Anders als bei [Angular](https://angular.io/), [React](https://react.dev/) und [Vue.js](https://vuejs.org/) können Komponenten nachträglich zur Laufzeit in Webseiten eingebettet und kombiniert werden.
 Die Einbettung funktioniert auch mehrfach in der selben Webseite konfliktfrei in unterschiedlichen Versionen und Konfigurationen.
 
 ## Aufbau einer Komponente
 
-Eine *ccm*-Webkomponente ist eine Datei, deren Name mit `ccm.` startet, gefolgt vom eindeutigen Namen der Komponente und mit `.js` endet. Beispiel: `ccm.quiz.js`.
+Eine Komponente ist eine Datei, deren Name mit `ccm.` startet, gefolgt vom eindeutigen Namen der Komponente und mit `.js` endet. Beispiel: `ccm.quiz.js`.
 
 Der Inhalt einer Komponente hat folgende Struktur:
 
@@ -102,7 +102,7 @@ Der `<body>` der Webseite enthält dann `Hello Mika`.
 * [[Laden von Ressourcen]]: `ccm.load()`
 * [[Datenhaltung]]: `ccm.store()`, `ccm.get()`
 
-Zusätzlich bietet *ccm* noch unter `ccm.helper` nützliche [[Hilfsfunktionen]] für Komponentenentwickler an.
+Zusätzlich bietet CCM noch unter `ccm.helper` nützliche [[Hilfsfunktionen]] für Komponentenentwickler an.
 
 ## Einbindung von Ressourcen
 
