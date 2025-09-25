@@ -121,3 +121,7 @@ const config = {
   app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // directly started instance
 };
 ```
+
+ToDo: HTML Templating
+
+ToDo: Versioning
