@@ -86,7 +86,7 @@ await ccm.load({url: "script.js", type: "module"});
 
 #### Configurable Properties
 
-Property | Relevant to     | Description
+Property | <span style="white-space: nowrap;">Relevant to</span>     | Description
 ---------|-----------------|------------
 url      |                 | Required. URL of the resource.
 type     |                 | Resource is loaded as `'css'`, `'data'`, `'html'`, `'image'`, `'js'`, `'module'` or `'xml'`. If not specified, the type is automatically recognized by the file extension. If the file extension is unknown, `'data'` is used by default.
