@@ -22,7 +22,7 @@ ccm.load( ...resources ) → Promise<any>
 
 ## Parameters
 
-* `...resources` — One or more resources to load (URL's or resource objects).<br>
+* `...resources` — One or more resources to load (URL’s or resource objects).<br>
 Resources may be individual entries or nested arrays to control parallel and sequential loading.
 
 ## Returns
@@ -48,17 +48,17 @@ With each deeper array level you switch between parallel and sequential loading:
 
 ```js
 ccm.load(
-  'hello.html',     // Array Level 0: Parallel
+  "hello.html",     // Array Level 0: Parallel
   [
-    'style.css',    // Array Level 1: Sequential
-    'image.png',
+    "style.css",    // Array Level 1: Sequential
+    "image.png",
     [
-      'data.json',  // Array Level 2: Parallel
-      'script.js'
+      "data.json",  // Array Level 2: Parallel
+      "script.js"
     ],
-    'logo.gif'
+    "logo.gif"
   ],
-  'picture.jpg'
+  "picture.jpg"
 );
 ```
 
@@ -89,7 +89,7 @@ ccm.load({ url: "script.js", type: "module" });
 Property | Description | Applies to resource types
 ---------|-------------|--------------------------
 url      | Required. URL of the resource. |
-type     | Explicit resource type: `'css'`, `'data'`, `'html'`, `'image'`, `'js'`, `'module'`, or `'xml'`. If omitted, the type is inferred from the file extension. If the extension is unknown, `'data'` is used. |
+type     | Explicit resource type: `"css"`, `"data"`, `"html"`, `"image"`, `"js"`, `"module"`, or `"xml"`. If omitted, the type is inferred from the file extension. If the extension is unknown, `"data"` is used. |
 context  | DOM context into which the resource will be loaded (default: `<head>`). | css, js
 attr     | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
 params   | HTTP GET/POST parameters to send. | data
@@ -102,11 +102,11 @@ To do so, pass the shadow root as the context property of the resource object.
 Example:
 
 ```js
-const host = document.createElement('div');
-const root = host.attachShadow({ mode: 'open' });
+const host = document.createElement("div");
+const root = host.attachShadow({ mode: "open" });
 
 ccm.load({
-  url: 'styles.css',
+  url: "styles.css",
   context: root      // the <link> element will be appended here
 });
 ```
