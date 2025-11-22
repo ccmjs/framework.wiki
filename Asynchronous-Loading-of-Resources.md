@@ -94,34 +94,6 @@ context  | Element | DOM context into which the resource will be loaded (default
 attr     | object  | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
 params   | object  | HTTP GET/POST parameters to send. | data
 
-# Shadow DOM Support
-
-`ccm.load()` can load resources directly into a [Shadow DOM](https://en.wikipedia.org/wiki/Web_Components#Shadow_DOM).
-To do so, pass the _shadow root_ as the `context` property of the resource object.
-
-Example:
-
-```js
-const host = document.createElement('div');
-const root = host.attachShadow({ mode: 'open' });
-
-ccm.load({
-  url: 'styles.css',
-  context: root      // the <link> element will be appended here
-});
-```
-
-If you pass a ccmjs instance as `context`, the resource is automatically loaded into its _shadow root_.
-
-```js
-const instance = await ccm.instance( 'ccm.quiz.js' );
-
-ccm.load({
-  url: 'styles.css',
-  context: instance
-});
-```
-
 # HTML Template Extraction (`<ccm-template>`)
 
 `ccm.load()` supports a special mechanism for loading HTML files that contain embedded templates.
@@ -148,6 +120,34 @@ const templates = await ccm.load('templates.html');
 
 console.log(templates.header);  // "<h1>Example Header</h1>"
 console.log(templates.footer);  // "<footer>...</footer>"
+```
+
+# Shadow DOM Support
+
+`ccm.load()` can load resources directly into a [Shadow DOM](https://en.wikipedia.org/wiki/Web_Components#Shadow_DOM).
+To do so, pass the _shadow root_ as the `context` property of the resource object.
+
+Example:
+
+```js
+const host = document.createElement('div');
+const root = host.attachShadow({ mode: 'open' });
+
+ccm.load({
+  url: 'styles.css',
+  context: root      // the <link> element will be appended here
+});
+```
+
+If you pass a ccmjs instance as `context`, the resource is automatically loaded into its _shadow root_.
+
+```js
+const instance = await ccm.instance( 'ccm.quiz.js' );
+
+ccm.load({
+  url: 'styles.css',
+  context: instance
+});
 ```
 
 # Loading Data
