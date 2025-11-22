@@ -92,7 +92,7 @@ url      |                 | Required. URL of the resource.
 type     |                 | Resource is loaded as `'css'`, `'data'`, `'html'`, `'image'`, `'js'`, `'module'` or `'xml'`.<br>If not specified, the type is automatically recognized by the file extension.<br>If the file extension is unknown, `'data'` is used by default.
 context  | css, js, module | Context in which the resource should be loaded (default is `<head>`).
 attr     | css, js, module | HTML attributes to be set for the HTML tag that loads the resource.
-import   | module          | Name of the exported property to be imported. Only relevant when loading an ES6 module. If not specified, all exported things of the module are imported.
+import   | module          | Name of the exported property to be imported. Only relevant when loading an ES6 module.<br>If not specified, all exported things of the module are imported.
 method   | data            | HTTP method to use (default is `'POST'`).
 params   | data            | HTTP parameters to send.
 headers  | data            | HTTP headers to be set.
