@@ -90,7 +90,7 @@ Property | Description | Applies to resource types
 ---------|-------------|--------------------------
 url      | Required. URL of the resource. | all
 type     | Explicit resource type: `'css'`, `'data'`, `'html'`, `'image'`, `'js'`, `'module'`, or `'xml'`. If omitted, the type is inferred from the file extension. If the extension is unknown, `'data'` is used. | all
-context  | Context in which the resource should be loaded (default is `<head>`). | css, js
+context  | DOM context into which the resource will be loaded (default: `<head>`). | css, js
 attr     | HTML attributes to be set for the HTML tag that loads the resource. | css, js
 params   | HTTP GET/POST parameters to send. | data
 
