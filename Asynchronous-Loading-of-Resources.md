@@ -97,7 +97,7 @@ params   | HTTP GET/POST parameters to send. | data
 # Shadow DOM Support
 
 `ccm.load()` can load resources directly into a [Shadow DOM](https://en.wikipedia.org/wiki/Web_Components#Shadow_DOM).
-To do so, pass the shadow root as the `context` property of the resource object.
+To do so, pass the _shadow root_ as the `context` property of the resource object.
 
 Example:
 
@@ -111,7 +111,7 @@ ccm.load({
 });
 ```
 
-If you pass a ccmjs instance as `context`, the resource will automatically be loaded into its Shadow DOM.
+If you pass a ccmjs instance as `context`, the resource is automatically loaded into its _shadow root_.
 
 ```js
 const instance = await ccm.instance( 'ccm.quiz.js' );
