@@ -98,7 +98,7 @@ The `<body>` of the website then contains `Hello Mika`.
 *ccm* offers the following services:
 
 * [[Embedding Components]]: `ccm.start()`, `ccm.component()`, `ccm.instance()`
-* [[Loading Resources]]: `ccm.load()`
+* [[Asynchronous Loading of Resources]]: `ccm.load()`
 * [[Data Management]]: `ccm.store()`, `ccm.get()`
 
 In addition, CCM also offers useful [[helper functions]] for component developers under `ccm.helper`.
