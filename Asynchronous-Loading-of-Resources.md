@@ -122,6 +122,34 @@ ccm.load({
 });
 ```
 
+# HTML Template Extraction (`<ccm-template>`)
+
+`ccm.load()` supports a special mechanism for loading HTML files that contain embedded templates.
+If a loaded HTML file contains one or more <ccm-template> tags, the content is automatically extracted and returned as a JavaScript object.
+
+This allows you to bundle multiple HTML templates inside a single file and reference them by key.
+
+Example:
+
+```html
+<ccm-template key="header">
+  <h1>Example Header</h1>
+</ccm-template>
+
+<ccm-template key="footer">
+  <footer>...</footer>
+</ccm-template>
+```
+
+When loading such a file, `ccm.load()` extracts the templates into an object:
+
+```js
+const templates = await ccm.load('templates.html');
+
+console.log(templates.header);  // "<h1>Example Header</h1>"
+console.log(templates.footer);  // "<footer>...</footer>"
+```
+
 # Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
