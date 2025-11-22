@@ -1,6 +1,4 @@
-> content is up-to-date for `ccm.js` v27.5.0
-
-[[Click here for the German version.|Einstieg]]
+> content is up-to-date for `ccm.js` v28.0.0
 
 # Client-side Component Model (CCM)
 
