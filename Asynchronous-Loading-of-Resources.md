@@ -111,7 +111,18 @@ ccm.load({
 });
 ```
 
-This makes `ccm.load()` fully compatible with Web Components, Shadow DOM encapsulation, and scoped styling.
+If you pass a ccmjs instance as `context`, the resource will automatically be loaded into its Shadow DOM.
+
+```js
+const instance = await ccm.instance( 'ccm.quiz.js' );
+
+ccm.load({
+  url: 'styles.css',
+  context: instance
+});
+```
+
+This makes CCM fully compatible with Web Components, Shadow DOM encapsulation, and scoped styling.
 
 # Loading Data
 
