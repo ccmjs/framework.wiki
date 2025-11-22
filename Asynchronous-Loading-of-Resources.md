@@ -150,6 +150,12 @@ ccm.load({
 });
 ```
 
+# Image Preloading
+
+`ccm.load()` can be used to preload image files such as .jpg, .gif, .png, .svg, and others.
+When an image URL is passed, the loader creates an invisible Image object, sets its `src`, and waits until the image is fully loaded (or fails).
+This ensures that the image is available in the browser cache before it is displayed by your component.
+
 # Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
