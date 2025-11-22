@@ -81,7 +81,7 @@ Instead of a string, an object can also be passed for a resource.
 #### Example
 
 ```js
-{ url: "script.js", type: "module" }
+await ccm.load({url: "script.js", type: "module"});
 ```
 
 #### Configurable Properties
