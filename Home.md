@@ -95,13 +95,13 @@ The `<body>` of the website then contains `Hello Mika`.
 
 ## Services
 
-*ccm* offers the following services:
+ccmjs offers the following services:
 
 * [[Embedding Components]]: `ccm.start()`, `ccm.component()`, `ccm.instance()`
 * [[Asynchronous Loading of Resources]]: `ccm.load()`
 * [[Data Management]]: `ccm.store()`, `ccm.get()`
 
-In addition, CCM also offers useful [[helper functions]] for component developers under `ccm.helper`.
+In addition, ccmjs also offers useful [[helper functions]] for component developers under `ccm.helper`.
 
 ## Integration of Resources
 
