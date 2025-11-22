@@ -81,7 +81,7 @@ Instead of a string, a resource may also be passed as an object.
 Example:
 
 ```js
-await ccm.load({ url: "script.js", type: "module" });
+ccm.load({ url: "script.js", type: "module" });
 ```
 
 ## Configurable Properties
@@ -105,7 +105,7 @@ Example:
 const host = document.createElement('div');
 const root = host.attachShadow({ mode: 'open' });
 
-await ccm.load({
+ccm.load({
   url: 'styles.css',
   context: root      // the <link> element will be appended here
 });
