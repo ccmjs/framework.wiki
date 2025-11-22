@@ -98,6 +98,22 @@ params   | HTTP GET/POST parameters to send. | data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
 
+Example transformation:
+
+```js
+ccm.load({ url: "data.json", params: { name: "Mika" }, method: "POST", headers: {...} });
+```
+
+becomes:
+
+```js
+fetch("data.json", {
+  method: "POST",
+  body: '{"name":"Mika"}',
+  headers: {...}
+});
+```
+
 ### Differentiation
 
 Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
