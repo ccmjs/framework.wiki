@@ -94,6 +94,25 @@ context  | DOM context into which the resource will be loaded (default: `<head>`
 attr     | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
 params   | HTTP GET/POST parameters to send. | data
 
+# Shadow DOM Support
+
+`ccm.load()` can load resources directly into a [Shadow DOM](https://en.wikipedia.org/wiki/Web_Components#Shadow_DOM).
+To do so, pass the shadow root as the context property of the resource object.
+
+Example:
+
+```js
+const host = document.createElement('div');
+const root = host.attachShadow({ mode: 'open' });
+
+await ccm.load({
+  url: 'styles.css',
+  context: root      // the <link> element will be appended here
+});
+```
+
+This makes `ccm.load()` fully compatible with Web Components, Shadow DOM encapsulation, and scoped styling.
+
 # Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
