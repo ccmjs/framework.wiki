@@ -76,25 +76,26 @@ Resource      | Timeline
 
 ### Resource Objects
 
-Instead of a string, an object can also be passed for a resource.
+Instead of a string, a resource may also be passed as an object.
 
 #### Example
 
 ```js
-await ccm.load({url: "script.js", type: "module"});
+await ccm.load({ url: "script.js", type: "module" });
 ```
 
 #### Configurable Properties
 
-Property | Relevant to     | Description
----------|-----------------|------------
-url      |                 | Required. URL of the resource.
-type     |                 | Resource is loaded as `'css'`, `'data'`, `'html'`, `'image'`, `'js'`, `'module'` or `'xml'`.<br>If not specified, the type is automatically recognized by the file extension.<br>If the file extension is unknown, `'data'` is used by default.
-context  | css, js         | Context in which the resource should be loaded (default is `<head>`).
-attr     | css, js         | HTML attributes to be set for the HTML tag that loads the resource.
-params   | data            | HTTP GET/POST parameters to send.
+Property | Description | Applies to resource types
+---------|-------------|--------------------------
+url      | Required. URL of the resource. |
+type     | Explicit resource type: `'css'`, `'data'`, `'html'`, `'image'`, `'js'`, `'module'`, or `'xml'`. If omitted, the type is inferred from the file extension. If the extension is unknown, 'data' is used. |
+context  | Context in which the resource should be loaded (default is `<head>`). | css, js
+attr     | HTML attributes to be set for the HTML tag that loads the resource. | css, js
+params   | HTTP GET/POST parameters to send. | data
 
 ### Differentiation
 
 Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
+
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) and forwards the resource object as the `init` parameter (with `resource.url` used as the fetch URL).
