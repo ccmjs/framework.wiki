@@ -122,8 +122,6 @@ ccm.load({
 });
 ```
 
-This makes CCM fully compatible with Web Components, Shadow DOM encapsulation, and scoped styling.
-
 # Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
