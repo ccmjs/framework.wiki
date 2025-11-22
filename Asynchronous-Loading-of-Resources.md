@@ -2,7 +2,7 @@
 
 The [ccmjs framework]() provides a service for asynchronous loading of resources that can be used with `ccm.load()`.
 
-### Examples
+# Examples
 
 ```js
 const data = await ccm.load("data.json"); // {"foo":"bar"}
