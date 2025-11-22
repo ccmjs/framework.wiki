@@ -97,7 +97,7 @@ params   | HTTP GET/POST parameters to send. | data
 # Shadow DOM Support
 
 `ccm.load()` can load resources directly into a [Shadow DOM](https://en.wikipedia.org/wiki/Web_Components#Shadow_DOM).
-To do so, pass the shadow root as the context property of the resource object.
+To do so, pass the shadow root as the `context` property of the resource object.
 
 Example:
 
