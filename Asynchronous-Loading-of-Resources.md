@@ -94,8 +94,6 @@ context  | css, js         | Context in which the resource should be loaded (def
 attr     | css, js         | HTML attributes to be set for the HTML tag that loads the resource.
 params   | data            | HTTP GET/POST parameters to send.
 
-A [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit) object, passed directly to the internal fetch() call.
-
 ### Differentiation
 
 Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
