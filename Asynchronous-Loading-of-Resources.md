@@ -120,7 +120,12 @@ When loading data, `ccm.load()` internally calls the browser’s [Fetch API](htt
 Example transformation:
 
 ```js
-ccm.load({ url: "data.json", params: { name: "Mika" }, method: "POST", headers: {...} });
+ccm.load({
+  url: "data.json",
+  params: { name: "Mika" },
+  method: "POST",
+  headers: {...}
+});
 ```
 
 becomes:
