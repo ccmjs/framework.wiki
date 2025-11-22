@@ -89,7 +89,7 @@ ccm.load({ url: 'script.js', type: 'module' });
 Property | Description | Applies to resource types
 ---------|-------------|--------------------------
 url      | Required. URL of the resource. |
-type     | Explicit resource type: `'css'`, `'data'`, `'html'`, `'image'`, `'js'`, `'module'`, or `'xml'`. If omitted, the type is inferred from the file extension. If the extension is unknown, `'data'` is used. |
+type     | Explicit resource type: `'html'`, `'css'`, `'image'`, `'js'`, `'module'`, `'data'`, or `'xml'`. If omitted, the type is inferred from the file extension. If the extension is unknown, `'data'` is used. |
 context  | DOM context into which the resource will be loaded (default: `<head>`). | css, js
 attr     | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
 params   | HTTP GET/POST parameters to send. | data
