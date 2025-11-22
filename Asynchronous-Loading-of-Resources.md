@@ -92,11 +92,11 @@ url      |                 | Required. URL of the resource.
 type     |                 | Resource is loaded as `'css'`, `'data'`, `'html'`, `'image'`, `'js'`, `'module'` or `'xml'`.<br>If not specified, the type is automatically recognized by the file extension.<br>If the file extension is unknown, `'data'` is used by default.
 context  | css, js         | Context in which the resource should be loaded (default is `<head>`).
 attr     | css, js         | HTML attributes to be set for the HTML tag that loads the resource.
-method   | data            | HTTP method to use (default is `'POST'`).
-params   | data            | HTTP parameters to send.
-headers  | data            | HTTP headers to be set.
-init     | data            | A [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit) object, passed directly to the internal fetch() call.
+params   | data            | HTTP GET/POST parameters to send.
+
+A [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit) object, passed directly to the internal fetch() call.
 
 ### Differentiation
 
-Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency. To load data, `ccm.load()` internally uses the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
+Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
+When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) and forwards the resource object as the `init` parameter (with `resource.url` used as the fetch URL).
