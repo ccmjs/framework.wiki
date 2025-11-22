@@ -2,7 +2,7 @@
 
 The [ccmjs framework]() provides a service for asynchronous loading of resources that can be used with `ccm.load()`.
 
-# Examples
+Examples:
 
 ```js
 const data = await ccm.load("data.json"); // {"foo":"bar"}
@@ -14,25 +14,25 @@ Load multiple resources:
 const results = await ccm.load("data.json", "hello.html"); // [{"foo","bar"}, "Hello, world!"]
 ```
 
-### Syntax
+# Syntax
 
 ```js
 ccm.load( ...resources ) → Promise<any>
 ```
 
-#### Parameters
+## Parameters
 
 * `...resources` — One or more resources to load (URL's or resource objects).<br>
 Resources may be individual entries or nested arrays to control parallel and sequential loading.
 
-#### Returns
+## Returns
 
 A Promise that
 * resolves when all resources load successfully
 * rejects when at least one resource fails
 * resolves/rejects with either a single value or an array of values/errors
 
-### Error Handling
+# Error Handling
 
 If at least one resource fails, the Promise is rejected — but all resources are still attempted to be loaded.
 This means:
@@ -41,7 +41,7 @@ This means:
 * Failed resources appear at their corresponding index as an Error object.
 * The Promise rejects with the entire result array, allowing detailed inspection.
 
-### Parallel and Sequential Loading
+# Parallel and Sequential Loading
 
 The parallel and sequential loading can be flexibly controlled as deep as desired.
 With each deeper array level you switch between parallel and sequential loading:
@@ -74,17 +74,17 @@ Resource      | Timeline
 `logo.gif`    | ------------------******
 `picture.jpg` | ******------------------
 
-### Resource Objects
+# Resource Objects
 
 Instead of a string, a resource may also be passed as an object.
 
-#### Example
+Example:
 
 ```js
 await ccm.load({ url: "script.js", type: "module" });
 ```
 
-#### Configurable Properties
+## Configurable Properties
 
 Property | Description | Applies to resource types
 ---------|-------------|--------------------------
@@ -94,7 +94,7 @@ context  | DOM context into which the resource will be loaded (default: `<head>`
 attr     | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
 params   | HTTP GET/POST parameters to send. | data
 
-### Loading Data
+# Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
 
@@ -114,6 +114,6 @@ fetch("data.json", {
 });
 ```
 
-### Differentiation
+# Differentiation
 
 Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
