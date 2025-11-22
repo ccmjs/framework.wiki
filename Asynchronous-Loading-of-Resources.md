@@ -98,4 +98,6 @@ params   | HTTP GET/POST parameters to send. | data
 
 Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
 
-When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) and forwards the resource object as the `init` parameter (with `resource.url` used as the fetch URL).
+When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) and forwards the resource object as the `init` parameter:
+
+> The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
