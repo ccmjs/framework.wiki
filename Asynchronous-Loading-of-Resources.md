@@ -152,7 +152,7 @@ ccm.load({
 
 # Image Preloading
 
-`ccm.load()` can be used to preload image files such as .jpg, .gif, .png, .svg, and others.
+`ccm.load()` can be used to preload image files such as `.jpg`, `.gif`, `.png`, `.svg`, and others.
 When an image URL is passed, the loader creates an invisible Image object, sets its `src`, and waits until the image is fully loaded (or fails).
 This ensures that the image is available in the browser cache before it is displayed by your component.
 
