@@ -100,4 +100,4 @@ init     | data            | A [Fetch API](https://developer.mozilla.org/en-US/d
 
 ### Differentiation
 
-Unlike `fetch()`, `ccm.load()` can also be used as a CCM dependency. To load data, `ccm.load()` internally uses the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
+Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency. To load data, `ccm.load()` internally uses the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
