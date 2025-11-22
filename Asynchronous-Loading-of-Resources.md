@@ -86,13 +86,13 @@ ccm.load({ url: 'script.js', type: 'module' });
 
 ## Configurable Properties
 
-Property | Description | Applies to resource types
----------|-------------|--------------------------
-url      | Required. URL of the resource. |
-type     | Explicit resource type: `'html'`, `'css'`, `'image'`, `'js'`, `'module'`, `'data'`, or `'xml'`. If omitted, the type is inferred from the file extension. If the extension is unknown, `'data'` is used. |
-context  | DOM context into which the resource will be loaded (default: `<head>`). | css, js
-attr     | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
-params   | HTTP GET/POST parameters to send. | data
+Property | Type    | Description | Applies to resource types
+---------|---------|-------------|--------------------------
+url      | string  | Required. URL of the resource. |
+type     | string  | Explicit resource type: `'html'`, `'css'`, `'image'`, `'js'`, `'module'`, `'data'`, or `'xml'`. If omitted, the type is inferred from the file extension. If the extension is unknown, `'data'` is used. |
+context  | Element | DOM context into which the resource will be loaded (default: `<head>`). | css, js
+attr     | object  | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
+params   | object  | HTTP GET/POST parameters to send. | data
 
 # Shadow DOM Support
 
