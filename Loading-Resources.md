@@ -158,6 +158,37 @@ ccm.load({
 Preloading ensures that an image is already available in the browser cache before it is needed in the webpage.
 This helps display images without delay.
 
+# Loading CSS and JS with Subresource Integrity (SRI)
+
+`ccm.load()` supports a shortcut for loading CSS and JavaScript files with [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity).
+To use SRI, append the integrity value after a `#` in the resource URL.
+
+Example:
+
+```js
+ccm.load("script.js#sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb");
+```
+
+This is equivalent to:
+
+```js
+ccm.load({
+  url: "script.js",
+  attr: {
+    integrity: 'sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb',
+    crossorigin: 'anonymous'
+  }
+});
+```
+
+The `<head>` then contains:
+
+```html
+<script src="script.js"
+        integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"
+        crossorigin="anonymous"></script>
+```
+
 # Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
