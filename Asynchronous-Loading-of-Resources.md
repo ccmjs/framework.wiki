@@ -1,6 +1,6 @@
 > content is up-to-date for *ccmjs* v28.0.0
 
-The [ccmjs framework]() provides a service for asynchronous loading of resources that can be used with `ccm.load()`.
+The [[ccmjs framework]] provides a service for asynchronous loading of resources that can be used with `ccm.load()`.
 
 Examples:
 
