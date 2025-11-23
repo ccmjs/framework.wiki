@@ -166,14 +166,14 @@ To use SRI, append the integrity value after a `#` in the resource URL.
 Example:
 
 ```js
-ccm.load("script.js#sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb");
+ccm.load('script.js#sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb');
 ```
 
 This is equivalent to:
 
 ```js
 ccm.load({
-  url: "script.js",
+  url: 'script.js',
   attr: {
     integrity: 'sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb',
     crossorigin: 'anonymous'
