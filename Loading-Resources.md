@@ -185,8 +185,8 @@ The `<head>` then contains:
 `ccm.load()` also supports SRI when loading JavaScript modules:
 
 ```js
-ccm.load({
-  url: 'module.js',
+const exports = await ccm.load({
+  url: 'script.js',
   type: 'module',
   attr: {
     integrity: 'sha384-HUXdHqTt4miSLn4X4gaWsM8XlJuzTYeaIeI23MDnpjnUW2vRxWiDnG4XZBM49Vs9',
