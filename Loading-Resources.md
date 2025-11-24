@@ -195,6 +195,9 @@ const exports = await ccm.load({
 });
 ```
 
+Behind the scenes, module files are first fetched and verified against the SRI hash.
+Only if the hash matches, the verified source code is executed as a module (via a Blob URL), without a second network request.
+
 # Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
