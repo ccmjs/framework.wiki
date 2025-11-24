@@ -158,18 +158,11 @@ ccm.load({
 Preloading ensures that an image is already available in the browser cache before it is needed in the webpage.
 This helps display images without delay.
 
-# Loading CSS and JS with Subresource Integrity (SRI)
+# Loading with Subresource Integrity (SRI)
 
-`ccm.load()` supports a shortcut for loading CSS and JavaScript files with [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity).
-To use SRI, append the integrity value after a `#` in the resource URL.
+`ccm.load()` supports loading CSS and JavaScript files with [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity).
 
 Example:
-
-```js
-ccm.load('script.js#sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=');
-```
-
-This is equivalent to:
 
 ```js
 ccm.load({
@@ -187,6 +180,19 @@ The `<head>` then contains:
 <script src="script.js"
         integrity="sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
         crossorigin="anonymous"></script>
+```
+
+`ccm.load()` also supports SRI when loading JavaScript modules:
+
+```js
+ccm.load({
+  url: 'module.js',
+  type: 'module',
+  attr: {
+    integrity: 'sha384-HUXdHqTt4miSLn4X4gaWsM8XlJuzTYeaIeI23MDnpjnUW2vRxWiDnG4XZBM49Vs9',
+    crossorigin: 'anonymous'
+  }
+});
 ```
 
 # Loading Data
