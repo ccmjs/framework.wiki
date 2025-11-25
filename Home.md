@@ -8,7 +8,7 @@ The Client-side Component Model (CCM) defines a conceptual framework for develop
 
 With the JavaScript command `ccm.start(component, config, element)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`element`). The app realized by the component is then displayed with this configuration in the web page area.
 
-As soon as [ccm.js](https://ccmjs.github.io/ccm/ccm.js) is integrated into a web page, the `ccm.start` function is available.
+As soon as ccmjs is integrated into a web page, the `ccm.start` function is available.
 Here is an example of embedding a quiz app:
 
 ```html
