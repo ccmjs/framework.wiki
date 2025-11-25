@@ -15,7 +15,7 @@ Here is an example of embedding a quiz app:
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <body>
-<script src="https://ccmjs.github.io/ccm/ccm.js"></script>
+<script src="https://ccmjs.github.io/framework/ccm.js"></script>
 <script>
   ccm.start("https://ccmjs.github.io/akless-components/quiz/ccm.quiz.js", {
     feedback: true,
@@ -47,7 +47,7 @@ A component is a file whose name starts with `ccm.`, followed by the component's
 The content of a component has the following structure:
 
 ```js
-ccm.files["ccm.quiz.js"] = {
+export const component = {
   name: "quiz",                               // unique name
   ccm: "https://ccmjs.github.io/ccm/ccm.js",  // URL to ccm.js
   config: {/*...*/},                          // contains the default configuration
