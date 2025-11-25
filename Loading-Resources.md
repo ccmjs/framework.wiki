@@ -228,6 +228,17 @@ fetch('api/user', {
 `ccm.load()` supports loading XML files.
 When the resource type is `'xml'` (either detected from the file extension or set explicitly), the result is parsed as XML and returned as a [DOM Document object](https://en.wikipedia.org/wiki/Document_Object_Model).
 
+Example:
+
+```js
+const xml = await ccm.load( 'config.xml' );
+
+console.log( xml instanceof Document );   // true
+console.log( xml.querySelector('title')?.textContent );
+```
+
+`ccm.load()` uses `fetch()` internally, reads the response as text, and parses it via the browser’s XML parser (DOMParser). The resulting Document behaves like any other XML DOM document: elements can be queried, modified, and traversed.
+
 # Differentiation
 
 Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
