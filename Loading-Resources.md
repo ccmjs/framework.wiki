@@ -223,6 +223,11 @@ fetch('api/user', {
 });
 ```
 
+# Loading XML
+
+`ccm.load()` supports loading XML files.
+When the resource type is `'xml'` (either detected from the file extension or set explicitly), the result is parsed as XML and returned as a [DOM Document object](https://en.wikipedia.org/wiki/Document_Object_Model).
+
 # Differentiation
 
 Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
