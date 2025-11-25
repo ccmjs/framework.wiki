@@ -237,7 +237,7 @@ console.log( xml instanceof Document );   // true
 console.log( xml.querySelector('title')?.textContent );
 ```
 
-`ccm.load()` uses `fetch()` internally, reads the response as text, and parses it via the browser’s XML parser (DOMParser). The resulting Document behaves like any other XML DOM document: elements can be queried, modified, and traversed.
+`ccm.load()` uses `fetch()` internally, reads the response as text, and parses it via the browser’s XML parser ([DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser)). The resulting Document behaves like any other XML DOM document: elements can be queried, modified, and traversed.
 
 # Differentiation
 
