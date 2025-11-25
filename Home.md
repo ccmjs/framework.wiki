@@ -17,7 +17,7 @@ Here is an example of embedding a quiz app:
 <body>
 <script src="https://ccmjs.github.io/framework/ccm.js"></script>
 <script>
-  ccm.start("https://ccmjs.github.io/akless-components/quiz/ccm.quiz.js", {
+  ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.js", {
     feedback: true,
     questions: [
       {
