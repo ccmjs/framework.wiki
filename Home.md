@@ -48,11 +48,11 @@ The content of a component has the following structure:
 
 ```js
 export const component = {
-  name: "quiz",                                     // unique name
-  ccm: "https://ccmjs.github.io/framework/ccm.js",  // URL to ccmjs
-  config: {/*...*/},                                // contains the default configuration
+  name: "quiz",                                    // unique name
+  ccm: "https://ccmjs.github.io/framework/ccm.js", // URL to ccmjs
+  config: {/*...*/},                               // contains the default configuration
   Instance: function () {
-    this.start = async () => {/*...*/};             // the web page area of ​​the component is designed here
+    this.start = async () => {/*...*/};            // the web page area of ​​the component is designed here
   }
 };
 ```
