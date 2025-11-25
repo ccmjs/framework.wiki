@@ -206,20 +206,20 @@ Example transformation:
 
 ```js
 ccm.load({
-  url: 'data.json',
-  params: { name: 'Mika' },
+  url: 'api/user',
   method: 'POST',
-  headers: {...}
+  headers: { 'Content-Type': 'application/json' },
+  params: { name: 'Mika' }
 });
 ```
 
 becomes:
 
 ```js
-fetch('data.json', {
+fetch('api/user', {
   method: 'POST',
-  body: '{"name":"Mika"}',
-  headers: {...}
+  headers: { 'Content-Type': 'application/json' },
+  body: '{"name":"Mika"}'
 });
 ```
 
