@@ -6,7 +6,7 @@ The Client-side Component Model (CCM) defines a conceptual framework for develop
 
 ## Basic Principle
 
-With the JavaScript command `ccm.start(component, config, element)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`element`). The app realized by the component is then displayed with this configuration in the website area.
+With the JavaScript command `ccm.start(component, config, element)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`element`). The app realized by the component is then displayed with this configuration in the web page area.
 
 As soon as [ccm.js](https://ccmjs.github.io/ccm/ccm.js) is integrated into a web page, the `ccm.start` function is available.
 Here is an example of embedding a quiz app:
@@ -52,12 +52,12 @@ ccm.files["ccm.quiz.js"] = {
   ccm: "https://ccmjs.github.io/ccm/ccm.js",  // URL to ccm.js
   config: {/*...*/},                          // contains the default configuration
   Instance: function () {
-    this.start = async () => {/*...*/};       // the website area of ​​the component is designed here
+    this.start = async () => {/*...*/};       // the web page area of ​​the component is designed here
   }
 };
 ```
 
-Within the `start()` the website area to be designed can be accessed with `this.element`.
+Within the `start()` the web page area to be designed can be accessed with `this.element`.
 Every entry in the `config` can be accessed via `this`.
 
 Example of a `hello` component:
@@ -91,7 +91,7 @@ Usage of the `hello` component:
 </script>
 ```
 
-The `<body>` of the website then contains `Hello Mika`.
+The `<body>` of the web page then contains `Hello Mika`.
 
 ## Services
 
