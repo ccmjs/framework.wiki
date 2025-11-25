@@ -8,7 +8,7 @@ The Client-side Component Model (CCM) defines a conceptual framework for develop
 
 With the JavaScript command `ccm.start(component, config, element)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`element`). The app realized by the component is then displayed with this configuration in the website area.
 
-As soon as [ccm.js](https://ccmjs.github.io/ccm/ccm.js) is integrated into a webpage, the `ccm.start` function is available.
+As soon as [ccm.js](https://ccmjs.github.io/ccm/ccm.js) is integrated into a web page, the `ccm.start` function is available.
 Here is an example of embedding a quiz app:
 
 ```html
@@ -38,7 +38,7 @@ Here is an example of embedding a quiz app:
 [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on [HTML](https://en.wikipedia.org/wiki/HTML) and the extension of HTML elements.
 The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
 Unlike other frameworks like [Angular](https://angular.io/), [React](https://react.dev/) and [Vue.js](https://vuejs.org/), components can be subsequently embedded and combined in web pages on-demand at runtime.
-The embedding also works multiple times in the same website without conflict in different versions and configurations.
+The embedding also works multiple times in the same web page without conflict in different versions and configurations.
 
 ## Structure of a Component
 
