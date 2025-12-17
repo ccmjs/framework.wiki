@@ -1,5 +1,3 @@
-# Client-side Component Model (CCM)
-
 The Client-side Component Model (CCM) defines a conceptual framework for developing modular and reusable web components. 
 It specifies a uniform structure for components, their configuration, lifecycle, and interaction with data sources,
 enabling components to be composed, configured, and reused across different applications and contexts.
