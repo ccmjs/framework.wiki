@@ -1,23 +1,23 @@
-> content is up-to-date for `ccm.js` v28.0.0
+> This documentation is up to date for ccm.js v28.0.0.
 
 ## Overview
 
 The [Client-side Component Model (CCM)](Client‐side-Component-Model-(CCM)) defines a conceptual framework for developing modular and reusable web components.
-The [[ccmjs framework]] provides a concrete JavaScript reference implementation of this model.
+The [[ccmjs framework]] provides the official JavaScript reference implementation of this model.
 
 ## Differentiation
 
-[W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on [HTML](https://en.wikipedia.org/wiki/HTML) and the extension of HTML elements.
-The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
+While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
+CCM focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript)-based composition and [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation)-driven configuration.
 
 Unlike frameworks such as [Angular](https://angular.io/), [React](https://react.dev/), or [Vue](https://vuejs.org/), ccmjs composes components at runtime.
-Components are loaded, configured, and instantiated dynamically in the browser — without a build step or bundler.
+Components are loaded, configured, and instantiated dynamically in the browser — without a build step or bundler, and without prior compilation.
 
 ccmjs components are configured via declarative data and resolve their dependencies on demand. This enables highly dynamic applications where structure and behavior can change at runtime.
 
 ## Basic Principle
 
-With the JavaScript command `ccm.start(component, config, element)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`element`). The app realized by the component is then displayed with this configuration in the web page area.
+With the JavaScript command `ccm.start(component, config, element)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`element`). The combination of the component and its configuration results in a concrete application instance, which is then rendered into the specified area of the web page.
 
 As soon as ccmjs is integrated into a web page, `ccm.start()` is available.
 Here is an example of embedding a quiz app:
@@ -110,7 +110,8 @@ In addition, ccmjs also offers useful [[helper functions]] for component develop
 ## Integration of Resources
 
 Additional dependent resources can be dynamically integrated at runtime via the `config` of a component.
-Dependencies to other resources are specified as an array in the form of `[functionName, ...params]`. Examples:
+Dependencies to other resources are specified as an array in the form of `[functionName, ...params]`.
+Examples:
 
 ```js
 const config = {
@@ -123,3 +124,5 @@ const config = {
   app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // directly started instance
 };
 ```
+
+Dependencies in CCM are expressed declaratively and resolved automatically at runtime.
