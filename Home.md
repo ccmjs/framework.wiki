@@ -110,6 +110,9 @@ In addition, ccmjs also offers useful [[Helper Functions]] for component develop
 ccmjs itself deliberately remains minimal and does not include built-in solutions for cross-cutting concerns such as [[Routing]], [[User Authentication]], or [[Multilingualism]].
 Instead, these concerns are addressed by dedicated ccmjs components that can be optionally integrated via a component’s config as dependencies. This keeps the core framework lightweight while allowing applications to be extended modularly when needed.
 
+ccmjs does not enforce a specific [[HTML Templating]] approach.
+Instead, it offers optional utilities such as `<ccm-template>` and `ccm.helper.html()` without restricting developers to them.
+
 ## Integration of Resources
 
 Additional dependent resources can be dynamically integrated at runtime via the `config` of a component.
