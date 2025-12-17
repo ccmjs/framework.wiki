@@ -34,13 +34,6 @@ Here is an example of embedding a quiz app:
 </script>
 ```
 
-## Differentiation
-
-[W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on [HTML](https://en.wikipedia.org/wiki/HTML) and the extension of HTML elements.
-The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
-Unlike other frameworks like [Angular](https://angular.io/), [React](https://react.dev/) and [Vue.js](https://vuejs.org/), components can be subsequently embedded and combined in web pages on-demand at runtime.
-The embedding also works multiple times in the same web page without conflict in different versions and configurations.
-
 ## Structure of a Component
 
 A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.js`. Example: `ccm.quiz.js`.
@@ -124,3 +117,10 @@ const config = {
 ToDo: HTML Templating
 
 ToDo: Versioning
+
+## Differentiation
+
+[W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on [HTML](https://en.wikipedia.org/wiki/HTML) and the extension of HTML elements.
+The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
+Unlike other frameworks like [Angular](https://angular.io/), [React](https://react.dev/) and [Vue.js](https://vuejs.org/), components can be subsequently embedded and combined in web pages on-demand at runtime.
+The embedding also works multiple times in the same web page without conflict in different versions and configurations.
