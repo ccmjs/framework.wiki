@@ -122,5 +122,10 @@ ToDo: Versioning
 
 [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on [HTML](https://en.wikipedia.org/wiki/HTML) and the extension of HTML elements.
 The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
-Unlike other frameworks like [Angular](https://angular.io/), [React](https://react.dev/) and [Vue.js](https://vuejs.org/), components can be subsequently embedded and combined in web pages on-demand at runtime.
-The embedding also works multiple times in the same web page without conflict in different versions and configurations.
+
+## Differentiation
+
+[W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on [HTML](https://en.wikipedia.org/wiki/HTML) and the extension of HTML elements.
+The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
+
+Unlike [Angular](https://angular.io/), [React](https://react.dev/), and [Vue.js](https://vuejs.org/), which rely on build-time component definitions and framework-specific tooling, CCM enables fully dynamic, on-demand composition of components at runtime. Components are loaded and configured declaratively and can be embedded without prior compilation or framework coupling.
