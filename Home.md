@@ -105,9 +105,9 @@ ccmjs offers the following services:
 * [[Loading Resources]]: `ccm.load()`
 * [[Data Management]]: `ccm.store()`, `ccm.get()`
 
-In addition, ccmjs also offers useful [[helper functions]] for component developers under `ccm.helper`.
+In addition, ccmjs also offers useful [[Helper Functions]] for component developers under `ccm.helper`.
 
-ccmjs itself deliberately remains minimal and does not include built-in solutions for cross-cutting concerns such as [[Routing]], [[User Authentication]], or [[multilingualism]].
+ccmjs itself deliberately remains minimal and does not include built-in solutions for cross-cutting concerns such as [[Routing]], [[User Authentication]], or [[Multilingualism]].
 Instead, these concerns are addressed by dedicated ccmjs components that can be optionally integrated via a component’s config as dependencies. This keeps the core framework lightweight while allowing applications to be extended modularly when needed.
 
 ## Integration of Resources
