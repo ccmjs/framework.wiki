@@ -66,7 +66,7 @@ Example of a `hello` component:
 ```js
 ccm.files["ccm.hello.js"] = {
   name: "hello",
-  ccm: "https://ccmjs.github.io/ccm/ccm.js",
+  ccm: "https://ccmjs.github.io/framework/ccm.js",
   config: {
     name: "World"
   },
