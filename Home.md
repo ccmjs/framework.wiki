@@ -5,6 +5,13 @@
 The [Client-side Component Model (CCM)](Client‐side-Component-Model-(CCM)) defines a conceptual framework for developing modular and reusable web components.
 The [[ccmjs framework]] provides a concrete JavaScript reference implementation of this model.
 
+## Differentiation
+
+[W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on [HTML](https://en.wikipedia.org/wiki/HTML) and the extension of HTML elements.
+The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
+
+Unlike [Angular](https://angular.io/), [React](https://react.dev/), and [Vue.js](https://vuejs.org/), which rely on build-time component definitions and framework-specific tooling, CCM enables fully dynamic, on-demand composition of components at runtime. Components are loaded and configured declaratively and can be embedded without prior compilation or framework coupling.
+
 ## Basic Principle
 
 With the JavaScript command `ccm.start(component, config, element)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`element`). The app realized by the component is then displayed with this configuration in the web page area.
@@ -117,10 +124,3 @@ const config = {
 ToDo: HTML Templating
 
 ToDo: Versioning
-
-## Differentiation
-
-[W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focuses on [HTML](https://en.wikipedia.org/wiki/HTML) and the extension of HTML elements.
-The CCM web technology focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript) and configurability using [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation).
-
-Unlike [Angular](https://angular.io/), [React](https://react.dev/), and [Vue.js](https://vuejs.org/), which rely on build-time component definitions and framework-specific tooling, CCM enables fully dynamic, on-demand composition of components at runtime. Components are loaded and configured declaratively and can be embedded without prior compilation or framework coupling.
