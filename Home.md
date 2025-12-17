@@ -137,4 +137,4 @@ Instead, they are provided as optional ccmjs components that can be added via co
 Likewise, ccmjs does not prescribe a specific [[HTML Templating]] system.
 Component developers are free to choose how rendering is implemented.
 For convenience, ccmjs offers optional utilities such as `<ccm-template>`
-and JSON-based HTML declaration, which can be used but are not required.
+and JSON-based HTML representation, which can be used but are not required.
