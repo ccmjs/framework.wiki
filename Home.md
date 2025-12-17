@@ -17,7 +17,7 @@ ccmjs components are configured via declarative data and resolve their dependenc
 
 ## Basic Principle
 
-With the JavaScript command `ccm.start(component, config, element)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`element`). The combination of the component and its configuration results in a concrete application instance, which is then rendered into the specified area of the web page.
+With the JavaScript command `ccm.start(component, config, area)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`area`). The combination of the component and its configuration results in a concrete application instance, which is then rendered into the specified area of the web page.
 
 As soon as ccmjs is integrated into a web page, `ccm.start()` is available.
 Here is an example of embedding a quiz app:
