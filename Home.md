@@ -12,7 +12,7 @@ Rather than being a UI library, CCM establishes a component model: it defines ho
 
 ## Terminology ##
 
-Such abstract components are referred to as CCM components. The JavaScript reference implementation of this model, ccmjs, manages the lifecycle of components in the web browser and provides supporting helper functions for developing and running these components in practice. For clarity, components implemented using the [[ccmjs framework]] are referred to as ccmjs components. Unless otherwise specified, the term "component" is used hereafter as a shorthand for ccmjs component.
+Abstract components in CCM are referred to as CCM components. The JavaScript reference implementation of this model, ccmjs, manages the lifecycle of components in the web browser and provides supporting helper functions for developing and running these components in practice. For clarity, components implemented using the [[ccmjs framework]] are referred to as ccmjs components. Unless otherwise specified, the term "component" is used hereafter as a shorthand for ccmjs component.
 
 ## Basic Principle
 
