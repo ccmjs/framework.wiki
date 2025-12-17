@@ -2,7 +2,7 @@
 
 # Client-side Component Model (CCM)
 
-The Client-side Component Model (CCM) defines a conceptual framework for developing modular reusable web components.
+The Client-side Component Model (CCM) defines a conceptual framework for developing modular and reusable web components.
 The ccmjs framework provides a concrete JavaScript reference implementation of this model.
 
 ## Terminology ##
