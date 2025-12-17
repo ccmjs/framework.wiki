@@ -84,7 +84,7 @@ Usage of the `hello` component:
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <body>
-<script src="https://ccmjs.github.io/ccm/ccm.js"></script>
+<script src="https://ccmjs.github.io/framework/ccm.js"></script>
 <script>
   ccm.start("./ccm.hello.js", {
     name: "Mika"                 // overrides "World" in the default configuration
