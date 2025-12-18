@@ -9,7 +9,6 @@ This enables multiple versions of the framework and multiple versions of the sam
 
 ## Framework Versioning
 
-The ccmjs framework itself is fully versioned.
 The currently active framework version can be queried programmatically:
 
 ```html
