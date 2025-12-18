@@ -155,14 +155,13 @@ which enables dynamic composition, runtime configuration, and full programmatic 
 
 ## Versioning and Isolation
 
-ccmjs is fully [versioned](Versioning-and-Isolation), and each component is explicitly bound to a specific framework version.
+ccmjs is fully [versioned](Versioning,-Isolation,-and-Namespaces), and each component is explicitly bound to a specific framework version.
 
 The currently active framework version can be queried via `ccm.version()`.
 Components may optionally declare a `version` property. If omitted, the component is treated as a *latest* version.
 
-A key design principle of CCM is strict [isolation](Versioning-and-Isolation):
-each ccmjs version and each component version operates in its own namespace.
-This allows multiple framework versions and multiple versions of the same component
-to coexist on the same web page without conflicts.
+A key design principle of CCM is strict [isolation](Versioning,-Isolation,-and-Namespaces):
+each ccmjs version and each component version operates in its own [namespace](Versioning,-Isolation,-and-Namespaces).
+This allows multiple framework versions and multiple versions of the same component to coexist on the same web page without conflicts.
 
 If a component uses another component that uses a different ccmjs version, the required framework version is automatically loaded when necessary and used exclusively for that dependency.
