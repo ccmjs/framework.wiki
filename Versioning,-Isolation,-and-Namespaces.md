@@ -38,8 +38,6 @@ window.ccm = {
 Each entry represents a fully independent framework instance.
 Every ccmjs version operates exclusively within its own namespace.
 As a result, different parts of a web page may operate on different ccmjs versions simultaneously.
-Internally, embedding is delegated to the appropriate framework version.
-
 
 ## Component Versioning
 
@@ -62,6 +60,8 @@ If the `version` is omitted, the component is treated as the _latest_ version.
 Component versions are not merely informational.
 They are part of the component’s identity and affect loading, instantiation, and dependency resolution.
 
+
+Internally, embedding is delegated to the appropriate framework version.
 
 
 
