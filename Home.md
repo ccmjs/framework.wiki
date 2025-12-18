@@ -138,3 +138,18 @@ Likewise, ccmjs does not prescribe a specific [[HTML Templating]] system.
 Component developers are free to choose how rendering is implemented.
 For convenience, ccmjs offers optional utilities such as `<ccm-template>`
 and JSON-based HTML representation, which can be used but are not required.
+
+In addition to JavaScript-based embedding, CCM also supports declarative component embedding via HTML.
+This feature is optional and intended as a convenience mechanism:
+
+
+```html
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<body>
+<script src="https://ccmjs.github.io/framework/ccm.js"></script>
+<ccm component="./ccm.hello.js" config='{"name":"Mika"}'></ccm>
+```
+
+The primary and recommended interaction model of CCM remains explicit embedding via JavaScript (ccm.start()),
+which enables dynamic composition, runtime configuration, and full programmatic control.
