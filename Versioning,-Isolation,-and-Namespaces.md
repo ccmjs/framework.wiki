@@ -3,7 +3,7 @@ To achieve this, framework versions and component versions are **strictly isolat
 
 ## Global Namespace
 
-ccmjs uses a single global object, window.ccm, as a version registry.
+ccmjs uses a single global object, `window.ccm`, as a version registry.
 
 The first ccmjs version loaded on a web page initializes this object.
 Each additional framework version registers itself under its own version key.
