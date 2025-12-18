@@ -139,7 +139,7 @@ Component developers are free to choose how rendering is implemented.
 For convenience, ccmjs offers optional utilities such as `<ccm-template>` for HTML templates
 and JSON-based HTML representation, which can be used but are not required.
 
-In addition to JavaScript-based embedding, CCM also supports declarative component embedding via HTML:
+In addition to JavaScript-based embedding, ccmjs also supports declarative component embedding via HTML:
 
 ```html
 <!DOCTYPE html>
