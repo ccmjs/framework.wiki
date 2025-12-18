@@ -165,6 +165,4 @@ each ccmjs version and each component version operates in its own namespace.
 This allows multiple framework versions and multiple versions of the same component
 to coexist on the same web page without conflicts.
 
-When a component depends on another component that uses a different ccmjs version,
-the required framework version is automatically loaded on demand and used exclusively
-for that dependency.
+If a component uses another component that uses a different ccmjs version, the required framework version is automatically loaded when necessary and used exclusively for that dependency.
