@@ -1,3 +1,5 @@
+> This documentation is up to date for ccm.js v28.0.0.
+
 ## Overview
 
 Versioning and dependency management are a fundamental challenge in large-scale web applications.
