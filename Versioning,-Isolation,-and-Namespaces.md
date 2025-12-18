@@ -1,24 +1,6 @@
 ccmjs is designed to support long-lived, modular web applications without version conflicts.
 To achieve this, framework versions and component versions are **strictly isolated at runtime**.
 
-## Global Namespace
-
-ccmjs uses a single global object, `window.ccm`, as a version registry.
-
-The first ccmjs version loaded on a web page initializes this object.
-Each additional framework version registers itself under its own version key.
-
-Example:
-
-```js
-window.ccm = {
-  "27.5.0": { /* ccmjs v27.5.0 */ },
-  "28.0.0": { /* ccmjs v28.0.0 */ }
-};
-```
-
-Each entry represents a fully independent framework instance.
-Every ccmjs version operates exclusively within its own namespace.
 
 ## Component Binding
 
@@ -68,6 +50,25 @@ Each version of ccmjs is a self-contained framework instance.
 There is no global singleton that forces all components to share the same runtime.
 
 As a result, different parts of a web page may operate on different ccmjs versions simultaneously.
+
+## Global Namespace
+
+ccmjs uses a single global object, `window.ccm`, as a version registry.
+
+The first ccmjs version loaded on a web page initializes this object.
+Each additional framework version registers itself under its own version key.
+
+Example:
+
+```js
+window.ccm = {
+  "27.5.0": { /* ccmjs v27.5.0 */ },
+  "28.0.0": { /* ccmjs v28.0.0 */ }
+};
+```
+
+Each entry represents a fully independent framework instance.
+Every ccmjs version operates exclusively within its own namespace.
 
 ## Component Versioning
 
