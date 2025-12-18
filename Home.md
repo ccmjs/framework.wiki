@@ -153,7 +153,7 @@ This feature is optional and intended as a convenience mechanism.
 The primary and recommended interaction model of CCM remains explicit embedding via JavaScript (`ccm.start()`),
 which enables dynamic composition, runtime configuration, and full programmatic control.
 
-## Versioning
+## Versioning and Isolation
 
 ccmjs is fully [versioned](Versioning), and each component is explicitly bound to a specific framework version.
 
