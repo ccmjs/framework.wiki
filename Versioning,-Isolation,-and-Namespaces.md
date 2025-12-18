@@ -58,45 +58,30 @@ If the `version` is omitted, the component is treated as the _latest_ version.
 Component versions are not merely informational.
 They are part of the component’s identity and affect loading, instantiation, and dependency resolution.
 
-
-
-
-
-## Component Binding
-
 Each CCM component explicitly references the ccmjs version it depends on.
 As a result a component is always instantiated by its own framework version.
-
-## Automatic Version Resolution
-
 If a component reuses another component that depends on a different ccmjs version, then the required framework version is automatically loaded and the reused component is instantiated in its own namespace.
+
+The framework version used by the component can be adjusted at runtime during embedding via the `config`:
+
+```html
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<body>
+<script src="https://ccmjs.github.io/framework/ccm-28.0.0.js"></script>
+<script>
+  ccm.start("./ccm.hello.js", {
+    ccm: "https://ccmjs.github.io/framework/ccm-27.5.0.js"
+    name: "Mika"
+  }, document.body);
+</script>
+```
+
+Internally, embedding is delegated to the appropriate framework version.
+
+
+
 
 Multiple framework and component versions can coexist on the same web page without interference.
 
-## Declarative Entry Point
-
-The `<ccm>` custom element is defined once and acts as a version-agnostic entry point for declarative embedding.
-Internally, embedding is delegated to the appropriate framework version.
-
-
-***
-
-
-
-
-Internally, embedding is delegated to the appropriate framework version.
-
-
-## Binding Between Components and Framework Versions
-
-Every CCM component explicitly references the ccmjs framework version it is built for.
-This reference establishes a permanent binding between the component and a specific framework version.
-Each component instance is permanently bound to the exact ccmjs version it was instantiated with.
-
-## Namespace and Isolation
-
-A central design principle of CCM is strict isolation.
-
-Each unique combination of `ccmjs version`, `component name` and `component version` forms its own isolated namespace.
-
-There is no shared global state between versions, no accidental overwriting of components and no accidental overwriting of components.
+There is no shared global state between versions and no accidental overwriting of components.
