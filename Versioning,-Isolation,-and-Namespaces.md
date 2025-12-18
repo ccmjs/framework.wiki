@@ -1,27 +1,3 @@
-ccmjs is designed to support long-lived, modular web applications without version conflicts.
-To achieve this, framework versions and component versions are **strictly isolated at runtime**.
-
-
-## Component Binding
-
-Each CCM component explicitly references the ccmjs version it depends on.
-As a result a component is always instantiated by its own framework version.
-
-## Automatic Version Resolution
-
-If a component reuses another component that depends on a different ccmjs version, then the required framework version is automatically loaded and the reused component is instantiated in its own namespace.
-
-Multiple framework and component versions can coexist on the same web page without interference.
-
-## Declarative Entry Point
-
-The `<ccm>` custom element is defined once and acts as a version-agnostic entry point for declarative embedding.
-Internally, embedding is delegated to the appropriate framework version.
-
-
-***
-
-
 ## Overview
 
 Versioning and dependency management are a fundamental challenge in large-scale web applications.
@@ -46,17 +22,9 @@ The currently active framework version can be queried programmatically:
 </script>
 ```
 
-Each version of ccmjs is a self-contained framework instance.
-There is no global singleton that forces all components to share the same runtime.
-
-As a result, different parts of a web page may operate on different ccmjs versions simultaneously.
-
-## Global Namespace
-
-ccmjs uses a single global object, `window.ccm`, as a version registry.
-
-The first ccmjs version loaded on a web page initializes this object.
-Each additional framework version registers itself under its own version key.
+Everything around ccmjs is encapsulated in a single global namespace `window.ccm`.
+The first ccmjs version loaded on a web page initializes this object and uses it as a version registry.
+Each framework version registers itself under its own version key.
 
 Example:
 
@@ -69,6 +37,9 @@ window.ccm = {
 
 Each entry represents a fully independent framework instance.
 Every ccmjs version operates exclusively within its own namespace.
+As a result, different parts of a web page may operate on different ccmjs versions simultaneously.
+Internally, embedding is delegated to the appropriate framework version.
+
 
 ## Component Versioning
 
@@ -90,6 +61,33 @@ If the `version` is omitted, the component is treated as the _latest_ version.
 
 Component versions are not merely informational.
 They are part of the component’s identity and affect loading, instantiation, and dependency resolution.
+
+
+
+
+## Component Binding
+
+Each CCM component explicitly references the ccmjs version it depends on.
+As a result a component is always instantiated by its own framework version.
+
+## Automatic Version Resolution
+
+If a component reuses another component that depends on a different ccmjs version, then the required framework version is automatically loaded and the reused component is instantiated in its own namespace.
+
+Multiple framework and component versions can coexist on the same web page without interference.
+
+## Declarative Entry Point
+
+The `<ccm>` custom element is defined once and acts as a version-agnostic entry point for declarative embedding.
+Internally, embedding is delegated to the appropriate framework version.
+
+
+***
+
+
+
+
+
 
 ## Binding Between Components and Framework Versions
 
