@@ -160,7 +160,7 @@ ccmjs is fully [versioned](Versioning-and-Isolation), and each component is expl
 The currently active framework version can be queried via `ccm.version()`.
 Components may optionally declare a `version` property. If omitted, the component is treated as a *latest* version.
 
-A key design principle of CCM is strict [isolation](Versioning-and-Isolation:
+A key design principle of CCM is strict [isolation](Versioning-and-Isolation):
 each ccmjs version and each component version operates in its own namespace.
 This allows multiple framework versions and multiple versions of the same component
 to coexist on the same web page without conflicts.
