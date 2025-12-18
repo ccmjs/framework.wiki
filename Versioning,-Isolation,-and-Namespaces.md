@@ -77,11 +77,4 @@ The framework version used by the component can be adjusted at runtime during em
 </script>
 ```
 
-Internally, embedding is delegated to the appropriate framework version.
-
-
-
-
-Multiple framework and component versions can coexist on the same web page without interference.
-
 There is no shared global state between versions and no accidental overwriting of components.
