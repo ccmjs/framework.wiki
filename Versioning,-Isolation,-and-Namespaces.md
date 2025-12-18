@@ -59,6 +59,7 @@ export const component = {
 If the `version` is omitted, the component is treated as the _latest_ version.
 Component versions are not merely informational.
 They are part of the component’s identity and affect loading, instantiation, and dependency resolution.
+
 By convention, the filename of a versioned component must contain the version number to be valid.
 
 ## Binding Between Components and Framework Versions
