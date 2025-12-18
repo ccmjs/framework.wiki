@@ -55,12 +55,10 @@ export const component = {
 ```
 
 If the `version` is omitted, the component is treated as the _latest_ version.
-
 Component versions are not merely informational.
 They are part of the component’s identity and affect loading, instantiation, and dependency resolution.
 
 
-Internally, embedding is delegated to the appropriate framework version.
 
 
 
@@ -86,6 +84,7 @@ Internally, embedding is delegated to the appropriate framework version.
 
 
 
+Internally, embedding is delegated to the appropriate framework version.
 
 
 ## Binding Between Components and Framework Versions
