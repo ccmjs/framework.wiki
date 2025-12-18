@@ -58,6 +58,8 @@ If the `version` is omitted, the component is treated as the _latest_ version.
 Component versions are not merely informational.
 They are part of the component’s identity and affect loading, instantiation, and dependency resolution.
 
+## Binding Between Components and Framework Versions
+
 Each CCM component explicitly references the ccmjs version it depends on.
 As a result a component is always instantiated by its own framework version.
 If a component reuses another component that depends on a different ccmjs version, then the required framework version is automatically loaded and the reused component is instantiated in its own namespace.
