@@ -2,7 +2,7 @@
 
 Versioning and dependency management are a fundamental challenge in large-scale web applications.
 
-Traditional JavaScript frameworks assume a single shared runtime per application, where all components execute within the same framework instance and version and have a shared dependency graph, which often leads to version conflicts, tight coupling, and complex build pipelines.
+Traditional JavaScript frameworks typically assume a single shared runtime per application, where all components execute within the same framework instance and version and share a common dependency graph. This often leads to version conflicts, tight coupling, and complex build pipelines.
 
 CCM addresses these issues by treating framework versions and component versions as isolated, first-class entities.
 This enables multiple versions of the framework and multiple versions of the same component to coexist on the same web page without conflict.
@@ -24,6 +24,7 @@ The currently active framework version can be queried programmatically:
 Everything around ccmjs is encapsulated in a single global namespace `window.ccm`.
 The first ccmjs version loaded on a web page initializes this object and uses it as a version registry.
 Each framework version registers itself under its own version key.
+The `window.ccm` object therefore acts as a version registry rather than a shared runtime.
 
 Example:
 
@@ -61,7 +62,7 @@ They are part of the component’s identity and affect loading, instantiation, a
 ## Binding Between Components and Framework Versions
 
 Each CCM component explicitly references the ccmjs version it depends on.
-As a result a component is always instantiated by its own framework version.
+As a result, a component is always instantiated by its own framework version.
 If a component reuses another component that depends on a different ccmjs version, then the required framework version is automatically loaded and the reused component is instantiated in its own namespace.
 
 The framework version used by the component can be adjusted at runtime during embedding via the `config`:
@@ -79,4 +80,4 @@ The framework version used by the component can be adjusted at runtime during em
 </script>
 ```
 
-There is no shared global state between versions and no accidental overwriting of components.
+There is no shared global state between versions and no accidental overwriting of components, enabling true long-term compatibility and safe parallel evolution.
