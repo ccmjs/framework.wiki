@@ -131,12 +131,12 @@ Dependencies in CCM are expressed declaratively and resolved automatically at ru
 
 ccmjs intentionally keeps its core minimal.
 
-Common concerns such as [[Routing]], [[User authentication]], or [[Internationalization]], are not built into the framework itself.
+Common concerns such as [[Routing]], [[User authentication]], or [[Internationalization]] are not built into the framework itself.
 Instead, they are provided as optional ccmjs components that can be added via configuration when needed.
 
-Likewise, ccmjs does not prescribe a specific [[HTML Templating]] system.
+Similarly, ccmjs does not prescribe a specific [[HTML Templating]] system.
 Component developers are free to choose how rendering is implemented.
-For convenience, ccmjs offers optional utilities such as `<ccm-template>`
+For convenience, ccmjs offers optional utilities such as `<ccm-template>` for HTML templates
 and JSON-based HTML representation, which can be used but are not required.
 
 In addition to JavaScript-based embedding, CCM also supports declarative component embedding via HTML:
@@ -150,5 +150,5 @@ In addition to JavaScript-based embedding, CCM also supports declarative compone
 ```
 
 This feature is optional and intended as a convenience mechanism.
-The primary and recommended interaction model of CCM remains explicit embedding via JavaScript (ccm.start()),
+The primary and recommended interaction model of CCM remains explicit embedding via JavaScript (`ccm.start()`),
 which enables dynamic composition, runtime configuration, and full programmatic control.
