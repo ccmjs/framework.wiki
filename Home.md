@@ -152,3 +152,22 @@ In addition to JavaScript-based embedding, ccmjs also supports declarative compo
 This feature is optional and intended as a convenience mechanism.
 The primary and recommended interaction model of CCM remains explicit embedding via JavaScript (`ccm.start()`),
 which enables dynamic composition, runtime configuration, and full programmatic control.
+
+## Versioning
+
+ccmjs is fully versioned, and each component is explicitly bound to a specific framework version.
+
+The currently active framework version can be queried via `ccm.version()`.
+Components may optionally declare a `version` property. If omitted, the component is treated as a *latest* version.
+
+A key design principle of CCM is strict isolation:
+each ccmjs version and each component version operates in its own namespace.
+This allows multiple framework versions and multiple versions of the same component
+to coexist on the same web page without conflicts.
+
+Every component explicitly references the ccmjs framework instance it was loaded with.
+As a result, components remain stable and reproducible, even in heterogeneous environments.
+
+When a component depends on another component that uses a different ccmjs version,
+the required framework version is automatically loaded on demand and used exclusively
+for that dependency.
