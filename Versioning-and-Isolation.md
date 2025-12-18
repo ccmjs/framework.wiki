@@ -67,7 +67,7 @@ By convention, the filename of a versioned component must contain the version nu
 ## Binding Between Components and Framework Versions
 
 Each CCM component explicitly references the ccmjs version it depends on.
-As a result, a component is always instantiated by its own framework version.
+As a result, a component is always instantiated by the framework version it references.
 If a component reuses another component that depends on a different ccmjs version, then the required framework version is automatically loaded and the reused component is instantiated in its own namespace.
 
 The framework version used by the component can be adjusted at runtime during embedding via the `config`:
@@ -86,4 +86,4 @@ The framework version used by the component can be adjusted at runtime during em
 
 The `ccm.start()` call is internally delegated to the corresponding framework instance.
 
-There is no shared global state between versions and no accidental overwriting of components, enabling true long-term compatibility and safe parallel evolution.
+There is no shared global state between versions and no accidental overwriting of components, enabling long-term compatibility and independent evolution of framework and component versions.
