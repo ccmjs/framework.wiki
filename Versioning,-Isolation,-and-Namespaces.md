@@ -71,13 +71,14 @@ The framework version used by the component can be adjusted at runtime during em
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <body>
-<script src="https://ccmjs.github.io/framework/ccm-28.0.0.js"></script>
+<script src="https://ccmjs.github.io/framework/versions/ccm-28.0.0.js"></script>
 <script>
   ccm.start("./ccm.hello.js", {
-    ccm: "https://ccmjs.github.io/framework/ccm-27.5.0.js"
-    name: "Mika"
+    ccm: "https://ccmjs.github.io/framework/versions/ccm-27.5.0.js"
   }, document.body);
 </script>
 ```
+
+The `ccm.start()` call is internally delegated to the corresponding framework instance.
 
 There is no shared global state between versions and no accidental overwriting of components, enabling true long-term compatibility and safe parallel evolution.
