@@ -131,7 +131,7 @@ Dependencies in CCM are expressed declaratively and resolved automatically at ru
 
 ccmjs intentionally keeps its core minimal.
 
-Common concerns such as [[Routing]], [[User authentication]], or [[Internationalization]] are not built into the framework itself.
+Common concerns such as [[Routing]], [[User Authentication]], or [[Internationalization]] are not built into the framework itself.
 Instead, they are provided as optional ccmjs components that can be added via configuration when needed.
 
 Similarly, ccmjs does not prescribe a specific [[HTML Templating]] system.
