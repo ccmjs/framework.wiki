@@ -1,8 +1,8 @@
 ## Overview
 
 Versioning and dependency management are a fundamental challenge in large-scale web applications.
-Unlike traditional JavaScript frameworks that operate with a single shared runtime, ccmjs supports
-multiple isolated framework runtimes on the same page, each bound to a specific version.
+
+Traditional JavaScript frameworks assume a single shared runtime per application, where all components execute within the same framework instance and version and have a shared dependency graph, which often leads to version conflicts, tight coupling, and complex build pipelines.
 
 CCM addresses these issues by treating framework versions and component versions as isolated, first-class entities.
 This enables multiple versions of the framework and multiple versions of the same component to coexist on the same web page without conflict.
@@ -17,7 +17,7 @@ The currently active framework version can be queried programmatically:
 <body>
 <script src="https://ccmjs.github.io/framework/versions/ccm-28.0.0.js"></script>
 <script>
-  console.log(ccm.version());  // '28.0.0'
+  console.log(ccm.version()); // '28.0.0'
 </script>
 ```
 
