@@ -1,4 +1,4 @@
-> content is up-to-date for *ccmjs* v28.0.0
+> This documentation is up to date for ccm.js v28.0.0.
 
 # Overview
 
