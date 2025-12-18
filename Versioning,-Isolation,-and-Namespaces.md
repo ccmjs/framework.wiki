@@ -50,7 +50,7 @@ Each CCM component is uniquely identified by its name and may optionally declare
 export const component = {
   name: 'quiz',
   version: [2, 1, 0],
-  ccm: 'https://ccmjs.github.io/framework/ccm.js',
+  ccm: 'https://ccmjs.github.io/framework/ccm-28.0.0.js',
   config: {/*...*/},
   Instance: function () {
     this.start = async () => {/*...*/};
