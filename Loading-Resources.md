@@ -1,5 +1,3 @@
-> This documentation is up to date for ccm.js v28.0.0.
-
 # Overview
 
 The [[ccmjs framework]] provides a service for asynchronous loading of resources that can be used with `ccm.load()`.
