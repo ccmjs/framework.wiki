@@ -1,6 +1,6 @@
 > This documentation is up to date for ccm.js v28.0.0.
 
-## Overview
+# Overview
 
 Versioning and dependency management are a fundamental challenge in large-scale web applications.
 
@@ -9,7 +9,7 @@ Traditional JavaScript frameworks typically assume a single shared runtime per a
 CCM addresses these issues by treating framework versions and component versions as isolated, first-class entities.
 This enables multiple versions of the framework and multiple versions of the same component to coexist on the same web page without conflict.
 
-## Framework Versioning
+# Framework Versioning
 
 The currently active framework version can be queried programmatically:
 
@@ -41,7 +41,7 @@ Each entry represents a fully independent framework instance.
 Every ccmjs version operates exclusively within its own namespace.
 As a result, different parts of a web page may operate on different ccmjs versions simultaneously.
 
-## Component Versioning
+# Component Versioning
 
 Each CCM component is uniquely identified by its name and may optionally declare a version:
 
@@ -64,7 +64,7 @@ They are part of the component’s identity and affect loading, instantiation, a
 
 By convention, the filename of a versioned component must contain the version number to be valid.
 
-## Binding Between Components and Framework Versions
+# Binding Between Components and Framework Versions
 
 Each CCM component explicitly references the ccmjs version it depends on.
 As a result, a component is always instantiated by the framework version it references.
