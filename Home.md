@@ -1,9 +1,9 @@
-## Overview
+# Overview
 
 The [Client-side Component Model (CCM)](Client‚Äêside-Component-Model-(CCM)) defines a conceptual framework for developing modular and reusable web components.
 The [[ccmjs framework]] provides the official JavaScript reference implementation of this model.
 
-## Differentiation
+# Differentiation
 
 While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
 CCM focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript)-based composition and [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation)-driven configuration.
@@ -13,7 +13,7 @@ Components are loaded, configured, and instantiated dynamically in the browser ‚
 
 ccmjs components are configured via declarative data and resolve their dependencies on demand. This enables highly dynamic applications where structure and behavior can change at runtime.
 
-## Basic Principle
+# Basic Principle
 
 With the JavaScript command `ccm.start(component, config, area)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`area`). The combination of the component and its configuration results in a concrete application instance, which is then rendered into the specified area of the web page.
 
@@ -42,7 +42,7 @@ Here is an example of embedding a quiz app:
 </script>
 ```
 
-## Structure of a Component
+# Structure of a Component
 
 A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.js`. Example: `ccm.quiz.js`.
 
@@ -95,7 +95,7 @@ Usage of the `hello` component:
 
 The `<body>` of the web page then contains `Hello Mika`.
 
-## Services
+# Services
 
 ccmjs offers the following services:
 
@@ -105,7 +105,7 @@ ccmjs offers the following services:
 
 In addition, ccmjs also offers useful [[Helper Functions]] for component developers under `ccm.helper`.
 
-## Integration of Resources
+# Integration of Resources
 
 Additional dependent resources can be dynamically integrated at runtime via the `config` of a component.
 Dependencies to other resources are specified as an array in the form of `[functionName, ...params]`.
@@ -125,7 +125,7 @@ const config = {
 
 Dependencies in CCM are expressed declaratively and resolved automatically at runtime.
 
-## Design Philosophy
+# Design Philosophy
 
 ccmjs intentionally keeps its core minimal.
 
