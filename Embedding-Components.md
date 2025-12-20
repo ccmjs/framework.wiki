@@ -3,7 +3,12 @@
 Embedding in CCM is based on a strict separation between component definitions and component instances.
 A component describes what can be instantiated, while an instance represents a concrete, running app created from a component and a specific configuration.
 
-The ccmjs framework provides three closely related API functions for embedding: `ccm.component()`, `ccm.instance()`, and `ccm.start()`.
+The ccmjs framework provides three closely related API functions for embedding:
+
+* `ccm.component()` - Registering a Component Definition
+* `ccm.instance()` - Creating an Instance
+* `ccm.start()` - Creating and Running an Instance
+
 They build upon each other and differ mainly in how much control they give over instantiation and execution.
 
 # Registering a Component Definition
