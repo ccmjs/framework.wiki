@@ -1,5 +1,3 @@
-> This documentation is up to date for ccm.js v28.0.0.
-
 ## Overview
 
 The [Client-side Component Model (CCM)](Client‐side-Component-Model-(CCM)) defines a conceptual framework for developing modular and reusable web components.
