@@ -6,7 +6,7 @@ A component describes what can be instantiated, while an instance represents a c
 The ccmjs framework provides three closely related API functions for embedding:
 
 * `ccm.component()` - Registering a Component Definition
-* `ccm.instance()` - Creating an Instance
+* `ccm.instance()` - Creating a Component Instance
 * `ccm.start()` - Creating and Running an Instance
 
 They build upon each other and differ mainly in how much control they give over instantiation and execution.
@@ -86,6 +86,83 @@ The optional `config` parameter is merged with the component’s default configu
 * The returned component object is **not** an instance.
 * No DOM elements are created until `component.instance()` or `component.start()` is called.
 
+# ccm.instance()
+
+Creates and initializes a concrete instance from a registered CCM component.
+
+## Syntax
+
+```js
+ccm.instance( component [, config ] [, area ] ) → Promise<Instance>
+```
+
+| Parameter | Type | Description |
+|----------|------|-------------|
+| `component` | `Object \| string` | Component definition object, component index, or URL to a component file. If the component is not yet registered, it is registered implicitly via ccm.component(). |
+| `config` | `Object` (optional) | Instance-specific configuration. This configuration is merged with the component’s prepared default configuration and fully integrated into the instance. |
+| `area` | `Element` (optional) | DOM element into which the instance will be embedded. If omitted, an on-the-fly `<div>` is created as the instance host and can be inserted into the DOM later via `instance.host`. |
+
+## Return Value
+
+Returns a Promise that resolves to the created CCM instance.
+
+The returned instance exposes the following relevant properties:
+
+* `instance.host` – The host DOM element of the instance
+* `instance.root` – The Shadow DOM root (if enabled)
+* `instance.element` – The content element rendered by the component
+* `instance.parent` – The parent instance (if embedded as a dependency)
+* `instance.children` – Child instances created via declarative dependencies
+
+## Example
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Creating a Component Instance</title>
+    <script src="./ccm.js"></script>
+    <script type="module">
+      const instance = await ccm.instance('./ccm.hello.js', {
+        name: 'Mika'
+      });
+
+      // Insert the instance into the DOM manually
+      document.body.appendChild(instance.host);
+
+      // Start the instance explicitly
+      await instance.start();
+    </script>
+  </head>
+  <body></body>
+</html>
+```
+
+## Description
+
+`ccm.instance()` creates a concrete instance from a component and a specific configuration.
+If the component has not been registered yet, it is registered automatically using `ccm.component()`.
+
+During instance creation, the configuration is fully prepared and merged, and all declarative dependencies are resolved at runtime.
+This may include loading additional components, creating nested instances, or embedding complete applications.
+As a result, instance creation can trigger the construction of an entire dependency tree.
+
+For each instance, a dedicated DOM structure is created.
+This includes a host element (`instance.host`), an optional Shadow DOM (`instance.root`), and a content element (`instance.element`) that the component renders into.
+Shadow DOM usage can be controlled via the `config.root` property ('open', 'closed', or 'none').
+
+Each instance participates in a well-defined lifecycle.
+After creation, optional `init()` methods are invoked top-down across the dependency tree.
+Once all instances are initialized, optional `ready()` methods are executed bottom-up.
+At this stage, the instance is fully prepared but not yet running.
+
+Unlike `ccm.start()`, `ccm.instance()` does not automatically start the instance.
+This gives full control over when and how the instance is activated.
+
+
+***
+
+
 # Creating an Instance
 
 `ccm.instance()` creates a concrete instance from a registered component and a specific configuration.
@@ -104,7 +181,7 @@ At this point, the instance is fully prepared but **not yet running**.
 
 The instance is returned to the caller, who retains the only external reference to it.
 
-# Creating and Running an Instance
+# ccm.start() ...
 
 `ccm.start()` is the most convenient and commonly used embedding function.
 It combines component registration and instance creation and immediately starts the instance.
