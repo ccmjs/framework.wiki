@@ -35,8 +35,8 @@ Returns a Promise that resolves to a clone of the registered component object.
 The returned component object provides the following methods, which can be used to create instances manually:
 
 ```js
-component.instance( config [, element ] ) → Promise<Instance>
-component.start( config [, element ] ) → Promise<Instance>
+component.instance( config [, area ] ) → Promise<Instance>
+component.start( config [, area ] ) → Promise<Instance>
 ```
 
 ## Example
