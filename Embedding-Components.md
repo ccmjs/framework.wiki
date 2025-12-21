@@ -23,6 +23,11 @@ ccm.component( component [, config ] ) → Promise<Component>
 
 ## Parameters
 
+| Parameter | Type | Description |
+|----------|------|-------------|
+| `component` | `Object \| string` | Component definition object, component index, or URL to a component file. |
+| `config` | `Object` (optional) | Priority configuration that overrides or extends the component’s default configuration. This configuration is merged into the component’s base configuration and used as the default for all instances created from this component. |
+
 * `component` — Component definition object, component index, or URL to a component file.
 * `config` — Priority configuration that is merged into the component’s default configuration before instantiation. May also contain a `ccm` property to override the framework version used by the component.
 
