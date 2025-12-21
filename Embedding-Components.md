@@ -11,20 +11,78 @@ The ccmjs framework provides three closely related API functions for embedding:
 
 They build upon each other and differ mainly in how much control they give over instantiation and execution.
 
-# Registering a Component Definition
+# ccm.component()
+
+Registers a CCM component definition and prepares it for instantiation.
+
+## Syntax
+
+```js
+ccm.component( component [, config ] ) → Promise<Component>
+```
+
+## Parameters
+
+* `component` — Component definition object, component index, or URL to a component file.
+* `config` — Priority configuration that is merged into the component’s default configuration before instantiation. May also contain a `ccm` property to override the framework version used by the component.
+
+## Return Value
+
+Returns a Promise that resolves to a clone of the registered component object.
+
+The returned component object provides the following methods, which can be used to create instances manually:
+
+```js
+component.instance( config [, element ] ) → Promise<Instance>
+component.start( config [, element ] ) → Promise<Instance>
+```
+
+## Example
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Registering a Component Definition</title>
+    <script src="./ccm.js"></script>
+    <script type="module">
+      // Load and register the component once
+      const component = await ccm.component("./ccm.hello.js", {
+        name: "Mika", // default configuration
+      });
+
+      // Create and start multiple instances with different configurations
+      component.start({ name: "Jane" }, document.getElementById("div1"));
+      component.start({ name: "John" }, document.getElementById("div2"));
+      component.start({}, document.getElementById("div3"));
+    </script>
+  </head>
+  <body>
+    <div id="div1"></div>
+    <div id="div2"></div>
+    <div id="div3"></div>
+  </body>
+</html>
+```
+
+## Description
 
 `ccm.component()` is the lowest-level entry point for embedding.
-It loads a component definition (by object, index, or URL), validates it, and registers it in the framework.
+It loads a component definition, resolves the required ccmjs framework version, and registers the component internally.
+If the component depends on a different ccmjs version than the currently active one, the required version is automatically loaded and the operation is delegated to that framework instance.
+As a result, every component is always bound to its own compatible ccmjs version.
 
-During this process, ccmjs determines the framework version required by the component.
-If that version is not yet present on the page, it is loaded automatically and the registration is delegated to the correct framework instance. As a result, every component is always bound to its own compatible ccmjs version.
+The component definition is registered once per version and stored in a private internal registry.
+External JavaScript code only receives a cloned copy of the component object.
+This ensures that once a component version is registered, it cannot be modified accidentally or intentionally by other scripts.
 
-The function does not create an instance.
-Instead, it returns a clone of the registered component object.
-The original component definition remains encapsulated inside the framework and cannot be modified from the outside.
-This ensures that once a component version is registered, it cannot be modified by other components or application code.
+The optional `config` parameter is merged with the component’s default configuration and serves as the base configuration for all instances created from this component.
 
-The returned component object provides convenience methods such as `component.instance()` and `component.start()`, which can be used to create instances manually.
+## Notes
+
+* Calling `ccm.component()` multiple times for the same component and version does not reload or re-register the component.
+* The returned component object is **not** an instance.
+* No DOM elements are created until `component.instance()` or `component.start()` is called.
 
 # Creating an Instance
 
