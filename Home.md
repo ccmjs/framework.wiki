@@ -26,7 +26,7 @@ Here is an example of embedding a quiz app:
 <body>
 <script src="https://ccmjs.github.io/framework/ccm.js"></script>
 <script>
-  ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.js", {
+  ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.mjs", {
     feedback: true,
     questions: [
       {
@@ -44,7 +44,7 @@ Here is an example of embedding a quiz app:
 
 # Structure of a Component
 
-A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.js`. Example: `ccm.quiz.js`.
+A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.mjs`. Example: `ccm.quiz.mjs`.
 
 The content of a component has the following structure:
 
@@ -87,7 +87,7 @@ Usage of the `hello` component:
 <body>
 <script src="https://ccmjs.github.io/framework/ccm.js"></script>
 <script>
-  ccm.start("./ccm.hello.js", {
+  ccm.start("./ccm.hello.mjs", {
     name: "Mika"                 // overrides "World" in the default configuration
   }, document.body);
 </script>
@@ -117,9 +117,9 @@ const config = {
   css: ["ccm.load", "./styles.css"],                            // CSS
   store: ["ccm.store", {name: "mycollection"}],                 // datastore
   dataset: ["ccm.get", {name: "mycollection"}, "mykey"],        // single dataset
-  comp: ["ccm.component", "./ccm.component.js", {/*config*/}],  // component object
-  inst: ["ccm.instance", "./ccm.component.js", {/*config*/}],   // instance from a component
-  app: ["ccm.start", "./ccm.component.js", {/*config*/}]        // directly started instance
+  comp: ["ccm.component", "./ccm.component.mjs", {/*config*/}], // component object
+  inst: ["ccm.instance", "./ccm.component.mjs", {/*config*/}],  // instance from a component
+  app: ["ccm.start", "./ccm.component.mjs", {/*config*/}]       // directly started instance
 };
 ```
 
@@ -144,7 +144,7 @@ In addition to JavaScript-based embedding, ccmjs also supports declarative compo
 <meta charset="UTF-8">
 <body>
 <script src="https://ccmjs.github.io/framework/ccm.js"></script>
-<ccm component="./ccm.hello.js" config='{"name":"Mika"}'></ccm>
+<ccm-app component="./ccm.hello.mjs" config='{"name":"Mika"}'></ccm-app>
 ```
 
 This feature is optional and intended as a convenience mechanism.
