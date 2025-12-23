@@ -44,7 +44,7 @@ Here is an example of embedding a quiz app:
 
 # Structure of a Component
 
-A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.js` or `.mjs`. Example: `ccm.quiz.js`.
+A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with the file extension `.js` or `.mjs`. Example: `ccm.quiz.js`.
 
 The content of a component has the following structure:
 
