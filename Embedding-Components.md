@@ -67,6 +67,14 @@ component.start( config [, area ] ) → Promise<Instance>
 </html>
 ```
 
+The web page then contains:
+
+```
+Hello Jane
+Hello John
+Hello Mika
+```
+
 ## Description
 
 `ccm.component()` is the lowest-level entry point for embedding.
