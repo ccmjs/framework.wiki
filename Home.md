@@ -117,8 +117,8 @@ const config = {
   css: ["ccm.load", "./styles.css"],                            // CSS
   store: ["ccm.store", {name: "mycollection"}],                 // datastore
   dataset: ["ccm.get", {name: "mycollection"}, "mykey"],        // single dataset
-  comp: ["ccm.component", "./ccm.component.mjs", {/*config*/}], // component definition
-  inst: ["ccm.instance", "./ccm.component.mjs", {/*config*/}],  // component instance
+  comp: ["ccm.component", "./ccm.component.mjs", {/*config*/}], // component object
+  inst: ["ccm.instance", "./ccm.component.mjs", {/*config*/}],  // instance of a component
   app: ["ccm.start", "./ccm.component.mjs", {/*config*/}]       // directly started instance
 };
 ```
