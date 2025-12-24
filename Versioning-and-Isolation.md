@@ -21,7 +21,7 @@ The currently active framework version can be queried programmatically:
 </script>
 ```
 
-Everything around ccmjs is encapsulated in a single global namespace `window.ccm`.
+Everything around ccmjs is encapsulated in a single global namespace: `window.ccm`.
 The first ccmjs version loaded on a web page initializes this object and uses it as a version registry.
 Each framework version registers itself under its own version key.
 The `window.ccm` object therefore acts as a version registry rather than a shared runtime.
