@@ -17,7 +17,7 @@ The currently active framework version can be queried programmatically:
 <body>
 <script src="https://ccmjs.github.io/framework/versions/ccm-28.0.0.js"></script>
 <script>
-  console.log(ccm.version()); // '28.0.0'
+  console.log(ccm.version); // '28.0.0'
 </script>
 ```
 
@@ -49,7 +49,7 @@ Each CCM component is uniquely identified by its name and may optionally declare
 // ccm.quiz-2.1.0.js
 export const component = {
   name: 'quiz',
-  version: [2, 1, 0],
+  version: "2.1.0",
   ccm: 'https://ccmjs.github.io/framework/ccm-28.0.0.js',
   config: {/*...*/},
   Instance: function () {
