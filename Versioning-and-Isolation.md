@@ -39,6 +39,8 @@ Each entry represents a fully independent framework instance.
 Every ccmjs version operates exclusively within its own namespace.
 As a result, different parts of a web page may operate on different ccmjs versions simultaneously.
 
+The first loaded ccmjs version is additionally exposed directly as window.ccm, allowing calls such as ccm.start() without explicit version addressing.
+
 # Component Versioning
 
 Each CCM component is uniquely identified by its name and may optionally declare a version:
