@@ -78,7 +78,7 @@ The framework version used by the component can be adjusted at runtime during em
 <body>
 <script src="https://ccmjs.github.io/framework/versions/ccm-28.0.0.js"></script>
 <script>
-  ccm.start("./ccm.quiz-2.1.0.js", {
+  ccm.start("https://ccmjs.github.io/quiz/versions/ccm.quiz-2.1.0.mjs", {
     ccm: "https://ccmjs.github.io/framework/versions/ccm-27.5.0.js"
   }, document.body);
 </script>
