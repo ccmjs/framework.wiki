@@ -54,7 +54,7 @@ CCM supports [Subresource Integrity](https://en.wikipedia.org/wiki/Subresource_I
 ccm.start(
   "./ccm.quiz.mjs#sha384-...",    // component loaded with SRI
   {
-    ccm: "./ccm.js#sha384-...",   // ccmjs framework loaded with SRI
+    ccm: "./ccm.js#sha384-...",   // used ccmjs version loaded with SRI
     css: [ "ccm.load", {
       url: "styles.css",
       attr: {
