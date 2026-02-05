@@ -11,8 +11,8 @@ const instance = await ccm.instance("./ccm.quiz.mjs", {
 await instance.start();
 
 // ❌ Not possible:
-window.findInstance(instance)  // not possible
-document.querySelector(...)    // no access to instance logic
+window.findInstance(instance); // not possible
+document.querySelector(...);   // no access to instance logic
 ```
 
 Externally loaded or compromised scripts cannot “discover” or hijack running instances.
