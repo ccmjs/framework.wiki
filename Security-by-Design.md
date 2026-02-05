@@ -23,7 +23,7 @@ Externally loaded or compromised scripts cannot “discover” or hijack running
 
 # Immutable Component Registration
 
-`ccm.component()` never exposes the internally registered component definition. Instead, it returns a clone, preventing external scripts from modifying the original component.
+Component definitions themselves are also encapsulated. When a component is registered, the original definition is stored privately inside the framework and is never exposed globally. Calls to ccm.component() return only a cloned copy of the registered component object. This ensures that once a component version is registered, it cannot be modified accidentally or intentionally by other scripts.
 
 ```js
 const comp = await ccm.component("./ccm.hello.mjs");
