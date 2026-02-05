@@ -38,7 +38,7 @@ Once a component version is registered, it is protected from accidental or malic
 
 # Subresource Integrity (SRI)
 
-CCM supports Subresource Integrity when loading components or resources, ensuring that only trusted code is executed.
+CCM supports [Subresource Integrity](https://en.wikipedia.org/wiki/Subresource_Integrity) when loading components or resources, ensuring that only trusted code is executed.
 
 ```js
 ccm.start(
