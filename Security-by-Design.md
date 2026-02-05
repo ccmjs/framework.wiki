@@ -85,7 +85,7 @@ Even if a CDN or server is compromised, manipulated resources are rejected by th
 
 # Shadow DOM Isolation (optional & configurable)
 
-Each component instance is rendered inside a Shadow DOM by default, with configurable control over its openness.
+Each component instance is rendered inside a [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM) by default, with configurable control over its openness.
 
 The `root` configuration option supports the following values:
 
