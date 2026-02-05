@@ -40,10 +40,35 @@ Once a component version is registered, it is protected from accidental or malic
 
 CCM supports Subresource Integrity when loading components or resources, ensuring that only trusted code is executed.
 
+```js
 ccm.start(
-  "https://example.com/ccm.quiz.mjs#sha384-abc123...",
-  { /* config */ }
+  "./ccm.quiz.mjs#sha384-...",
+  {
+    ccm: "./ccm.js#sha384-...",
+    css: ["ccm.load", {
+      url: "styles.css",
+      attr: {
+        integrity: "sha384-...",
+        crossorigin: "anonymous"
+      }
+    },
+    js: ["ccm.load", {
+      url: "script.js",
+      attr: {
+        integrity: "sha384-...",
+        crossorigin: "anonymous"
+      }
+    },
+    module: ["ccm.load", {
+      url: "./module.mjs",
+      attr: {
+        integrity: "sha384-...",
+        crossorigin: "anonymous"
+      }
+    }
+  }
 );
+```
 
 Even if a CDN or server is compromised, manipulated resources are rejected by the browser.
 
