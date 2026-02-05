@@ -18,13 +18,13 @@ ccmjs components are configured via declarative data and resolve their dependenc
 CCM is designed as a lightweight, runtime-based model.
 To work productively with CCM, basic knowledge of standard web technologies is expected:
 
-- HTML and CSS
+- [HTML](https://en.wikipedia.org/wiki/HTML) and [CSS](https://en.wikipedia.org/wiki/CSS)
 - JavaScript (ES6+)
 - DOM selection and manipulation
 - Asynchronous programming using `async` / `await`
 - JSON as a configuration format
 - ES6 modules (`import` / `export`)
-- Basic understanding of the Shadow DOM (conceptually)
+- Basic understanding of the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM) (conceptually)
 
 No build tools, bundlers, or framework-specific knowledge are required.
 
