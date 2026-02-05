@@ -3,6 +3,20 @@
 The [Client-side Component Model (CCM)](Client‐side-Component-Model-(CCM)) defines a conceptual framework for developing modular and reusable web components.
 The [[ccmjs framework]] provides the official JavaScript reference implementation of this model.
 
+# Prerequisites
+
+CCM is designed as a lightweight, runtime-based model.
+To work productively with CCM, basic knowledge of standard web technologies is expected:
+
+- HTML and CSS
+- JavaScript (ES6+)
+- DOM selection and manipulation
+- Asynchronous programming using `async` / `await`
+- JSON as a configuration format
+- ES6 modules (`import` / `export`)
+
+No build tools, bundlers, or framework-specific knowledge are required.
+
 # Differentiation
 
 While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
