@@ -167,6 +167,6 @@ which enables dynamic composition, runtime configuration, and full programmatic 
 [[Versioning and Isolation]] are core design principles of ccmjs.
 Both the framework and CCM components are explicitly versioned, allowing multiple framework versions and multiple versions of the same component to safely coexist on the same web page. Each component is bound to a specific ccmjs version and executes within its own namespace, preventing global conflicts and enabling independent evolution.
 
-[[Security and Isolation]] are inherent aspects of the CCM design.
+CCM has [[Security by Design]].
 Component instances are created and accessed exclusively via explicit JavaScript references returned by `ccm.start()` or `ccm.instance()`.
 They are not exposed through global variables or the DOM, which prevents externally loaded scripts from accessing or interfering with component instances unless a reference is explicitly shared. Additional isolation can be achieved using the Shadow DOM, which can be configured per instance, and Subresource Integrity (SRI) is supported for loading components and external resources. CCM itself is agnostic to data storage; persistence and access control are provided by optional services.
