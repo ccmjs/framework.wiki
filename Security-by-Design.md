@@ -48,7 +48,8 @@ Once a component is registered, it is protected from accidental or malicious mut
 
 # Subresource Integrity (SRI)
 
-CCM supports [Subresource Integrity](https://en.wikipedia.org/wiki/Subresource_Integrity) when loading components or resources, ensuring that only trusted code is executed.
+CCM supports [Subresource Integrity](https://en.wikipedia.org/wiki/Subresource_Integrity) when loading components or resources,
+ensuring that only resources matching a known cryptographic hash are executed.
 
 ```js
 ccm.start(
@@ -80,7 +81,7 @@ ccm.start(
 );
 ```
 
-Even if a CDN or server is compromised, manipulated resources are rejected by the browser.
+Even if a CDN or server is compromised, manipulated resources are rejected by the browser because the integrity hash no longer matches.
 
 # Shadow DOM Isolation (optional & configurable)
 
