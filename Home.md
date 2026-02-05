@@ -22,8 +22,8 @@ To work productively with CCM, basic knowledge of standard web technologies is e
 - JavaScript (ES6+)
 - [DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) selection and manipulation
 - Asynchronous programming using `async` / `await`
-- JSON as a configuration format
-- ES6 modules (`import` / `export`)
+- [JSON](https://en.wikipedia.org/wiki/JSON) as a configuration format
+- [ES6 modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (`import` / `export`)
 - Basic understanding of the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM) (conceptually)
 
 No build tools, bundlers, or framework-specific knowledge are required.
