@@ -62,17 +62,17 @@ ccm.start(
         crossorigin: "anonymous"
       }
     }],
-    js: [ "ccm.load", {           // JS loaded with SRI
+    js: [ "ccm.load", {
       url: "script.js",
       attr: {
-        integrity: "sha384-...",
+        integrity: "sha384-...",  // JS loaded with SRI
         crossorigin: "anonymous"
       }
     }],
-    module: [ "ccm.load", {       // Module loaded with SRI
+    module: [ "ccm.load", {
       url: "./module.mjs",
       attr: {
-        integrity: "sha384-...",
+        integrity: "sha384-...",  // Module loaded with SRI
         crossorigin: "anonymous"
       }
     }]
