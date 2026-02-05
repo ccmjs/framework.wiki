@@ -3,6 +3,16 @@
 The [Client-side Component Model (CCM)](Client‐side-Component-Model-(CCM)) defines a conceptual framework for developing modular and reusable web components.
 The [[ccmjs framework]] provides the official JavaScript reference implementation of this model.
 
+# Differentiation
+
+While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
+ccmjs focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript)-based composition and [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation)-driven configuration.
+
+Unlike frameworks such as [Angular](https://angular.io/), [React](https://react.dev/), or [Vue](https://vuejs.org/), ccmjs composes components at runtime.
+Components are loaded, configured, and instantiated dynamically in the browser — without a build step or bundler, and without prior compilation.
+
+ccmjs components are configured via declarative data and resolve their dependencies on demand. This enables highly dynamic applications where structure and behavior can change at runtime.
+
 # Prerequisites
 
 CCM is designed as a lightweight, runtime-based model.
@@ -16,16 +26,6 @@ To work productively with CCM, basic knowledge of standard web technologies is e
 - ES6 modules (`import` / `export`)
 
 No build tools, bundlers, or framework-specific knowledge are required.
-
-# Differentiation
-
-While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
-ccmjs focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript)-based composition and [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation)-driven configuration.
-
-Unlike frameworks such as [Angular](https://angular.io/), [React](https://react.dev/), or [Vue](https://vuejs.org/), ccmjs composes components at runtime.
-Components are loaded, configured, and instantiated dynamically in the browser — without a build step or bundler, and without prior compilation.
-
-ccmjs components are configured via declarative data and resolve their dependencies on demand. This enables highly dynamic applications where structure and behavior can change at runtime.
 
 # Basic Principle
 
