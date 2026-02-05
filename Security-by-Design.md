@@ -51,14 +51,14 @@ ccm.start(
         integrity: "sha384-...",  // CSS loaded with SRI
         crossorigin: "anonymous"
       }
-    },
+    }],
     js: ["ccm.load", {            // JS loaded with SRI
       url: "script.js",
       attr: {
         integrity: "sha384-...",
         crossorigin: "anonymous"
       }
-    },
+    }],
     module: ["ccm.load", {        // Module loaded with SRI
       url: "./module.mjs",
       attr: {
