@@ -29,7 +29,7 @@ Component definitions are encapsulated by the framework. When a component is reg
 let comp = await ccm.component("./ccm.hello.mjs");
 
 // This modifies only the cloned copy
-comp.config.name = "Eve";
+comp.config.hacked = true;
 
 // The internally registered component remains unchanged
 
