@@ -114,8 +114,8 @@ The `<body>` of the web page then contains `Hello Mika`.
 
 ccmjs offers the following services:
 
-* [[Embedding Components]]: `ccm.component()`, `ccm.instance()`, `ccm.start()`
 * [[Loading Resources]]: `ccm.load()`
+* [[Embedding Components]]: `ccm.component()`, `ccm.instance()`, `ccm.start()`
 * [[Data Management]]: `ccm.store()`, `ccm.get()`
 
 In addition, ccmjs also offers useful [[Helper Functions]] for component developers under `ccm.helper`.
