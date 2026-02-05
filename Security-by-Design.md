@@ -1,18 +1,56 @@
 # Encapsulation by Reference (no global access)
 
-Component instances are never globally accessible. The only way to interact with an instance is through the JavaScript reference explicitly returned by `ccm.start()` or `ccm.instance()`.
+Component instances are created and accessed exclusively via explicit JavaScript references returned by `ccm.start()` or `ccm.instance()`. There is no global registry of running instances and no implicit access via the DOM or global variables. As a result, externally loaded JavaScript code cannot discover or interact with component instances unless it has been given an explicit reference.
 
 ```js
-const instance = await ccm.start("./ccm.quiz.mjs", {
+const instance = await ccm.instance("./ccm.quiz.mjs", {
   questions: [ /* ... */ ]
 }, document.body);
 
 // Only this reference can access the instance
-instance.start();
+await instance.start();
 
 // ❌ Not possible:
-window.instance            // undefined
-document.querySelector(...) // no access to instance logic
+window.findInstance(instance)  // not possible
+document.querySelector(...)    // no access to instance logic
 ```
 
 Externally loaded or compromised scripts cannot “discover” or hijack running instances.
+
+# Immutable Component Registration
+
+`ccm.component()` never exposes the internally registered component definition. Instead, it returns a clone, preventing external scripts from modifying the original component.
+
+```js
+const comp = await ccm.component("./ccm.hello.mjs");
+
+// This modifies only the clone
+comp.config.name = "Eve";
+
+// The internally registered component remains unchanged
+```
+
+Once a component version is registered, it is protected from accidental or malicious mutation by third-party JavaScript.
+
+# Subresource Integrity (SRI)
+
+CCM supports Subresource Integrity when loading components or resources, ensuring that only trusted code is executed.
+
+ccm.start(
+  "https://example.com/ccm.quiz.mjs#sha384-abc123...",
+  { /* config */ }
+);
+
+Even if a CDN or server is compromised, manipulated resources are rejected by the browser.
+
+# Shadow DOM Isolation (optional & configurable)
+
+Each instance can be isolated using Shadow DOM, with full control over its openness.
+
+```js
+ccm.start("./ccm.widget.mjs", {
+  root: "closed"
+}, document.body);
+```
+
+DOM structure, styles, and internal markup can be completely hidden from external scripts.
