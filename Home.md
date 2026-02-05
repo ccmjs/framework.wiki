@@ -24,6 +24,7 @@ To work productively with CCM, basic knowledge of standard web technologies is e
 - Asynchronous programming using `async` / `await`
 - JSON as a configuration format
 - ES6 modules (`import` / `export`)
+- Basic understanding of the Shadow DOM (conceptually)
 
 No build tools, bundlers, or framework-specific knowledge are required.
 
