@@ -45,27 +45,27 @@ ccm.start(
   "./ccm.quiz.mjs#sha384-...",    // component loaded with SRI
   {
     ccm: "./ccm.js#sha384-...",   // ccmjs loaded with SRI
-    css: ["ccm.load", {
+    css: [ "ccm.load", {
       url: "styles.css",
       attr: {
         integrity: "sha384-...",  // CSS loaded with SRI
         crossorigin: "anonymous"
       }
     }],
-    js: ["ccm.load", {            // JS loaded with SRI
+    js: [ "ccm.load", {           // JS loaded with SRI
       url: "script.js",
       attr: {
         integrity: "sha384-...",
         crossorigin: "anonymous"
       }
     }],
-    module: ["ccm.load", {        // Module loaded with SRI
+    module: [ "ccm.load", {       // Module loaded with SRI
       url: "./module.mjs",
       attr: {
         integrity: "sha384-...",
         crossorigin: "anonymous"
       }
-    }
+    }]
   }
 );
 ```
