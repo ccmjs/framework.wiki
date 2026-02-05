@@ -113,7 +113,7 @@ The `<body>` of the web page then contains `Hello Mika`.
 
 ccmjs offers the following services:
 
-* [[Embedding Components]]: `ccm.start()`, `ccm.component()`, `ccm.instance()`
+* [[Embedding Components]]: `ccm.component()`, `ccm.instance()`, `ccm.start()`
 * [[Loading Resources]]: `ccm.load()`
 * [[Data Management]]: `ccm.store()`, `ccm.get()`
 
