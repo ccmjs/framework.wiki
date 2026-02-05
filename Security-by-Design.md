@@ -11,7 +11,7 @@ const instance = await ccm.instance("./ccm.quiz.mjs", {
 await instance.start();
 
 // ❌ Not possible:
-window.findInstance(instance); // not possible
+window.findInstance(instance); // cannot be find
 document.querySelector(...);   // no access to instance logic
 ```
 
