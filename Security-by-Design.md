@@ -44,7 +44,7 @@ comp = await ccm.component({
 console.log(comp.hacked);  // undefined
 ```
 
-Once a component version is registered, it is protected from accidental or malicious mutation by externally loaded JavaScript.
+Once a component is registered, it is protected from accidental or malicious mutation by externally loaded JavaScript.
 
 # Subresource Integrity (SRI)
 
