@@ -1,3 +1,7 @@
+# Overview
+
+CCM follows a security-by-design approach that is rooted in strict encapsulation, explicit references, and controlled resource loading.
+
 # Encapsulation by Reference (no global access)
 
 Component instances are created and accessed exclusively via explicit JavaScript references returned by `ccm.start()` or `ccm.instance()`. There is no global registry of running instances and no implicit access via the DOM or global variables. As a result, externally loaded JavaScript code cannot discover or interact with component instances unless it has been given an explicit reference.
