@@ -20,7 +20,7 @@ To work productively with CCM, basic knowledge of standard web technologies is e
 
 - [HTML](https://en.wikipedia.org/wiki/HTML) and [CSS](https://en.wikipedia.org/wiki/CSS)
 - JavaScript (ES6+)
-- DOM selection and manipulation
+- [DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) selection and manipulation
 - Asynchronous programming using `async` / `await`
 - JSON as a configuration format
 - ES6 modules (`import` / `export`)
