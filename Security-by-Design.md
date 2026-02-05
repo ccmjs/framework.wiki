@@ -85,12 +85,18 @@ Even if a CDN or server is compromised, manipulated resources are rejected by th
 
 # Shadow DOM Isolation (optional & configurable)
 
-Each instance can be isolated using Shadow DOM, with full control over its openness.
+Each component instance is rendered inside a Shadow DOM by default, with configurable control over its openness.
+
+The `root` configuration option supports the following values:
+
+- `"open"` (default): a Shadow DOM is created and accessible via `instance.root`
+- `"closed"`: a Shadow DOM is created but not externally accessible
+- `"none"`: no Shadow DOM is used; the component renders directly into the host element
 
 ```js
-ccm.start("./ccm.widget.mjs", {
+ccm.start("./ccm.hello.mjs", {
   root: "closed"
 }, document.body);
 ```
 
-DOM structure, styles, and internal markup can be completely hidden from external scripts.
+When enabled, the Shadow DOM encapsulates DOM structure, styles, and internal markup from external scripts, reducing accidental interference and improving isolation.
