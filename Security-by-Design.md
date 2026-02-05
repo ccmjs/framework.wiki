@@ -31,10 +31,10 @@ let comp = await ccm.component("./ccm.hello.mjs");
 // This modifies only the cloned copy
 comp.config.hacked = true;
 
-// The internally registered component remains unchanged
+// The internally registered component version remains unchanged
 
-// Re-registering a component with the same name does not override the original
-// definition, but only returns a clone of the already registered component.
+// Re-registering a component with the same name and version does not override the
+// original definition, but only returns a clone of the already registered component.
 comp = await ccm.component({
   name: "hello",
   hacked: true,
