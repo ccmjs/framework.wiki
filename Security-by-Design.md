@@ -23,18 +23,28 @@ Externally loaded or compromised scripts cannot “discover” or hijack running
 
 # Immutable Component Registration
 
-Component definitions themselves are also encapsulated. When a component is registered, the original definition is stored privately inside the framework and is never exposed globally. Calls to ccm.component() return only a cloned copy of the registered component object. This ensures that once a component version is registered, it cannot be modified accidentally or intentionally by other scripts.
+Component definitions are encapsulated by the framework. When a component is registered, the original definition is stored privately inside the ccmjs framework and is never exposed globally. Calls to `ccm.component()` return only a cloned copy of the registered component object. This ensures that once a component version is registered, it cannot be modified accidentally or intentionally by other scripts.
 
 ```js
-const comp = await ccm.component("./ccm.hello.mjs");
+let comp = await ccm.component("./ccm.hello.mjs");
 
-// This modifies only the clone
+// This modifies only the cloned copy
 comp.config.name = "Eve";
 
 // The internally registered component remains unchanged
+
+// Re-registering a component with the same name does not override the original
+// definition, but only returns a clone of the already registered component.
+comp = await ccm.component({
+  name: "hello",
+  hacked: true,
+  // ...
+});
+
+console.log(comp.hacked);  // undefined
 ```
 
-Once a component version is registered, it is protected from accidental or malicious mutation by third-party JavaScript.
+Once a component version is registered, it is protected from accidental or malicious mutation by externally loaded JavaScript.
 
 # Subresource Integrity (SRI)
 
