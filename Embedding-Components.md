@@ -42,7 +42,7 @@ component.start( config [, area ] ) → Promise<Instance>
 ## Example
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <title>Registering a Component Definition</title>
@@ -125,7 +125,7 @@ The returned instance exposes the following relevant properties:
 ## Example
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <title>Creating a Component Instance</title>
