@@ -106,7 +106,7 @@ ccm.instance( component [, config ] [, area ] ) → Promise<Instance>
 
 | Parameter | Type | Description |
 |----------|------|-------------|
-| `component` | `Object \| string` | Component definition object, component index, or URL to a component file. If the component is not yet registered, it is registered implicitly via ccm.component(). |
+| `component` | `Object \| string` | Component definition object, component index, or URL to a component file. If the component is not yet registered, it is registered implicitly via `ccm.component()`. |
 | `config` | `Object` (optional) | Instance-specific configuration. This configuration is merged with the component’s prepared default configuration and fully integrated into the instance. |
 | `area` | `Element` (optional) | DOM element into which the instance will be embedded. If omitted, an on-the-fly `<div>` is created as the instance host and can be inserted into the DOM later via `instance.host`. |
 
