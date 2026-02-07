@@ -172,23 +172,28 @@ Each instance participates in a well-defined lifecycle.
 After creation, optional `init()` methods are invoked top-down across the dependency tree.
 Once all instances are initialized, optional `ready()` methods are executed bottom-up.
 At this stage, the instance is fully prepared but not yet running.
+
 For a dependency tree like the following, lifecycle methods are executed in a strictly defined order:
 
 ```js
-ccm.instance("ccm.componentA.mjs",{
-  instance:
+ccm.instance("A", {
+  child: [ "ccm.instance", "B", {
+    child: [ "ccm.instance", "C" ]
+  }],
 });
 ```
 
-```
 Dependency tree (example):
 
+```
 A
 └─ B
    └─ C
+```
 
 Lifecycle execution order:
 
+```
 init()  (top-down):
 A → B → C
 
