@@ -213,12 +213,10 @@ ccm.instance("A", {
 });
 ```
 
-After the `ready()` phase has completed, the instance is fully prepared but **not yet running**.
-Execution of application logic begins only when the instance’s `start()` method is called.
-For instances created via `ccm.start()`, this final step happens automatically;
-for instances created via `ccm.instance()`, it is controlled explicitly by the caller.
-
 When multiple dependencies exist on the same level, the relative execution order between sibling instances is intentionally undefined.
+
+After the lifecycle initialization has completed, the instance is fully prepared but **not yet running**.
+To start execution automatically, use `ccm.start()` instead.
 
 # ccm.start()
 
