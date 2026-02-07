@@ -220,11 +220,69 @@ for instances created via `ccm.instance()`, it is controlled explicitly by the c
 
 When multiple dependencies exist on the same level, the relative execution order between sibling instances is intentionally undefined.
 
+# ccm.start()
+
+## Syntax
+
+```js
+ccm.start( component [, config ] [, area ] ) → Promise<Instance>
+```
+
+| Parameter | Type | Description |
+|----------|------|-------------|
+| `component` | `Object \| string` | Component definition object, component index, or URL to a component file. If the component is not yet registered, it is registered implicitly via `ccm.component()`. |
+| `config` | `Object` (optional) | Instance-specific configuration. This configuration is merged with the component’s prepared default configuration and fully integrated into the instance. |
+| `area` | `Element` (optional) | DOM element into which the instance will be embedded. If omitted, an on-the-fly `<div>` is created as the instance host and can be inserted into the DOM later via `instance.host`. |
+
+## Return Value
+
+Returns a Promise that resolves to the created and started CCM instance.
+
+The returned instance is identical to one created via `ccm.instance()`, exposing the same properties (`instance.host`, `instance.root`, `instance.element`, `instance.parent`, `instance.children`).
+The instance reference is returned exclusively to the caller; no global access path exists.
+
+## Example
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Creating a Component Instance</title>
+    <script src="./ccm.js"></script>
+    <script type="module">
+      const instance = await ccm.instance('./ccm.hello.js', {
+        name: 'Mika'
+      }, document.body);
+    </script>
+  </head>
+  <body></body>
+</html>
+```
+
+## Description
+
+`ccm.start()` is the highest-level and most convenient entry point for embedding components.
+It combines component registration, instance creation, lifecycle initialization, and execution into a single operation.
+
+Internally, `ccm.start()` performs the same steps as `ccm.instance()`:
+the component is registered if necessary, the configuration is prepared and merged, all declarative dependencies are resolved, and a complete dependency tree of instances is constructed.
+The standard lifecycle is then executed: optional `init()` methods are invoked top-down, followed by optional `ready()` methods executed bottom-up.
+
+After the `ready()` phase has completed, the instance is fully prepared.
+Unlike `ccm.instance()`, `ccm.start()` immediately continues by invoking the instance’s `start()` method.
+This marks the transition from structural initialization to active application logic.
+
+As a result, `ccm.start()` always returns a running instance.
+For instances created via `ccm.instance()`, this final step is intentionally omitted and must be triggered explicitly by the caller.
+
+Notes
+* `ccm.start()` is ideal for standalone apps and simple embeddings.
+* It offers the least manual control, but the most concise usage.
+* Functionally, `ccm.start()` ≙ `ccm.instance()` + automatic `instance.start()`.
+
 
 ***
 
-
-# ccm.start() ...
 
 `ccm.start()` is the most convenient and commonly used embedding function.
 It combines component registration and instance creation and immediately starts the instance.
