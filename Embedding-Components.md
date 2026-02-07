@@ -168,9 +168,14 @@ instance.host
    └─ instance.element
 ```
 
-Each instance participates in a well-defined lifecycle that spans the entire dependency tree. After an instance is created, optional `init()` methods are invoked **top-down**, starting from the root instance and continuing recursively through all dependent child instances. This phase is intended for early setup work such as preparing state or wiring internal references.
+Each instance participates in a well-defined lifecycle that spans the entire dependency tree.
+After an instance is created, optional `init()` methods are invoked **top-down**,
+starting from the root instance and continuing recursively through all dependent child instances.
+This phase is intended for early setup work such as preparing state or wiring internal references.
 
-Once all instances have been initialized, optional `ready()` methods are executed **bottom-up**, beginning with the deepest child instances and propagating back to the root. At this point, all dependencies are fully available and the instance hierarchy is stable.
+Once all instances have been initialized, optional `ready()` methods are executed **bottom-up**,
+beginning with the deepest child instances and propagating back to the root.
+At this point, all dependencies are fully available and the instance hierarchy is stable.
 
 The following simplified example illustrates this lifecycle for a linear dependency chain of three instances:
 
@@ -208,7 +213,10 @@ ccm.instance("A", {
 });
 ```
 
-After the `ready()` phase has completed, the instance is fully prepared but **not yet running**. Execution of application logic begins only when the instance’s `start()` method is called. For instances created via `ccm.start()`, this final step happens automatically; for instances created via `ccm.instance()`, it is controlled explicitly by the caller.
+After the `ready()` phase has completed, the instance is fully prepared but **not yet running**.
+Execution of application logic begins only when the instance’s `start()` method is called.
+For instances created via `ccm.start()`, this final step happens automatically;
+for instances created via `ccm.instance()`, it is controlled explicitly by the caller.
 
 When multiple dependencies exist on the same level, the relative execution order between sibling instances is intentionally undefined.
 
