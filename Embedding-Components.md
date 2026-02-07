@@ -122,6 +122,8 @@ The returned instance exposes the following relevant properties:
 * `instance.parent` – The parent instance (if embedded as a dependency)
 * `instance.children` – Child instances created via declarative dependencies
 
+The instance reference is returned exclusively to the caller. No other global access path exists, ensuring encapsulation and preventing unintended external interaction.
+
 ## Example
 
 ```html
@@ -167,6 +169,7 @@ At this stage, the instance is fully prepared but not yet running.
 Unlike `ccm.start()`, `ccm.instance()` does not automatically start the instance.
 This gives full control over when and how the instance is activated.
 
+The instance is returned to the caller, who retains the only external reference to it.
 
 ***
 
