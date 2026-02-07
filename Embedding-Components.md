@@ -278,33 +278,6 @@ Notes
 * It offers the least manual control, but the most concise usage.
 * Functionally, `ccm.start()` ≙ `ccm.instance()` + automatic `instance.start()`.
 
-
-***
-
-
-`ccm.start()` is the most convenient and commonly used embedding function.
-It combines component registration and instance creation and immediately starts the instance.
-
-Internally, it performs the same steps as `ccm.instance()`, including dependency resolution and lifecycle initialization.
-Once the instance is ready, its `start()` method is invoked automatically.
-
-This is the moment when the component renders its UI into `this.element` and activates its application logic.
-The returned value of `ccm.start()` is the created instance, already running and embedded in the specified web page area.
-
-The following applies to all this functions:
-If the component depends on a different ccmjs version, the call is delegated to the appropriate framework instance, and the result is forwarded back to the caller.
-
-# Instance Lifecycle and Rendering
-
-Every CCM instance follows the same lifecycle.
-After creation, `init()` is called (if defined), followed by `ready()`.
-Only after the entire dependency tree is ready does start() run.
-
-Rendering is always performed inside instance.element.
-The surrounding structure — including the host element, optional Shadow DOM, and Light DOM access when embedded via <ccm> — is managed by the framework.
-
-The configuration option root allows explicit control over Shadow DOM usage (`"open"`, `"closed"`, or `"none"`), enabling both strict encapsulation and seamless DOM integration.
-
 # Choosing the Right Entry Point
 
 Use `ccm.component()` when you want explicit control over component registration and instance creation.
@@ -312,3 +285,6 @@ Use `ccm.instance()` when you need full lifecycle control and want to decide you
 Use `ccm.start()` when embedding a standalone app and you want the simplest and most direct approach.
 
 All three functions are fully compatible and interoperable, differing only in their level of abstraction and control.
+
+The following applies to all this functions:
+If the component depends on a different ccmjs version, the call is delegated to the appropriate framework instance, and the result is forwarded back to the caller.
