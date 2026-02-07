@@ -174,29 +174,31 @@ Once all instances are initialized, optional `ready()` methods are executed bott
 At this stage, the instance is fully prepared but not yet running.
 For a dependency tree like the following, lifecycle methods are executed in a strictly defined order:
 
+```js
+ccm.instance("ccm.componentA.mjs",{
+  instance:
+});
+```
+
 ```
 Dependency tree (example):
 
 A
-├─ B
-│  ├─ D
-│  └─ E
-└─ C
-   └─ F
+└─ B
+   └─ C
 
 Lifecycle execution order:
 
 init()  (top-down):
-A → B → D → E → C → F
+A → B → C
 
 ready() (bottom-up):
-F → C → E → D → B → A
+C → B → A
 ```
 
 Unlike `ccm.start()`, `ccm.instance()` does not automatically start the instance.
 This gives full control over when and how the instance is activated.
 
-The instance is returned to the caller, who retains the only external reference to it.
 
 ***
 
