@@ -172,6 +172,26 @@ Each instance participates in a well-defined lifecycle.
 After creation, optional `init()` methods are invoked top-down across the dependency tree.
 Once all instances are initialized, optional `ready()` methods are executed bottom-up.
 At this stage, the instance is fully prepared but not yet running.
+For a dependency tree like the following, lifecycle methods are executed in a strictly defined order:
+
+```
+Dependency tree (example):
+
+A
+├─ B
+│  ├─ D
+│  └─ E
+└─ C
+   └─ F
+
+Lifecycle execution order:
+
+init()  (top-down):
+A → B → D → E → C → F
+
+ready() (bottom-up):
+F → C → E → D → B → A
+```
 
 Unlike `ccm.start()`, `ccm.instance()` does not automatically start the instance.
 This gives full control over when and how the instance is activated.
