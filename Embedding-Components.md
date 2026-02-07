@@ -156,7 +156,7 @@ This may include loading additional components, creating nested instances, or em
 As a result, instance creation can trigger the construction of an entire dependency tree.
 
 For each instance, a dedicated DOM structure is created.
-This includes a host element (`instance.host`), an optional Shadow DOM (`instance.root`), and a content element (`instance.element`) that the component renders into.
+This includes a host element (`instance.host`), a Shadow DOM (`instance.root`, open by default), and a content element (`instance.element`) that the component renders into.
 Shadow DOM usage can be controlled via the `config.root` property (`"open"`, `"closed"`, or `"none"`).
 
 Each instance participates in a well-defined lifecycle.
