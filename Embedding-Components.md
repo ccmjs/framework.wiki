@@ -224,24 +224,6 @@ When multiple dependencies exist on the same level, the relative execution order
 ***
 
 
-# Creating an Instance
-
-`ccm.instance()` creates a concrete instance from a registered component and a specific configuration.
-If the component is not yet registered, it is registered implicitly using `ccm.component()`.
-
-Instance creation is more than simple object construction.
-The configuration is fully prepared and merged, all declarative dependencies are resolved at runtime, and a DOM structure is created for the instance. Each instance receives its own host element (`instance.host`), an optional Shadow DOM (`instance.root`), and a dedicated content element (`instance.element`) that the component can render into.
-
-If a component reuses other components or instances via declarative dependencies, a dependency tree emerges at runtime.
-Each instance knows its parent (`instance.parent`) and its children (`instance.children`), and the created instance becomes the root of this tree.
-
-After creation, all involved instances are initialized in a well-defined lifecycle order.
-First, optional `init()` methods are called top-down.
-After that, optional `ready()` methods are executed bottom-up.
-At this point, the instance is fully prepared but **not yet running**.
-
-The instance is returned to the caller, who retains the only external reference to it.
-
 # ccm.start() ...
 
 `ccm.start()` is the most convenient and commonly used embedding function.
