@@ -168,22 +168,11 @@ instance.host
    └─ instance.element
 ```
 
-Each instance participates in a well-defined lifecycle.
-After creation, optional `init()` methods are invoked top-down across the dependency tree.
-Once all instances are initialized, optional `ready()` methods are executed bottom-up.
-At this stage, the instance is fully prepared but not yet running.
+Each instance participates in a well-defined lifecycle that spans the entire dependency tree. After an instance is created, optional `init()` methods are invoked **top-down**, starting from the root instance and continuing recursively through all dependent child instances. This phase is intended for early setup work such as preparing state or wiring internal references.
 
-For a dependency tree like the following, lifecycle methods are executed in a strictly defined order:
+Once all instances have been initialized, optional `ready()` methods are executed **bottom-up**, beginning with the deepest child instances and propagating back to the root. At this point, all dependencies are fully available and the instance hierarchy is stable.
 
-```js
-ccm.instance("A", {
-  child: [ "ccm.instance", "B", {
-    child: [ "ccm.instance", "C" ]
-  }],
-});
-```
-
-Dependency tree (example):
+The following simplified example illustrates this lifecycle for a linear dependency chain of three instances:
 
 ```
 A
@@ -191,18 +180,37 @@ A
    └─ C
 ```
 
-Lifecycle execution order:
+The resulting execution order is:
 
 ```
-init()  (top-down):
-A → B → C
-
-ready() (bottom-up):
-C → B → A
+init():  A → B → C
+ready(): C → B → A
 ```
 
-Unlike `ccm.start()`, `ccm.instance()` does not automatically start the instance.
-This gives full control over when and how the instance is activated.
+```js
+// Component A
+this.init  = async () => console.log("init A");
+this.ready = async () => console.log("ready A");
+
+// Component B
+this.init  = async () => console.log("init B");
+this.ready = async () => console.log("ready B");
+
+// Component C
+this.init  = async () => console.log("init C");
+this.ready = async () => console.log("ready C");
+
+// Embedding with declarative dependencies
+ccm.instance("A", {
+  child: [ "ccm.instance", "B", {
+    child: [ "ccm.instance", "C" ]
+  }]
+});
+```
+
+After the `ready()` phase has completed, the instance is fully prepared but **not yet running**. Execution of application logic begins only when the instance’s `start()` method is called. For instances created via `ccm.start()`, this final step happens automatically; for instances created via `ccm.instance()`, it is controlled explicitly by the caller.
+
+When multiple dependencies exist on the same level, the relative execution order between sibling instances is intentionally undefined.
 
 
 ***
