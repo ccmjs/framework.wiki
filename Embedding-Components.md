@@ -245,27 +245,11 @@ The returned instance is identical to one created via `ccm.instance()` and expos
 ccm.start('./ccm.hello.js', { name: 'Mika' }, document.body);
 ```
 
-Equivalent manual control using ccm.instance():
+Equivalent manual control using `ccm.instance()`:
 
 ```js
 const instance = await ccm.instance('./ccm.hello.js', { name: 'Mika' });
 await instance.start();
-```
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Creating a Component Instance</title>
-    <script src="./ccm.js"></script>
-    <script type="module">
-      const instance = await ccm.instance('./ccm.hello.js', {
-        name: 'Mika'
-      }, document.body);
-    </script>
-  </head>
-  <body></body>
-</html>
 ```
 
 ## Description
