@@ -220,26 +220,37 @@ To start execution automatically, use `ccm.start()` instead.
 
 # ccm.start()
 
+Creates, initializes, and immediately starts a CCM component instance.
+
+`ccm.start()` is a convenience wrapper around `ccm.instance()` that automatically invokes the instance’s `start()` method after the lifecycle initialization has completed.
+
 ## Syntax
 
 ```js
 ccm.start( component [, config ] [, area ] ) → Promise<Instance>
 ```
 
-| Parameter | Type | Description |
-|----------|------|-------------|
-| `component` | `Object \| string` | Component definition object, component index, or URL to a component file. If the component is not yet registered, it is registered implicitly via `ccm.component()`. |
-| `config` | `Object` (optional) | Instance-specific configuration. This configuration is merged with the component’s prepared default configuration and fully integrated into the instance. |
-| `area` | `Element` (optional) | DOM element into which the instance will be embedded. If omitted, an on-the-fly `<div>` is created as the instance host and can be inserted into the DOM later via `instance.host`. |
+The syntax and parameters are identical to `ccm.instance()`.
 
 ## Return Value
 
-Returns a Promise that resolves to the created and started CCM instance.
+Returns a Promise that resolves to the created **and started** CCM instance.
 
-The returned instance is identical to one created via `ccm.instance()`, exposing the same properties (`instance.host`, `instance.root`, `instance.element`, `instance.parent`, `instance.children`).
-The instance reference is returned exclusively to the caller; no global access path exists.
+The returned instance is identical to one created via `ccm.instance()` and exposes the same properties and guarantees.
 
 ## Example
+
+```js
+// Fully automatic: create, initialize, and run
+ccm.start('./ccm.hello.js', { name: 'Mika' }, document.body);
+```
+
+Equivalent manual control using ccm.instance():
+
+```js
+const instance = await ccm.instance('./ccm.hello.js', { name: 'Mika' });
+await instance.start();
+```
 
 ```html
 <!DOCTYPE html>
@@ -260,23 +271,27 @@ The instance reference is returned exclusively to the caller; no global access p
 ## Description
 
 `ccm.start()` is the highest-level and most convenient entry point for embedding components.
-It combines component registration, instance creation, lifecycle initialization, and execution into a single operation.
 
-Internally, `ccm.start()` performs the same steps as `ccm.instance()`:
-the component is registered if necessary, the configuration is prepared and merged, all declarative dependencies are resolved, and a complete dependency tree of instances is constructed.
-The standard lifecycle is then executed: optional `init()` methods are invoked top-down, followed by optional `ready()` methods executed bottom-up.
+Both `ccm.instance()` and `ccm.start()` perform the same steps up to lifecycle initialization:
 
-After the `ready()` phase has completed, the instance is fully prepared.
-Unlike `ccm.instance()`, `ccm.start()` immediately continues by invoking the instance’s `start()` method.
-This marks the transition from structural initialization to active application logic.
+1. Component registration (if necessary)
+2. Configuration preparation and merging
+3. Runtime dependency resolution
+4. Instance creation
+5. Lifecycle execution
+  • `init()` is invoked top-down across the dependency tree
+  • `ready()` is invoked bottom-up once all instances are initialized
 
-As a result, `ccm.start()` always returns a running instance.
-For instances created via `ccm.instance()`, this final step is intentionally omitted and must be triggered explicitly by the caller.
+After the `ready()` phase, the instance is fully prepared **but not yet running**.
+Execution of application logic begins only when the instance’s `start()` method is called.
 
-Notes
+`ccm.start()` performs this final step automatically and always returns a running instance.
+When using `ccm.instance()`, starting the instance is an explicit decision made by the caller.
+
+## Notes
+
 * `ccm.start()` is ideal for standalone apps and simple embeddings.
 * It offers the least manual control, but the most concise usage.
-* Functionally, `ccm.start()` ≙ `ccm.instance()` + automatic `instance.start()`.
 
 # Choosing the Right Entry Point
 
