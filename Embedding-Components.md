@@ -177,6 +177,10 @@ Once all instances have been initialized, optional `ready()` methods are execute
 beginning with the deepest child instances and propagating back to the root.
 At this point, all dependencies are fully available and the instance hierarchy is stable.
 
+As a rule of thumb:
+- `init()` is used for dynamic pre-configuration.
+- `ready()` is used for the first meaningful actions that require all dependencies to be present.
+
 The following simplified example illustrates this lifecycle for a linear dependency chain of three instances:
 
 ```
@@ -216,7 +220,17 @@ ccm.instance("A", {
 When multiple dependencies exist on the same level, the relative execution order between sibling instances is intentionally undefined.
 
 After the lifecycle initialization has completed, the instance is fully prepared but **not yet running**.
-To start execution automatically, use `ccm.start()` instead.
+
+At this point, it is important to distinguish between `ready()` and `start()`.
+
+The `ready()` method is part of the initialization lifecycle and is guaranteed to run at most once for a given instance.
+It finalizes preparation but does not represent the execution of application logic.
+
+In contrast, `start()` marks the execution phase of an instance.
+It is responsible for rendering, activating behavior, or otherwise running the application logic **and may be called multiple times** during the lifetime of an instance, for example when an app is restarted or re-rendered.
+
+For instances created via `ccm.start()`, this final step happens automatically.
+For instances created via `ccm.instance()`, calling `start()` is controlled explicitly by the caller.
 
 # ccm.start()
 
