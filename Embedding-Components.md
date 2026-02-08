@@ -278,11 +278,16 @@ When using `ccm.instance()`, starting the instance is an explicit decision made 
 
 # Choosing the Right Entry Point
 
-Use `ccm.component()` when you want explicit control over component registration and instance creation.
-Use `ccm.instance()` when you need full lifecycle control and want to decide yourself when an instance should start.
-Use `ccm.start()` when embedding a standalone app and you want the simplest and most direct approach.
+Use `ccm.component()` when you want explicit control over component registration and preparation without creating instances immediately.
 
-All three functions are fully compatible and interoperable, differing only in their level of abstraction and control.
+Use `ccm.instance()` when you want to create an instance and control the full lifecycle explicitly, including when (and if) the instance is started.
 
-The following applies to all this functions:
-If the component depends on a different ccmjs version, the call is delegated to the appropriate framework instance, and the result is forwarded back to the caller.
+Use `ccm.start()` when embedding a standalone application and you want instance creation, lifecycle handling, and execution to happen automatically in one step.
+
+All three functions are fully compatible and interoperable.
+They differ only in their level of abstraction and in how much control they give over instantiation and execution.
+
+The following applies to all three functions:
+If a component depends on a different ccmjs version than the currently active one,
+the call is transparently delegated to the appropriate framework instance,
+and the resulting component or instance is forwarded back to the caller.
