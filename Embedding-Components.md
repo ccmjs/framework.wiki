@@ -263,12 +263,11 @@ Both `ccm.instance()` and `ccm.start()` perform the same steps up to lifecycle i
 3. Runtime dependency resolution
 4. Instance creation
 5. Lifecycle execution
-  • `init()` is invoked top-down across the dependency tree
-  • `ready()` is invoked bottom-up once all instances are initialized
+   1. `init()` is invoked top-down across the dependency tree
+   2. `ready()` is invoked bottom-up once all instances are initialized
 
 After the `ready()` phase, the instance is fully prepared **but not yet running**.
 Execution of application logic begins only when the instance’s `start()` method is called.
-
 `ccm.start()` performs this final step automatically and always returns a running instance.
 When using `ccm.instance()`, starting the instance is an explicit decision made by the caller.
 
