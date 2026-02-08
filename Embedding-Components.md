@@ -1,7 +1,7 @@
 # Overview
 
 Embedding in CCM is based on a strict separation between component definitions and component instances.
-A component describes what can be instantiated, while an instance represents a concrete, running app created from a component and a specific configuration.
+A component describes what can be instantiated, while an instance represents a concrete app created from a component and a specific configuration.
 
 The ccmjs framework provides three closely related API functions for embedding:
 
@@ -172,6 +172,7 @@ Each instance participates in a well-defined lifecycle that spans the entire dep
 After an instance is created, optional `init()` methods are invoked **top-down**,
 starting from the root instance and continuing recursively through all dependent child instances.
 This phase is intended for early setup work such as preparing state or wiring internal references.
+This top-down execution ensures that parent instances can adjust configuration or state before child instances depend on it.
 
 Once all instances have been initialized, optional `ready()` methods are executed **bottom-up**,
 beginning with the deepest child instances and propagating back to the root.
@@ -301,7 +302,7 @@ Use `ccm.start()` when embedding a standalone application and you want instance 
 All three functions are fully compatible and interoperable.
 They differ only in their level of abstraction and in how much control they give over instantiation and execution.
 
-The following applies to all three functions:
+The following behavior applies uniformly to all three entry points:
 If a component depends on a different ccmjs version than the currently active one,
 the call is transparently delegated to the appropriate framework instance,
 and the resulting component or instance is forwarded back to the caller.
