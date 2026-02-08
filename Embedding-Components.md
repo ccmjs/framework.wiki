@@ -154,7 +154,7 @@ The instance reference is returned exclusively to the caller. No other global ac
 If the component has not been registered yet, it is registered automatically using `ccm.component()`.
 
 During instance creation, the configuration is fully prepared and merged, and all declarative dependencies are resolved at runtime.
-This may include loading additional components, creating nested instances, or embedding complete applications.
+This may include loading additional components, creating nested instances, or embedding complete apps.
 As a result, instance creation can trigger the construction of an entire dependency tree.
 
 For each instance, a dedicated DOM structure is created.
@@ -293,11 +293,11 @@ When using `ccm.instance()`, starting the instance is an explicit decision made 
 
 # Choosing the Right Entry Point
 
-Use `ccm.component()` when you want explicit control over component registration and preparation without creating instances immediately.
+Use `ccm.component()` when you want to register a component definition explicitly and prepare it for later instantiation, without creating any instances yet.
 
-Use `ccm.instance()` when you want to create an instance and control the full lifecycle explicitly, including when (and if) the instance is started.
+Use `ccm.instance()` when you want to create an instance and explicitly control when (and if) it is started.
 
-Use `ccm.start()` when embedding a standalone application and you want instance creation, lifecycle handling, and execution to happen automatically in one step.
+Use `ccm.start()` when embedding a standalone app and you want instance creation, lifecycle initialization, and execution to happen automatically in a single step.
 
 All three functions are fully compatible and interoperable.
 They differ only in their level of abstraction and in how much control they give over instantiation and execution.
