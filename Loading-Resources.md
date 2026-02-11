@@ -1,6 +1,7 @@
 # Overview
 
-The [[ccmjs framework]] provides a service for asynchronous loading of resources that can be used with `ccm.load()`.
+In CCM, resources are treated as declarative dependencies that are resolved at runtime.
+`ccm.load()` is the low-level service that powers this mechanism and can also be used directly.
 
 Examples:
 
