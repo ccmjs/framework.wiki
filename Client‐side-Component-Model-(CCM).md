@@ -10,7 +10,7 @@ Unlike traditional client-side frameworks that assume a single shared runtime an
 
 ## Component Definition
 
-A component definition represents a reusable blueprint. It describes how instances of a component are created and how they behave, but it is not itself executable application state.
+A component definition represents a reusable blueprint. It describes how instances of a component are created and how they behave, but it is not itself executable app state.
 
 A definition typically includes:
 - a unique identity (name and optionally version),
