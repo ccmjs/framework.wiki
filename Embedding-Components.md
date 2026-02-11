@@ -239,7 +239,7 @@ For instances created via `ccm.instance()`, calling `start()` is controlled expl
 
 Creates, initializes, and immediately starts a CCM component instance.
 
-`ccm.start()` is a convenience wrapper around `ccm.instance()` that automatically invokes the instance’s `start()` method after the lifecycle initialization has completed.
+`ccm.start()` does not introduce additional lifecycle behavior. It is strictly equivalent to calling `ccm.instance()` followed by `instance.start()`.
 
 ## Syntax
 
