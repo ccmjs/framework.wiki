@@ -15,6 +15,8 @@ They build upon each other and differ mainly in how much control they give over 
 
 Registers a CCM component definition and prepares it for instantiation.
 
+`ccm.component()` operates purely on the definition level. It does not create application instances but prepares a reusable component factory bound to a specific framework version.
+
 ## Syntax
 
 ```js
