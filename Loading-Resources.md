@@ -240,4 +240,8 @@ console.log( xml.querySelector('title')?.textContent );
 
 # Differentiation
 
-Unlike `fetch()`, `ccm.load()` can be used as a CCM dependency.
+Unlike `fetch()`, `ccm.load()`
+- integrates directly into CCM’s declarative dependency system,
+- supports structured parallel/sequential resolution,
+- automatically injects resources into DOM or Shadow DOM contexts,
+- and provides built-in support for SRI, XML parsing, and template extraction.
