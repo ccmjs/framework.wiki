@@ -85,5 +85,6 @@ The framework version used by the component can be adjusted at runtime during em
 ```
 
 The `ccm.start()` call is internally delegated to the corresponding framework instance.
+This mechanism allows controlled rebinding of a component to a different compatible framework version at embedding time.
 
 There is no shared global state between versions and no accidental overwriting of components, enabling long-term compatibility and independent evolution of framework and component versions.
