@@ -48,7 +48,7 @@ console.log(comp.hacked);  // undefined
 
 Once a component is registered, it is protected from accidental or malicious mutation by externally loaded JavaScript.
 
-# Subresource Integrity (SRI)
+# Verified Resource Loading (SRI)
 
 CCM supports [Subresource Integrity](https://en.wikipedia.org/wiki/Subresource_Integrity) when loading components or resources,
 ensuring that only resources matching a known cryptographic hash are executed.
