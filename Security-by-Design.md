@@ -1,7 +1,6 @@
 # Overview
 
 CCM follows a security-by-design approach that is rooted in strict encapsulation, explicit references, and controlled resource loading.
-
 It does not replace general web security practices such as CSP, input validation, or protection against XSS. It focuses on structural isolation and controlled component composition.
 
 # Encapsulation by Reference (no global access)
