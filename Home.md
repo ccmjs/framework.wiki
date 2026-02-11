@@ -30,7 +30,7 @@ No build tools, bundlers, or framework-specific knowledge are required.
 
 # Basic Principle
 
-With the JavaScript command `ccm.start(component, config, area)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`area`). The combination of the component and its configuration results in a concrete application instance, which is then rendered into the specified area of the web page.
+With the JavaScript command `ccm.start(component, config, area)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`area`). The combination of a component definition and a configuration results in a concrete component instance, whose lifecycle is executed and which is then rendered into the specified area.
 
 As soon as ccmjs is integrated into a web page, `ccm.start()` is available.
 Here is an example of embedding a quiz app:
@@ -168,4 +168,8 @@ which enables dynamic composition, runtime configuration, and full programmatic 
 [[Versioning and Isolation]] are core design principles of ccmjs.
 Both the framework and CCM components are explicitly versioned, allowing multiple framework versions and multiple versions of the same component to safely coexist on the same web page. Each component is bound to a specific ccmjs version and executes within its own namespace, preventing global conflicts and enabling independent evolution.
 
-CCM follows a [[Security by Design]] approach: components and instances are encapsulated, accessed only via explicit references, protected against external manipulation, and isolated by default through immutable registration, SRI support, and optional Shadow DOM.
+CCM follows a [[Security by Design]] approach.
+Components and instances are encapsulated and accessible only via explicit references.
+Immutable component registration prevents later modification.
+Subresource Integrity (SRI) ensures trusted resource loading.
+Shadow DOM isolation (open by default, configurable to closed or none) provides structural encapsulation.
