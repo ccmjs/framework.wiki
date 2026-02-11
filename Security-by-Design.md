@@ -5,6 +5,7 @@ It does not replace general web security practices such as CSP, input validation
 
 # Encapsulation by Reference (no global access)
 
+Access to instances follows a capability-based model: only code that holds a reference can interact with an instance.
 Component instances are created and accessed exclusively via explicit JavaScript references returned by `ccm.start()` or `ccm.instance()`. There is no global registry of running instances and no implicit access via the DOM or global variables. As a result, externally loaded JavaScript code cannot discover or interact with component instances unless it has been given an explicit reference.
 
 ```js
