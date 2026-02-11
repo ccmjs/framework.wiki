@@ -101,4 +101,4 @@ ccm.start("./ccm.hello.mjs", {
 }, document.body);
 ```
 
-When enabled, the Shadow DOM encapsulates DOM structure, styles, and internal markup from external scripts, reducing accidental interference and improving isolation.
+Shadow DOM primarily provides structural and styling isolation. It does not create a separate JavaScript execution context.
