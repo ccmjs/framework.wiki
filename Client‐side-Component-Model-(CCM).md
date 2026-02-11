@@ -1,1 +1,163 @@
---- Under Construction ---
+# Overview
+
+The Client-side Component Model (CCM) is a conceptual framework for structuring modular, reusable, and dynamically composable web apps. It defines a runtime-oriented model for building software systems from isolated, versioned, and explicitly connected components.
+
+CCM is not tied to a specific programming language or implementation. It describes an architectural and conceptual approach to client-side software engineering. The [[ccmjs framework]] provides the official JavaScript reference implementation of this model.
+
+Unlike traditional client-side frameworks that assume a single shared runtime and centralized application state, CCM treats components, configurations, and framework versions as independent and explicitly connected entities. This enables long-term compatibility, runtime flexibility, and a high degree of modularity.
+
+# Core Concepts
+
+## Component Definition
+
+A component definition represents a reusable blueprint. It describes how instances of a component are created and how they behave, but it is not itself executable application state.
+
+A definition typically includes:
+- a unique identity (name and optionally version),
+- a default configuration,
+- lifecycle logic,
+- instantiation logic.
+
+Definitions are immutable once registered. They serve as stable building blocks from which independent instances can be created.
+
+## Instance
+
+An instance is a concrete runtime realization of a component definition. It is created dynamically by combining a component definition with a configuration object.
+
+Instances encapsulate their internal state and behavior. They are accessed exclusively through explicit JavaScript references returned during instantiation. There is no implicit global access to running instances.
+
+This strict reference-based interaction model strengthens modularity and reduces unintended coupling between parts of an app.
+
+## Configuration
+
+All variability in CCM is expressed declaratively through configuration data. Instead of modifying component code, behavior is customized by providing structured configuration objects.
+
+Configuration is:
+- JSON-based,
+- composable,
+- resolved at runtime.
+
+This approach separates stable component logic from application-specific behavior and encourages reuse across different contexts.
+
+## Declarative Dependencies
+
+Dependencies between components or resources are declared explicitly within configuration data. They are not resolved through implicit imports or hidden global variables.
+
+The model defines a structured dependency description format. During instantiation, declared dependencies are resolved automatically, potentially resulting in additional component instances.
+
+Because dependencies are explicit and declarative, the resulting runtime structure is deterministic and transparent.
+
+# Runtime Composition
+
+CCM follows a runtime composition model. Components are:
+- loaded dynamically,
+- instantiated dynamically,
+- composed dynamically.
+
+There is no requirement for a build step, bundler, or precompiled dependency graph.
+Applications can be assembled, modified, or extended at runtime.
+
+This makes CCM particularly suitable for:
+- dynamic learning environments,
+- plugin-based systems,
+- microfrontend architectures,
+- long-lived platforms with evolving requirements.
+
+# Lifecycle Model
+
+Each instance participates in a structured lifecycle that ensures predictable initialization and execution.
+
+Conceptually, the lifecycle consists of two coordinated phases:
+
+## Initialization Phase (Top-Down)
+
+During initialization, configuration is prepared and dependencies are instantiated. This phase propagates from parent components to their declared child dependencies.
+
+## Ready Phase (Bottom-Up)
+
+Once dependencies are initialized, the ready phase ensures that all required subcomponents are available and prepared. This phase propagates upward through the instance tree.
+
+After lifecycle completion, execution begins explicitly. This separation guarantees that components start only when their entire dependency structure is resolved.
+
+# Versioning and Isolation
+
+Versioning is a first-class concept in CCM.
+
+Both:
+- framework versions and
+- component versions
+
+are treated as independent, isolated entities.
+
+Multiple versions of the same component and multiple framework versions may coexist within a single web page. There is no shared mutable global state between versions.
+
+This strict isolation prevents:
+- dependency conflicts,
+- accidental overrides,
+- tight coupling across unrelated parts of an app.
+
+The model therefore supports long-term compatibility and independent evolution of components and framework implementations.
+
+# Encapsulation and Interaction Model
+
+CCM enforces strict encapsulation:
+- Instances are accessible only through explicit references.
+- Component definitions cannot be modified after registration.
+- There is no global registry of running instances.
+- Dependencies must be declared explicitly.
+
+Interaction between components happens only via:
+- configuration,
+- explicit references,
+- declared interfaces.
+
+This approach aligns with capability-based design principles and reduces the architectural attack surface.
+
+# Architectural Positioning
+
+CCM shares conceptual similarities with several architectural paradigms, while maintaining its own distinct identity.
+
+It aligns with:
+- Component-Based Software Engineering (CBSE),
+- Dependency Injection principles,
+- Hexagonal Architecture (Ports & Adapters),
+- Capability-based system design,
+- Microfrontend concepts.
+
+In particular, CCM supports a hexagonal interpretation in which:
+- the component definition contains core application logic,
+- external resources and services are injected declaratively,
+- infrastructure concerns remain replaceable and loosely coupled.
+
+However, CCM does not prescribe a specific domain architecture. It defines a composition and instantiation model that can host various architectural styles.
+
+# Conceptual Execution Model
+
+Abstractly, instantiation in CCM can be described as:
+1. Load component definition
+2. Merge configuration
+3. Resolve declared dependencies
+4. Construct instance tree
+5. Execute lifecycle phases
+6. Start instance
+
+The exact syntax depends on the chosen implementation. The conceptual sequence, however, remains consistent across implementations.
+
+# Design Goals
+
+The Client-side Component Model was designed to achieve:
+- strong modularity,
+- runtime flexibility,
+- explicit dependency management,
+- strict encapsulation,
+- version isolation,
+- minimal conceptual core complexity.
+
+By separating definitions, configuration, and runtime instances, CCM enables highly dynamic and composable client-side apps without requiring centralized control structures or build-time dependency resolution.
+
+# Implementation
+
+The [[ccmjs framework]] is the official JavaScript reference implementation of CCM.
+It realizes the model’s concepts in a practical, production-ready runtime system.
+
+Alternative implementations in other programming languages or execution environments are conceptually possible, as the model itself is implementation-independent.
