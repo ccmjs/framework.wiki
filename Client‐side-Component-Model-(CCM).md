@@ -84,21 +84,14 @@ After lifecycle completion, execution begins explicitly. This separation guarant
 # Versioning and Isolation
 
 Versioning is a first-class concept in CCM.
+Framework versions and component versions are explicitly represented and enforced by the runtime model rather than treated as external metadata or build-time concerns.
 
-Both:
-- framework versions and
-- component versions
+Each framework version operates as an independent runtime instance.
+Each component version is part of the component’s identity and is bound to a specific framework version.
 
-are treated as independent, isolated entities.
+Multiple versions of the same component and multiple framework versions can therefore coexist within a single web page without interfering with one another. There is no shared mutable global state between versions, and no implicit cross-version interaction.
 
-Multiple versions of the same component and multiple framework versions may coexist within a single web page. There is no shared mutable global state between versions.
-
-This strict isolation prevents:
-- dependency conflicts,
-- accidental overrides,
-- tight coupling across unrelated parts of an app.
-
-The model therefore supports long-term compatibility and independent evolution of components and framework implementations.
+This strict isolation prevents dependency conflicts, accidental overrides, and unintended coupling between unrelated parts of an application. It allows components and framework implementations to evolve independently while maintaining long-term compatibility.
 
 # Encapsulation and Interaction Model
 
