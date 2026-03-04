@@ -51,10 +51,14 @@ Because dependencies are explicit and declarative, the resulting runtime structu
 
 ## Data Access
 
-CCM does not prescribe a specific data persistence mechanism.
-Components interact with external data sources through declaratively configured dependencies.
+CCM does not prescribe a specific data persistence mechanism. 
+Instead, data sources are treated as external dependencies that can be injected declaratively through configuration.
 
-In the ccmjs reference implementation, this abstraction is realized via the datastore API (`ccm.store()` and `ccm.get()`), which allows components to access in-memory, browser-based, or remote data sources through a unified interface.
+Components interact with data through abstract datastore interfaces rather than directly depending on a particular database technology or storage system. This allows the same component logic to operate with different persistence strategies, such as in-memory data, browser-based storage, or remote services.
+
+Because data access is configured declaratively, datasets can participate in the same dependency resolution process as other resources. During instantiation, data dependencies may therefore be resolved automatically alongside component and resource dependencies.
+
+The concrete mechanisms for datastore access depend on the chosen framework implementation. In the ccmjs reference implementation, this abstraction is realized through the datastore API (`ccm.store()` and `ccm.get()`).
 
 # Runtime Composition
 
