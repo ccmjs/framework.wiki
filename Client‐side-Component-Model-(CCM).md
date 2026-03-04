@@ -49,6 +49,13 @@ The model defines a structured dependency description format. During instantiati
 
 Because dependencies are explicit and declarative, the resulting runtime structure is deterministic and transparent.
 
+## Data Access
+
+CCM does not prescribe a specific data persistence mechanism.
+Components interact with external data sources through declaratively configured dependencies.
+
+In the ccmjs reference implementation, this abstraction is realized via the datastore API (`ccm.store()` and `ccm.get()`), which allows components to access in-memory, browser-based, or remote data sources through a unified interface.
+
 # Runtime Composition
 
 CCM follows a runtime composition model. Components are:
