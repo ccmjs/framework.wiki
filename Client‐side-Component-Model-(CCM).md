@@ -43,9 +43,11 @@ This approach separates stable component logic from application-specific behavio
 
 ## Declarative Dependencies
 
-Dependencies between components or resources are declared explicitly within configuration data. They are not resolved through implicit imports or hidden global variables.
+Dependencies between components or resources are declared explicitly within configuration data.
+These dependencies may refer to components, external resources, or datasets provided by a datastore.
+They are not resolved through implicit imports or hidden global variables.
 
-The model defines a structured dependency description format. During instantiation, declared dependencies are resolved automatically, potentially resulting in additional component instances.
+The model defines a structured dependency description format. During instantiation, declared dependencies are resolved automatically, potentially resulting in additional component instances or loaded datasets.
 
 Because dependencies are explicit and declarative, the resulting runtime structure is deterministic and transparent.
 
