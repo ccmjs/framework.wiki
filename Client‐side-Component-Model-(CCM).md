@@ -74,6 +74,7 @@ CCM follows a runtime composition model. Components are:
 
 There is no requirement for a build step, bundler, or precompiled dependency graph.
 Applications can be assembled, modified, or extended at runtime.
+This includes not only component composition but also the dynamic resolution of external resources and data sources.
 
 This makes CCM particularly suitable for:
 - dynamic learning environments,
