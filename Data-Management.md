@@ -4,7 +4,7 @@ Data management in CCM is based on **datastore accessors** that abstract the und
 
 The ccmjs framework provides two closely related API functions:
 
-| Function | Result | Typical Use Case |
+| Function | Result | Typical Usage |
 |--------|--------|----------------|
 | `ccm.store(config)` | Datastore accessor | Continuous interaction with a datastore (read/write multiple datasets) |
 | `ccm.get(config, query)` | Dataset(s) | One-time data retrieval |
