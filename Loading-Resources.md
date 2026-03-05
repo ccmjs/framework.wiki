@@ -1,6 +1,8 @@
 # Overview
 
 In CCM, resources are treated as declarative dependencies that are resolved at runtime.
+Resource loading participates in the same dependency model that is used for components and datasets.
+
 `ccm.load()` is the low-level service that powers this mechanism and can also be used directly.
 
 Examples:
@@ -98,7 +100,7 @@ params   | object  | HTTP GET/POST parameters to send. | data
 # HTML Template Extraction (`<ccm-template>`)
 
 `ccm.load()` supports a special mechanism for loading HTML files that contain embedded templates.
-If a loaded HTML file contains one or more <ccm-template> tags, the content is automatically extracted and returned as a JavaScript object.
+If a loaded HTML file contains one or more `<ccm-template>` tags, the content is automatically extracted and returned as a JavaScript object.
 
 This allows you to bundle multiple HTML templates inside a single file and reference them by key.
 
@@ -140,7 +142,7 @@ ccm.load({
 });
 ```
 
-If you pass a ccmjs instance as `context`, the resource is automatically loaded into its _shadow root_.
+If a ccmjs instance is passed as `context`, the resource is automatically loaded into the instance’s Shadow DOM root.
 
 ```js
 const instance = await ccm.instance( 'ccm.quiz.js' );
@@ -199,7 +201,9 @@ Only if the hash matches, the verified source code is executed as a module (via 
 
 # Loading Data
 
-When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch). The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
+When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
+The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
+The returned value depends on the response content type and is automatically parsed when possible (for example JSON).
 
 Example transformation:
 
