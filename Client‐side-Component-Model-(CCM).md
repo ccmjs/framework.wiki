@@ -6,6 +6,8 @@ CCM is not tied to a specific programming language or implementation. It describ
 
 Unlike traditional client-side frameworks that assume a single shared runtime and centralized application state, CCM treats components, configurations, and framework versions as independent and explicitly connected entities. This enables long-term compatibility, runtime flexibility, and a high degree of modularity.
 
+In CCM, application structure emerges from declarative dependencies that are resolved automatically at runtime.
+
 # Core Concepts
 
 ## Component Definition
