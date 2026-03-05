@@ -1,6 +1,8 @@
 # Overview
 
 Data management in CCM is based on datastore accessors that provide a unified interface for reading, writing, and querying datasets.
+Data access in CCM is based on datastore accessors that abstract the underlying storage mechanism.
+
 The ccmjs framework provides two closely related API functions:
 
 * `ccm.store()` – Creating a Datastore Accessor
