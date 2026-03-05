@@ -12,6 +12,28 @@ A datastore accessor encapsulates the underlying storage mechanism and exposes a
 Depending on the configuration, data may be stored in memory, persistently in the browser, or on a remote server.
 Because all datastore implementations share the same API, components remain independent of how and where data is stored.
 
+## Data Access Overview
+
+The ccmjs framework provides two ways to access data.
+
+| Function | Result | Typical Use Case |
+|--------|--------|----------------|
+| `ccm.store(config)` | Datastore accessor | Continuous interaction with a datastore (read/write multiple datasets) |
+| `ccm.get(config, query)` | Dataset(s) | One-time data retrieval |
+
+Example:
+
+```js
+const store = await ccm.store({ name: "tasks" });
+const tasks = await store.get({ done: false });
+```
+
+Equivalent one-time access:
+
+```js
+const tasks = await ccm.get({ name: "tasks" }, { done: false });
+```
+
 # ccm.store()
 
 Creates a datastore accessor that provides unified access to datasets.
