@@ -33,6 +33,14 @@ ccm.store( [config] ) → Promise<Datastore>
 The behavior of `ccm.store()` is determined by the provided configuration.
 Depending on the configuration, the framework automatically selects the appropriate datastore implementation.
 
+The datastore type is selected automatically based on the configuration:
+
+| Condition | Store Type |
+|----------|------------|
+| no `name` | InMemoryStore |
+| `name` but no `url` | OfflineStore |
+| `name` and `url` | RemoteStore |
+
 ### Common Options
 
 | Option | Type | Description |
