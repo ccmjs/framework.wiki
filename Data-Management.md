@@ -439,3 +439,56 @@ config: {
 During instance creation, CCM automatically resolves this dependency and injects the retrieved datasets into the component configuration.
 
 This allows components to declare required data **declaratively**, without manual loading logic.
+
+
+***
+
+
+# Data Dependencies
+
+CCM allows components to declare data-related dependencies directly in their configuration.
+These dependencies are resolved automatically during instance creation.
+
+Two types of data dependencies exist:
+
+* **Datastore dependencies** – provide a datastore accessor
+* **Dataset dependencies** – load datasets directly
+
+## Datastore Dependencies
+
+A component can declare a dependency on a datastore accessor using `ccm.store()`.
+
+Example:
+
+```js
+config: {
+  store: [ "ccm.store", { name: "tasks", url: "/api" } ]
+}
+```
+
+During instance creation, CCM resolves this dependency and injects a datastore accessor into the configuration.
+
+The component can then interact with the datastore programmatically:
+
+```js
+const tasks = await this.store.get({ done: false });
+await this.store.set({ key: "task1", done: true });
+```
+
+This is useful when a component needs **continuous access to a datastore**, for example to perform multiple read or write operations.
+
+## Dataset Dependencies
+
+If only datasets are required, they can be loaded directly using `ccm.get()`.
+
+Example:
+
+```js
+config: {
+  tasks: [ "ccm.get", { name: "tasks", url: "/api" }, { done: false } ]
+}
+```
+
+During instance creation, CCM automatically resolves this dependency and injects the retrieved datasets into the component configuration.
+
+This allows components to declare required data **declaratively**, without manual loading logic.
