@@ -84,8 +84,6 @@ During instantiation, the framework automatically resolves these dependencies an
 Because the same declarative mechanism is used for resources, components, and data, entire application structures can be expressed within configuration objects.
 This enables a highly dynamic runtime composition model where applications are assembled from reusable parts without requiring explicit wiring code.
 
-In CCM, application structure emerges from declarative dependencies that are resolved automatically at runtime.
-
 # Runtime Composition
 
 CCM follows a runtime composition model. Components are:
