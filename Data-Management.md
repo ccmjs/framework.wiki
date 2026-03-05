@@ -426,26 +426,6 @@ It is also commonly used inside component configurations to declare **data depen
 
 # Data Dependencies
 
-Datasets can be declared as dependencies inside component configurations using `ccm.get()`.
-
-Example:
-
-```js
-config: {
-  tasks: [ "ccm.get", { name: "tasks", url: "/api" }, { done: false } ]
-}
-```
-
-During instance creation, CCM automatically resolves this dependency and injects the retrieved datasets into the component configuration.
-
-This allows components to declare required data **declaratively**, without manual loading logic.
-
-
-***
-
-
-# Data Dependencies
-
 CCM allows components to declare data-related dependencies directly in their configuration.
 These dependencies are resolved automatically during instance creation.
 
