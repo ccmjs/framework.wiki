@@ -28,7 +28,7 @@ ccm.store( [config] ) → Promise<Datastore>
 |----------|------|-------------|
 | `config` | `Object` (optional) | Datastore configuration that determines how and where datasets are stored. |
 
-## Configuration Options
+### Configuration Options
 
 The behavior of `ccm.store()` is determined by the provided configuration.
 Depending on the configuration, the framework automatically selects the appropriate datastore implementation.
