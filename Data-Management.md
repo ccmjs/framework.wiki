@@ -1,244 +1,378 @@
 # Overview
 
-CCM provides a unified abstraction for managing application data.
-Data is accessed through **datastore accessors**, which provide a consistent API for reading, writing, and querying datasets.
-The main entry point for data management is:
+Data management in CCM is based on datastore accessors that provide a unified interface for reading, writing, and querying datasets.
 
-~~~
-ccm.store()
-~~~
+The ccmjs framework provides two closely related API functions:
 
-A datastore accessor encapsulates the underlying storage mechanism and exposes a uniform interface for working with datasets.
+* `ccm.store()` – Creating a Datastore Accessor
+* `ccm.get()` – Reading Datasets Directly
 
-This separation ensures that component logic remains independent of how and where data is stored.
+A datastore accessor encapsulates the underlying storage mechanism and exposes a consistent API for interacting with datasets.  
+Depending on the configuration, data may be stored in memory, persistently in the browser, or on a remote server.
 
----
+Because all datastore implementations share the same API, components remain independent of how and where data is stored.
 
-# Accessing Data with `ccm.store()`
+# ccm.store()
 
-A datastore accessor is created using `ccm.store()`.
+Creates a datastore accessor that provides unified access to datasets.
 
-~~~javascript
-const store = await ccm.store({
-  name: "tasks",
-  url: "/api"
-});
-~~~
+`ccm.store()` initializes a datastore based on the provided configuration and returns an accessor object exposing methods for reading, writing, and querying datasets.
 
-The returned object provides methods for interacting with datasets.
+## Syntax
 
-~~~javascript
-const task = await store.get("task1");
+```js
+ccm.store( [config] ) → Promise<Datastore>
+```
 
-await store.set({
-  key: "task1",
-  done: true
-});
-~~~
+## Parameters
 
-The actual datastore implementation is selected automatically based on the provided configuration.
+| Parameter | Type | Description |
+|----------|------|-------------|
+| `config` | `Object` (optional) | Datastore configuration that determines how and where datasets are stored. |
 
----
+### Configuration Options
+
+| Property | Type | Description |
+|---------|------|-------------|
+| `name` | `string` | Name of the datastore or collection. Required for persistent datastores. |
+| `url` | `string` | Remote endpoint URL. If provided together with `name`, a RemoteStore is created. |
+| `db` | `string` | (RemoteStore only) Optional database identifier if the server supports multiple databases. |
+| `datasets` | `Object \| Array` | (InMemoryStore only) Initial datasets managed in memory. |
+| `observe` | `Object` | (RemoteStore only) Query describing datasets to observe for realtime updates. |
+| `onchange` | `function` | (RemoteStore only) Callback invoked when an observed dataset changes. |
+| `user` | `Instance` | (RemoteStore only) Component instance used for authentication. |
+
+## Return Value
+
+Returns a Promise that resolves to a **datastore accessor**.
+
+The returned accessor provides the following methods:
+
+```js
+store.get( key_or_query )
+store.set( dataset )
+store.del( key )
+store.count( query )
+store.clear()
+```
+
+All methods return Promises.
+
+## Example
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="./ccm.js"></script>
+    <script>
+      (async () => {
+
+        const store = await ccm.store({
+          datasets: [
+            { key: "a", value: 1 },
+            { key: "b", value: 2 }
+          ]
+        });
+
+        const data = await store.get("a");
+        console.log(data);
+
+      })();
+    </script>
+  </head>
+</html>
+```
+
+Console output:
+
+```
+{ key: "a", value: 1 }
+```
+
+## Description
+
+`ccm.store()` is the primary entry point for data access in CCM.
+
+It creates a datastore accessor that encapsulates the underlying storage mechanism and exposes a uniform API for interacting with datasets.
+
+Depending on the configuration, CCM automatically selects one of the following datastore implementations:
+
+* **InMemoryStore** – volatile storage in a JavaScript object
+* **OfflineStore** – persistent storage in the browser via IndexedDB
+* **RemoteStore** – persistent storage on a remote server
+
+All implementations expose the same datastore API.
+
+## Notes
+
+* If no configuration is provided, an **InMemoryStore** is created.
+* Datastore accessors are lightweight and can be created multiple times.
+* Components interact only with the datastore API and remain independent of the storage implementation.
 
 # Dataset Structure
 
-A **dataset** is a plain JavaScript object with a unique `key`.
+A **dataset** is a plain JavaScript object containing a unique `key`.
 
 Example:
 
-~~~json
+```json
 {
   "key": "task1",
   "title": "Buy milk",
   "done": false
 }
-~~~
+```
 
 The `key` uniquely identifies a dataset within a datastore.
 
 Apart from the key, datasets may contain arbitrary properties.  
 CCM does not enforce a predefined schema.
 
----
-
 # Datastore API
 
-All datastore implementations expose the same asynchronous API.
+All datastore accessors expose the same asynchronous API for interacting with datasets.
 
-| Method | Description |
-|------|-------------|
-| `get()` | Retrieves a dataset by key or multiple datasets via query |
-| `set()` | Creates or updates a dataset |
-| `del()` | Deletes a dataset |
-| `count()` | Returns the number of datasets matching a query |
-| `clear()` | Removes all datasets |
+## get()
 
-All methods return Promises.
+Reads one or multiple datasets.
 
----
+```js
+store.get( key_or_query )
+```
 
-## Reading Data
+If a key is provided, the corresponding dataset is returned.
 
-~~~javascript
+```js
 const dataset = await store.get("task1");
-~~~
+```
 
-If the dataset does not exist, the result is:
+If a query object is provided, all matching datasets are returned.
 
-~~~
+```js
+const tasks = await store.get({ done: false });
+```
+
+If no dataset exists for the given key, the result is:
+
+```
 null
-~~~
+```
 
-Queries return arrays of datasets:
+## set()
 
-~~~javascript
-const openTasks = await store.get({ done: false });
-~~~
+Creates or updates a dataset.
 
----
+```js
+store.set( dataset )
+```
 
-## Writing Data
+Example:
 
-Datasets are created or updated using `set()`.
-
-~~~javascript
+```js
 await store.set({
   key: "task1",
   title: "Buy milk"
 });
-~~~
+```
 
 If no key is provided, a key is generated automatically.
 
----
+## del()
 
-## Deleting Data
+Deletes a dataset.
 
-~~~javascript
+```js
+store.del( key )
+```
+
+Example:
+
+```js
 await store.del("task1");
-~~~
+```
 
 The operation resolves to the deleted dataset or `null`.
 
----
+## count()
 
-## Counting Datasets
+Counts datasets matching a query.
 
-~~~javascript
+```js
+store.count( query )
+```
+
+Example:
+
+```js
 const total = await store.count({ done: false });
-~~~
+```
 
----
+## clear()
 
-## Clearing a Datastore
+Removes all datasets from the datastore.
 
-~~~javascript
+```js
+store.clear()
+```
+
+Example:
+
+```js
 await store.clear();
-~~~
-
----
+```
 
 # Storage Layers
 
-The datastore implementation depends on the configuration provided to `ccm.store()`.
+The datastore implementation used by `ccm.store()` depends on the provided configuration.
 
 CCM supports three storage layers.
 
-| Storage Layer | Implementation | Description |
-|---------------|---------------|-------------|
-| Runtime Memory | InMemoryStore | Data stored in a JavaScript object. Lost when the page reloads. |
-| Browser Storage | OfflineStore | Data stored in IndexedDB inside the browser. Persistent locally. |
-| Server Storage | RemoteStore | Data stored on a server and shared across clients. |
-
-Because all datastore implementations share the same API, components can operate with any storage layer without code changes.
-
----
-
 ## InMemoryStore
 
-Datasets are stored in a JavaScript object within the current runtime.
+Datasets are stored in a JavaScript object within the current runtime environment.
+
+Characteristics:
+
+* volatile storage
+* fastest access
+* data is lost when the page reloads
 
 Typical use cases:
 
-- temporary application state
-- development and testing
-- default datasets
-
----
+* temporary application state
+* development and testing
+* default datasets in configurations
 
 ## OfflineStore
 
 Datasets are stored persistently in the browser using **IndexedDB**.
 
+Characteristics:
+
+* persistent across page reloads
+* entirely client-side
+* no server required
+
 Typical use cases:
 
-- offline-capable applications
-- local user data
-- client-side caching
-
----
+* offline-capable applications
+* local user data
+* client-side caching
 
 ## RemoteStore
 
 Datasets are stored on a remote server.
 
+Characteristics:
+
+* persistent server-side storage
+* shared across multiple clients
+* optional authentication
+* optional realtime updates via WebSocket
+
 Typical use cases:
 
-- multi-user applications
-- shared application data
-- realtime collaboration
+* multi-user applications
+* shared application data
+* collaborative tools
 
----
+# ccm.get()
 
-# Direct Data Access with `ccm.get()`
+Reads one or more datasets from a datastore.
 
-For simple read operations, CCM provides the convenience function `ccm.get()`.
+`ccm.get()` creates a datastore accessor internally and immediately performs a `get()` operation.
 
-~~~javascript
+## Syntax
+
+```js
+ccm.get( [config], [key_or_query] [, projection] [, options] ) → Promise<Dataset | Dataset[]>
+```
+
+## Parameters
+
+| Parameter | Type | Description |
+|----------|------|-------------|
+| `config` | `Object` | Datastore configuration. Same options as in `ccm.store()`. |
+| `key_or_query` | `string \| Object` | Dataset key or query object. |
+| `projection` | `Object` | Optional projection describing which fields should be returned. |
+| `options` | `Object` | Optional query options (for example sorting or limits for remote stores). |
+
+## Return Value
+
+Returns a Promise that resolves to:
+
+```
+Dataset
+or
+Dataset[]
+```
+
+depending on whether a key or query was provided.
+
+If a dataset does not exist, the result is:
+
+```
+null
+```
+
+## Example
+
+```js
+const dataset = await ccm.get(
+  { name: "tasks", url: "/api" },
+  "task1"
+);
+```
+
+Example result:
+
+```
+{ key: "task1", title: "Buy milk" }
+```
+
+Query example:
+
+```js
 const tasks = await ccm.get(
   { name: "tasks", url: "/api" },
   { done: false }
 );
-~~~
+```
 
-Internally this performs:
+## Description
 
-~~~
+`ccm.get()` is a convenience function for retrieving datasets.
+
+Internally it performs the following steps:
+
+```
 ccm.store(config)
       ↓
-store.get(query)
-~~~
+store.get(key_or_query)
+```
 
----
+This function is especially useful when data should be read only once and no further datastore interaction is required.
 
-# Data Dependencies in Configurations
+It is also commonly used inside component configurations to declare **data dependencies**.
 
-`ccm.get()` can also be used to declare **data dependencies inside component configurations**.
+## Notes
+
+* `ccm.get()` always creates a temporary datastore accessor internally.
+* For repeated operations on the same datastore, `ccm.store()` should be used instead.
+
+# Data Dependencies
+
+Datasets can be declared as dependencies inside component configurations using `ccm.get()`.
 
 Example:
 
-~~~javascript
+```js
 config: {
   tasks: [ "ccm.get", { name: "tasks", url: "/api" }, { done: false } ]
 }
-~~~
+```
 
-During instance creation, CCM automatically resolves the dependency and injects the loaded datasets into the component configuration.
+During instance creation, CCM automatically resolves this dependency and injects the retrieved datasets into the component configuration.
 
-This allows components to declare required data **declaratively** without manual loading logic.
-
----
-
-# Storage Independence
-
-A central design goal of CCM is **storage independence**.
-
-Components interact only with the datastore API and do not depend on a specific storage implementation.
-
-~~~
-InMemoryStore   → development
-OfflineStore    → offline applications
-RemoteStore     → production server
-~~~
-
-Switching between storage layers does not require changes to component logic.
+This allows components to declare required data **declaratively**, without manual loading logic.
