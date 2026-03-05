@@ -39,7 +39,7 @@ Depending on the configuration, the framework automatically selects the appropri
 | `name` but no `url` | OfflineStore |
 | `name` and `url` | RemoteStore |
 
-`name` is the name of the datastore or collection.
+`name` is the name of the datastore or collection and `url` is the server endpoint.
 
 ### InMemoryStore Options
 
