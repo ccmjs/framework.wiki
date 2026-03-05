@@ -43,6 +43,9 @@ Configuration is:
 
 This approach separates stable component logic from application-specific behavior and encourages reuse across different contexts.
 
+Configuration is the primary mechanism through which applications are assembled in CCM.
+Component definitions provide reusable behavior, while configuration determines how these behaviors are combined into concrete applications.
+
 ## Declarative Dependencies
 
 Dependencies between components or resources are declared explicitly within configuration data.
