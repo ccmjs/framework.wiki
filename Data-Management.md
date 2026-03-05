@@ -185,8 +185,6 @@ If no dataset exists for the given key, the result is:
 null
 ```
 
-### Portable Query Subset
-
 Queries used with `get()` follow a simple object-based matching model.
 
 Example:
