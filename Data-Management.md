@@ -185,6 +185,45 @@ If no dataset exists for the given key, the result is:
 null
 ```
 
+### Portable Query Subset
+
+Queries used with `get()` follow a simple object-based matching model.
+
+Example:
+
+```js
+{ done: false, priority: "high" }
+```
+
+This query returns all datasets whose properties match the provided values.
+
+All datastore implementations in CCM guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects.
+
+Example:
+
+```js
+{ status: "open" }
+```
+
+This portable query subset works consistently across all datastore implementations:
+
+- `InMemoryStore`
+- `OfflineStore`
+- `RemoteStore`
+
+Some datastore implementations may support **more advanced query capabilities**.  
+For example, a remote datastore backed by MongoDB may allow the full MongoDB query language.
+
+Example (MongoDB-style query):
+
+```js
+{ age: { $gt: 18 } }
+```
+
+However, such advanced queries are **not guaranteed to be portable** across different datastore implementations.
+
+To ensure that components remain datastore-independent and reusable, it is recommended to rely only on the **portable query subset** unless a specific datastore implementation is intentionally required.
+
 ## set()
 
 Creates or updates a dataset.
