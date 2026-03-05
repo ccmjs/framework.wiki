@@ -69,7 +69,7 @@ The concrete mechanisms for datastore access depend on the chosen framework impl
 
 In CCM, dependencies are not limited to components or external resources.
 Application data can also be declared as a dependency.
-Different dependency types are expressed using the same structured format: `["ccm.", ...]`
+Different dependency types are expressed using the same structured dependency format: `["ccm.<operation>", ...]`
 
 | Dependency Type | Example |
 |-----------------|--------|
