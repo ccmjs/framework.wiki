@@ -28,17 +28,44 @@ ccm.store( [config] ) → Promise<Datastore>
 |----------|------|-------------|
 | `config` | `Object` (optional) | Datastore configuration that determines how and where datasets are stored. |
 
-### Configuration Options
+## Configuration Options
 
-| Property | Type | Description |
-|---------|------|-------------|
-| `name` | `string` | Name of the datastore or collection. Required for persistent datastores. |
-| `url` | `string` | Remote endpoint URL. If provided together with `name`, a RemoteStore is created. |
-| `db` | `string` | (RemoteStore only) Optional database identifier if the server supports multiple databases. |
-| `datasets` | `Object \| Array` | (InMemoryStore only) Initial datasets managed in memory. |
-| `observe` | `Object` | (RemoteStore only) Query describing datasets to observe for realtime updates. |
-| `onchange` | `function` | (RemoteStore only) Callback invoked when an observed dataset changes. |
-| `user` | `Instance` | (RemoteStore only) Component instance used for authentication. |
+The behavior of `ccm.store()` is determined by the provided configuration.
+Depending on the configuration, the framework automatically selects the appropriate datastore implementation.
+
+### Common Options
+
+| Option | Type | Description |
+|------|------|-------------|
+| `name` | `string` | Name of the datastore or collection. Required for persistent stores. |
+
+### InMemoryStore Options
+
+Used when no `name` is provided.
+
+| Option | Type | Description |
+|------|------|-------------|
+| `datasets` | `Object \| dataset[]` | Initial datasets. May be provided as `{ key: dataset }` map or array of datasets. |
+
+### OfflineStore Options
+
+Used when `name` is provided but no `url`.
+
+| Option | Type | Description |
+|------|------|-------------|
+| `name` | `string` | Name of the object store inside IndexedDB. |
+
+### RemoteStore Options
+
+Used when both `name` and `url` are provided.
+
+| Option | Type | Description |
+|------|------|-------------|
+| `url` | `string` | Server endpoint used for datastore communication. |
+| `db` | `string` | Optional database identifier if the server supports multiple databases. |
+| `observe` | `Object` | Query that defines which datasets should be observed. |
+| `onchange` | `function` | Callback triggered when observed datasets change. |
+| `user` | `Object` | User component instance used for authentication. |
 
 ## Return Value
 
