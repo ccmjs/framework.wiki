@@ -90,7 +90,7 @@ All methods return Promises.
 <!DOCTYPE html>
 <html>
   <head>
-    <script src="./ccm.js"></script>
+    <script src="https://ccmjs.github.io/framework/ccm.js"></script>
     <script>
       (async () => {
 
