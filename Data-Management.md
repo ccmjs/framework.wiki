@@ -7,9 +7,8 @@ The ccmjs framework provides two closely related API functions:
 * `ccm.store()` – Creating a Datastore Accessor
 * `ccm.get()` – Reading Datasets Directly
 
-A datastore accessor encapsulates the underlying storage mechanism and exposes a consistent API for interacting with datasets.  
+A datastore accessor encapsulates the underlying storage mechanism and exposes a consistent API for interacting with datasets.
 Depending on the configuration, data may be stored in memory, persistently in the browser, or on a remote server.
-
 Because all datastore implementations share the same API, components remain independent of how and where data is stored.
 
 # ccm.store()
