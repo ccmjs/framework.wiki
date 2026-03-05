@@ -56,7 +56,7 @@ Because dependencies are explicit and declarative, the resulting runtime structu
 In CCM, dependencies are not limited to components or external resources.
 Application data can also be declared as a dependency.
 
-Different dependency types are expressed using the same structured format:
+Different dependency types are expressed using the same structured format: `["ccm. , ...]`
 
 | Dependency Type | Example |
 |-----------------|--------|
