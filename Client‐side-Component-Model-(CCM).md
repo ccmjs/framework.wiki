@@ -61,7 +61,7 @@ The accessor provides operations for reading, writing, and querying datasets whi
 
 This approach allows the same component logic to operate with different persistence strategies, such as in-memory data, browser-based storage, or remote services.
 
-Because data management is configured declaratively, datasets can participate in the same dependency resolution process as other resources. During instantiation, data dependencies may therefore be resolved automatically alongside component and resource dependencies.
+Because data management is configured declaratively, datasets can participate in the same dependency resolution process as components and  other resources. During instantiation, data dependencies may therefore be resolved automatically alongside component and resource dependencies.
 
 The concrete mechanisms for datastore access depend on the chosen framework implementation. In the ccmjs reference implementation, this abstraction is realized through the datastore API (`ccm.store()` and `ccm.get()`), which create and use datastore accessor objects.
 
