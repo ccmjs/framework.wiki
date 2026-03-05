@@ -65,9 +65,7 @@ Different dependency types are expressed using the same structured format: `["cc
 | Data dependency | `["ccm.get", { name: "tasks" }, { done: false }]` |
 
 During instantiation, the framework automatically resolves these dependencies and replaces them with the resulting objects, instances, or datasets.
-
 Because the same declarative mechanism is used for resources, components, and data, entire application structures can be expressed within configuration objects.
-
 This enables a highly dynamic runtime composition model where applications are assembled from reusable parts without requiring explicit wiring code.
 
 ## Data Management
