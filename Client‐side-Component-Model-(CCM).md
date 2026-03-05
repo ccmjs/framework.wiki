@@ -51,7 +51,21 @@ The model defines a structured dependency description format. During instantiati
 
 Because dependencies are explicit and declarative, the resulting runtime structure is deterministic and transparent.
 
-## Universal Dependency Model
+## Data Management
+
+CCM does not prescribe a specific data persistence mechanism. 
+Instead, data sources are treated as external dependencies that can be injected declaratively through configuration.
+
+Components interact with data through a **datastore accessor**, which represents an abstract interface to a datastore. 
+The accessor provides operations for reading, writing, and querying datasets while hiding the details of the underlying storage implementation.
+
+This approach allows the same component logic to operate with different persistence strategies, such as in-memory data, browser-based storage, or remote services.
+
+Because data management is configured declaratively, datasets can participate in the same dependency resolution process as other resources. During instantiation, data dependencies may therefore be resolved automatically alongside component and resource dependencies.
+
+The concrete mechanisms for datastore access depend on the chosen framework implementation. In the ccmjs reference implementation, this abstraction is realized through the datastore API (`ccm.store()` and `ccm.get()`), which create and use datastore accessor objects.
+
+# Universal Dependency Model
 
 In CCM, dependencies are not limited to components or external resources.
 Application data can also be declared as a dependency.
@@ -68,19 +82,7 @@ During instantiation, the framework automatically resolves these dependencies an
 Because the same declarative mechanism is used for resources, components, and data, entire application structures can be expressed within configuration objects.
 This enables a highly dynamic runtime composition model where applications are assembled from reusable parts without requiring explicit wiring code.
 
-## Data Management
-
-CCM does not prescribe a specific data persistence mechanism. 
-Instead, data sources are treated as external dependencies that can be injected declaratively through configuration.
-
-Components interact with data through a **datastore accessor**, which represents an abstract interface to a datastore. 
-The accessor provides operations for reading, writing, and querying datasets while hiding the details of the underlying storage implementation.
-
-This approach allows the same component logic to operate with different persistence strategies, such as in-memory data, browser-based storage, or remote services.
-
-Because data management is configured declaratively, datasets can participate in the same dependency resolution process as other resources. During instantiation, data dependencies may therefore be resolved automatically alongside component and resource dependencies.
-
-The concrete mechanisms for datastore access depend on the chosen framework implementation. In the ccmjs reference implementation, this abstraction is realized through the datastore API (`ccm.store()` and `ccm.get()`), which create and use datastore accessor objects.
+In CCM, application structure emerges from declarative dependencies that are resolved automatically at runtime.
 
 # Runtime Composition
 
