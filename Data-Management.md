@@ -39,8 +39,6 @@ Depending on the configuration, the framework automatically selects the appropri
 | `name` but no `url` | OfflineStore |
 | `name` and `url` | RemoteStore |
 
-`name` is the name of the datastore or collection and `url` is the server endpoint.
-
 ### InMemoryStore Options
 
 Used when no `name` is provided.
@@ -64,6 +62,7 @@ Used when both `name` and `url` are provided.
 | Option | Type | Description |
 |------|------|-------------|
 | `url` | `string` | Server endpoint used for datastore communication. |
+| `name` | `string` | Name of the collection inside remote database. |
 | `db` | `string` | Optional database identifier if the server supports multiple databases. |
 | `observe` | `Object` | Query that defines which datasets should be observed. |
 | `onchange` | `function` | Callback triggered when observed datasets change. |
