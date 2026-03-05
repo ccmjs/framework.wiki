@@ -51,6 +51,26 @@ The model defines a structured dependency description format. During instantiati
 
 Because dependencies are explicit and declarative, the resulting runtime structure is deterministic and transparent.
 
+## Universal Dependency Model
+
+In CCM, dependencies are not limited to components or external resources.
+Application data can also be declared as a dependency.
+
+Different dependency types are expressed using the same structured format:
+
+| Dependency Type | Example |
+|-----------------|--------|
+| Resource dependency | `["ccm.load", "styles.css"]` |
+| Component instance | `["ccm.instance", "./ccm.chart.js"]` |
+| Embedded application | `["ccm.start", "./ccm.quiz.js"]` |
+| Data dependency | `["ccm.get", { name: "tasks" }, { done: false }]` |
+
+During instantiation, the framework automatically resolves these dependencies and replaces them with the resulting objects, instances, or datasets.
+
+Because the same declarative mechanism is used for resources, components, and data, entire application structures can be expressed within configuration objects.
+
+This enables a highly dynamic runtime composition model where applications are assembled from reusable parts without requiring explicit wiring code.
+
 ## Data Management
 
 CCM does not prescribe a specific data persistence mechanism. 
