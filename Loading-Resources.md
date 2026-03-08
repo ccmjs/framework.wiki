@@ -244,39 +244,13 @@ Result:
 This mechanism is particularly useful for declaring dependencies on specific functions:
 
 ```js
-const map = await ccm.load('mapper.mjs#json2json');
-```
-
-This enables **fine-grained declarative dependencies** inside CCM configurations.
-
-Example configuration:
-
-```js
 {
   mapper: [ "ccm.load", "./mapper.mjs#json2json" ]
 }
 ```
 
-The component receives the function directly and can use it without loading the entire module interface.
-
-## Example: Mapping Between Components
-
-This pattern can be used to adapt configurations between components with different data formats.
-
-Example:
-
-```js
-{
-  mapper: [ "ccm.load", "./mapper.mjs#json2json" ],
-  config: {
-    data: { ... }
-  }
-}
-```
-
-The mapping function can then transform configuration data before it is passed to another component.
-
-This allows flexible **adapter-style integrations** between components without modifying their internal implementation.
+The result is the exported function `json2json` from the module.
+This enables **fine-grained declarative dependencies** inside CCM configurations.
 
 # Loading Data
 
