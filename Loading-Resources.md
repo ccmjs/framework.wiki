@@ -199,6 +199,88 @@ const exports = await ccm.load({
 Behind the scenes, module files are first fetched and verified against the SRI hash.
 Only if the hash matches, the verified source code is executed as a module (via a Blob URL), without a second network request.
 
+# Loading Specific Module Exports
+
+When loading ES modules with `ccm.load()`, it is possible to request only specific exports instead of the complete module.
+
+This is done by appending one or more hash fragments (`#`) to the module URL.
+
+Example:
+
+```js
+const data = await ccm.load('module.mjs#data');
+```
+
+Instead of returning the full module exports, only the `data` export is returned.
+
+## Accessing Nested Properties
+
+You can also access nested properties using dot notation:
+
+```js
+const value = await ccm.load('module.mjs#data.foo');
+```
+
+This returns the property `foo` of the exported object `data`.
+
+## Loading Multiple Exports
+
+Multiple exports can be requested by adding additional hash fragments:
+
+```js
+const result = await ccm.load('module.mjs#data#name');
+```
+
+Result:
+
+```js
+{
+  data: { ... },
+  name: "John"
+}
+```
+
+## Declarative Function Dependencies
+
+This mechanism is particularly useful for declaring dependencies on specific functions.
+
+Instead of loading a whole module, a component can depend only on a specific function:
+
+```js
+const map = await ccm.load('mapper.mjs#json2json');
+```
+
+This enables **fine-grained declarative dependencies** inside CCM configurations.
+
+Example configuration:
+
+```js
+{
+  mapper: [ "ccm.load", "./mapper.mjs#json2json" ]
+}
+```
+
+The component receives the function directly and can use it without loading the entire module interface.
+
+## Example: Mapping Between Components
+
+This pattern can be used to adapt configurations between components with different data formats.
+
+Example:
+
+```js
+{
+  mapper: [ "ccm.load", "./mapper.mjs#json2json" ],
+  config: {
+    data: { ... }
+  }
+}
+```
+
+The mapping function can then transform configuration data before it is passed to another component.
+
+This allows flexible **adapter-style integrations** between components without modifying their internal implementation.
+
 # Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
