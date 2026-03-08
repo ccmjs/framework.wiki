@@ -252,6 +252,8 @@ This mechanism is particularly useful for declaring dependencies on specific fun
 The result is the exported function `json2json` from the module.
 This enables **fine-grained declarative dependencies** inside CCM configurations.
 
+In CCM, dependencies are not limited to resources, components and data — functions can also be injected declaratively.
+
 # Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
