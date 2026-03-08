@@ -77,7 +77,7 @@ Different dependency types are expressed using the same structured dependency fo
 
 | Dependency Type | Example |
 |-----------------|--------|
-| Resource dependency | `["ccm.load", "./styles.css"]` |
+| Resource dependency | `["ccm.load", "./templates.html"]` |
 | Component instance | `["ccm.instance", "./ccm.chart.js"]` |
 | Embedded application | `["ccm.start", "./ccm.quiz.js"]` |
 | Mapper function | `["ccm.load", "./mapper.mjs#json2json"`] |
