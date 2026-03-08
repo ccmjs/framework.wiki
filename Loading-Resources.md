@@ -201,7 +201,7 @@ Only if the hash matches, the verified source code is executed as a module (via 
 
 # Loading Specific Module Exports
 
-When loading ES modules with `ccm.load()`, it is possible to request only specific exports instead of the complete module.
+When loading ES modules with `ccm.load()`, it is possible to request specific exports instead of the entire module object.
 This is done by appending one or more hash fragments (`#`) to the module URL.
 
 Example:
@@ -210,7 +210,7 @@ Example:
 const data = await ccm.load('module.mjs#data');
 ```
 
-Note: When loading specific module exports (e.g. `module.mjs#data`), the browser still downloads the entire module file. The export selection happens client-side after the module has been imported. This mechanism therefore improves dependency clarity and configuration expressiveness, but it does not reduce network transfer size.
+Note: When loading specific module exports (e.g. `module.mjs#data`), the browser still downloads the entire module file. The export selection happens client-side after the module has been imported. This mechanism improves dependency clarity and configuration expressiveness, but it does not reduce the network transfer size.
 
 ## Accessing Nested Properties
 
@@ -220,7 +220,7 @@ You can also access nested properties using dot notation:
 const value = await ccm.load('module.mjs#data.foo');
 ```
 
-This returns the value of the property `foo` of the exported object `data`.
+This returns the property `foo` of the exported object `data`.
 
 ## Loading Multiple Exports
 
@@ -249,10 +249,10 @@ This mechanism is particularly useful for declaring dependencies on specific fun
 }
 ```
 
-The result is the exported function `json2json` from the module.
+The property `mapper` will contain the exported function `json2json`.
 This enables **fine-grained declarative dependencies** inside CCM configurations.
 
-In CCM, dependencies are not limited to resources, components and data — functions can also be injected declaratively.
+In CCM, dependencies are not limited to resources, components, or data — functions can also be injected declaratively.
 
 # Loading Data
 
