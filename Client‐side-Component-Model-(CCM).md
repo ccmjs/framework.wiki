@@ -49,7 +49,7 @@ Component definitions provide reusable behavior, while configuration determines 
 ## Declarative Dependencies
 
 Dependencies between components or resources are declared explicitly within configuration data.
-These dependencies may refer to components, external resources, or datasets provided by a datastore.
+These dependencies may refer to components, external resources, functions or datasets provided by a datastore.
 They are not resolved through implicit imports or hidden global variables.
 
 The model defines a structured dependency description format. During instantiation, declared dependencies are resolved automatically, potentially resulting in additional component instances or loaded datasets.
@@ -73,14 +73,15 @@ The concrete mechanisms for datastore access depend on the chosen framework impl
 # Universal Dependency Model
 
 In CCM, dependencies are not limited to components or external resources.
-Application data can also be declared as a dependency.
+Functions and application data can also be declared as a dependency.
 Different dependency types are expressed using the same structured dependency format: `["ccm.<operation>", ...]`
 
 | Dependency Type | Example |
 |-----------------|--------|
-| Resource dependency | `["ccm.load", "styles.css"]` |
+| Resource dependency | `["ccm.load", "./styles.css"]` |
 | Component instance | `["ccm.instance", "./ccm.chart.js"]` |
 | Embedded application | `["ccm.start", "./ccm.quiz.js"]` |
+| Mapper function | `[ "ccm.load", "./mapper.mjs#json2json"` ]
 | Data dependency | `["ccm.get", { name: "tasks" }, { done: false }]` |
 
 During instantiation, the framework automatically resolves these dependencies and replaces them with the resulting objects, instances, or datasets.
