@@ -72,6 +72,7 @@ The concrete mechanisms for datastore access depend on the chosen framework impl
 
 In CCM, dependencies are not limited to components or external resources.
 Functions and application data can also be declared as a dependency.
+
 Different dependency types are expressed using the same structured dependency format: `["ccm.<operation>", ...]`
 
 | Dependency Type | Example |
@@ -79,10 +80,10 @@ Different dependency types are expressed using the same structured dependency fo
 | Resource dependency | `["ccm.load", "./styles.css"]` |
 | Component instance | `["ccm.instance", "./ccm.chart.js"]` |
 | Embedded application | `["ccm.start", "./ccm.quiz.js"]` |
-| Mapper function | `[ "ccm.load", "./mapper.mjs#json2json"` ]
+| Mapper function | `["ccm.load", "./mapper.mjs#json2json"`] |
 | Data dependency | `["ccm.get", { name: "tasks" }, { done: false }]` |
 
-During instantiation, the framework automatically resolves these dependencies and replaces them with the resulting objects, instances, or datasets.
+During instantiation, the framework automatically resolves these dependencies and replaces them with the resulting objects, instances, functions, or datasets.
 Because the same declarative mechanism is used for resources, components, functions and data, entire application structures can be expressed within configuration objects.
 This enables a highly dynamic runtime composition model where applications are assembled from reusable parts without requiring explicit wiring code.
 
