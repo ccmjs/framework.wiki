@@ -202,7 +202,6 @@ Only if the hash matches, the verified source code is executed as a module (via 
 # Loading Specific Module Exports
 
 When loading ES modules with `ccm.load()`, it is possible to request only specific exports instead of the complete module.
-
 This is done by appending one or more hash fragments (`#`) to the module URL.
 
 Example:
@@ -211,7 +210,7 @@ Example:
 const data = await ccm.load('module.mjs#data');
 ```
 
-Instead of returning the full module exports, only the `data` export is returned.
+Note: When loading specific module exports (e.g. `module.mjs#data`), the browser still downloads the entire module file. The export selection happens client-side after the module has been imported. This mechanism therefore improves dependency clarity and configuration expressiveness, but it does not reduce network transfer size.
 
 ## Accessing Nested Properties
 
@@ -221,7 +220,7 @@ You can also access nested properties using dot notation:
 const value = await ccm.load('module.mjs#data.foo');
 ```
 
-This returns the property `foo` of the exported object `data`.
+This returns the value of the property `foo` of the exported object `data`.
 
 ## Loading Multiple Exports
 
@@ -242,9 +241,7 @@ Result:
 
 ## Declarative Function Dependencies
 
-This mechanism is particularly useful for declaring dependencies on specific functions.
-
-Instead of loading a whole module, a component can depend only on a specific function:
+This mechanism is particularly useful for declaring dependencies on specific functions:
 
 ```js
 const map = await ccm.load('mapper.mjs#json2json');
