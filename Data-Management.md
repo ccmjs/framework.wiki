@@ -33,9 +33,9 @@ Depending on the configuration, the framework automatically selects the appropri
 
 | Condition | Store Type |
 |----------|------------|
-| no `name` | InMemoryStore |
-| `name` but no `url` | OfflineStore |
-| `name` and `url` | RemoteStore |
+| no `name` | InMemoryStore (volatile memory) |
+| `name` but no `url` | OfflineStore (persistent browser storage via IndexedDB) |
+| `name` and `url` | RemoteStore (server-based datastore) |
 
 ### InMemoryStore Options
 
@@ -45,6 +45,19 @@ Used when no `name` is provided.
 |------|------|-------------|
 | `datasets` | `Object \| dataset[]` | Initial datasets. May be provided as `{ key: dataset }` map or array of datasets. |
 
+#### Example:
+
+```js
+const store = await ccm.store({
+  datasets: [
+    { key: "a", value: 1 },
+    { key: "b", value: 2 }
+  ]
+});
+
+const data = await store.get("a");
+```
+
 ### OfflineStore Options
 
 Used when `name` is provided but no `url`.
@@ -53,18 +66,50 @@ Used when `name` is provided but no `url`.
 |------|------|-------------|
 | `name` | `string` | Name of the object store inside IndexedDB. |
 
+#### Example:
+
+```js
+const store = await ccm.store({
+  name: "tasks"
+});
+
+await store.set({
+  key: "task1",
+  title: "Buy milk",
+  done: false
+});
+
+const tasks = await store.get({ done: false });
+```
+
 ### RemoteStore Options
 
 Used when both `name` and `url` are provided.
 
 | Option | Type | Description |
 |------|------|-------------|
-| `url` | `string` | Server endpoint used for datastore communication. |
 | `name` | `string` | Name of the collection inside remote database. |
+| `url` | `string` | Server endpoint used for datastore communication. |
 | `db` | `string` | Optional database identifier if the server supports multiple databases. |
 | `observe` | `Object` | Query that defines which datasets should be observed. |
 | `onchange` | `function` | Callback triggered when observed datasets change. |
 | `user` | `Object` | User component instance used for authentication. |
+
+#### Example:
+
+```
+const store = await ccm.store({
+  url: "https://example.com/api",
+  name: "tasks",
+  db: "redis",
+  observe: { done: false },
+  onchange: dataset => {
+    console.log("Dataset changed:", dataset);
+  }
+});
+
+const tasks = await store.get({ done: false });
+```
 
 ## Return Value
 
