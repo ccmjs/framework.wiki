@@ -374,7 +374,7 @@ Reads one or more datasets from a datastore.
 ## Syntax
 
 ```js
-ccm.get( [config] [, key_or_query] [, projection] [, options] ) → Promise<Dataset | Dataset[]>
+ccm.get( [config], [key_or_query] ) → Promise<Dataset | Dataset[]>
 ```
 
 ## Parameters
@@ -383,26 +383,11 @@ ccm.get( [config] [, key_or_query] [, projection] [, options] ) → Promise<Data
 |----------|------|-------------|
 | `config` | `Object` | Datastore configuration. Same options as in `ccm.store()`. |
 | `key_or_query` | `string \| Object` | Dataset key or query object. |
-| `projection` | `Object` | Optional projection describing which fields should be returned. |
-| `options` | `Object` | Optional query options (for example sorting or limits for remote stores). |
 
 ## Return Value
 
-Returns a Promise that resolves to:
-
-```
-Dataset
-or
-Dataset[]
-```
-
-depending on whether a key or query was provided.
-
-If a dataset does not exist, the result is:
-
-```
-null
-```
+Returns a Promise that resolves to a Dataset or an array of Datasets depending on whether a key or query was provided.
+If a dataset does not exist, the result is `null`.
 
 ## Example
 
