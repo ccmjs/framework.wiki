@@ -13,8 +13,6 @@ The ccmjs framework provides two closely related API functions:
 
 Creates a datastore accessor that provides unified access to datasets.
 
-`ccm.store()` initializes a datastore based on the provided configuration and returns an accessor object exposing methods for reading, writing, and querying datasets.
-
 ## Syntax
 
 ```js
