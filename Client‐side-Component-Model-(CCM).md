@@ -2,7 +2,7 @@
 
 The Client-side Component Model (CCM) is a conceptual framework for structuring modular, reusable, and dynamically composable web apps. It defines a runtime-oriented model for building software systems from isolated, versioned, and explicitly connected components.
 
-CCM is not tied to a specific programming language or implementation. It describes an architectural and conceptual approach to client-side software engineering. The ccmjs framework provides the official JavaScript reference implementation of this model.
+CCM is not tied to a specific programming language or implementation. It describes an architectural and conceptual approach to client-side software engineering. The [ccmjs framework](https://github.com/ccmjs/framework) provides the official JavaScript reference implementation of this model.
 
 Unlike traditional client-side frameworks that assume a single shared runtime and centralized application state, CCM treats components, configurations, and framework versions as independent and explicitly connected entities. This enables long-term compatibility, runtime flexibility, and a high degree of modularity.
 
