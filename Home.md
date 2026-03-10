@@ -144,7 +144,7 @@ Dependencies in CCM are expressed declaratively and resolved automatically at ru
 
 # Design Philosophy
 
-ccmjs intentionally keeps its core minimal.
+ccmjs intentionally keeps its core minimal and focused on runtime composition.
 Common concerns such as [[Routing]], [[User Authentication]], or [[Internationalization]] are not built into the framework itself.
 Instead, they are provided as optional ccmjs components that can be added via configuration when needed.
 
