@@ -80,7 +80,7 @@ Different dependency types are expressed using the same structured dependency fo
 | Resource dependency | `["ccm.load", "./templates.html"]` |
 | Component instance | `["ccm.instance", "./ccm.chart.js"]` |
 | Embedded application | `["ccm.start", "./ccm.quiz.js"]` |
-| Mapper function | `["ccm.load", "./mapper.mjs#json2json"`] |
+| Mapper function | `["ccm.load", "./mapper.mjs#json2json"]` |
 | Data dependency | `["ccm.get", { name: "tasks" }, { done: false }]` |
 
 During instantiation, the framework automatically resolves these dependencies and replaces them with the resulting component objects, instances, functions, or data.
@@ -118,7 +118,8 @@ During initialization, configuration is prepared and dependencies are instantiat
 
 Once dependencies are initialized, the ready phase ensures that all required subcomponents are available and prepared. This phase propagates upward through the instance tree.
 
-After lifecycle completion, execution begins explicitly. This separation guarantees that components start only when their entire dependency structure is resolved.
+After lifecycle completion, the component’s execution phase can begin explicitly.
+This separation guarantees that components start only when their entire dependency structure is resolved.
 
 # Versioning and Isolation
 
