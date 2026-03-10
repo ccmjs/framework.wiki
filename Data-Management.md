@@ -9,13 +9,6 @@ The ccmjs framework provides two closely related API functions:
 | `ccm.store(config)` | Datastore accessor | Continuous interaction with a datastore (read/write multiple datasets) |
 | `ccm.get(config, key_or_query)` | Dataset(s) | One-time data retrieval |
 
-Example:
-
-```js
-const store = await ccm.store({ name: "tasks" });
-const tasks = await store.get({ done: false });
-```
-
 # ccm.store()
 
 Creates a datastore accessor that provides unified access to datasets.
