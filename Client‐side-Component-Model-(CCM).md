@@ -20,7 +20,7 @@ A definition typically includes:
 - a unique identity (name and optionally version),
 - a default configuration,
 - lifecycle logic,
-- instantiation logic.
+- instance constructor and behavior.
 
 Definitions are immutable once registered. They serve as stable building blocks from which independent instances can be created.
 
