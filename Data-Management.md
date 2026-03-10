@@ -367,7 +367,7 @@ Reads one or more datasets from a datastore.
 ## Syntax
 
 ```js
-ccm.get( [config], [key_or_query] [, projection] [, options] ) → Promise<Dataset | Dataset[]>
+ccm.get( [config] [, key_or_query] [, projection] [, options] ) → Promise<Dataset | Dataset[]>
 ```
 
 ## Parameters
