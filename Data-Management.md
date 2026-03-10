@@ -309,7 +309,6 @@ await store.clear();
 # Storage Layers
 
 The datastore implementation used by `ccm.store()` depends on the provided configuration.
-
 CCM supports three storage layers.
 
 ## InMemoryStore
@@ -364,8 +363,6 @@ Typical use cases:
 # ccm.get()
 
 Reads one or more datasets from a datastore.
-
-`ccm.get()` creates a datastore accessor internally and immediately performs a `get()` operation.
 
 ## Syntax
 
