@@ -491,6 +491,8 @@ ccm.start(
 ```
 
 The retrieved dataset becomes the configuration for the component instance.
+The dataset structure therefore directly defines the configuration of the application instance.
+
 The same configuration dependency can also be declared directly in HTML:
 
 ```html
