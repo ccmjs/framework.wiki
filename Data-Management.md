@@ -455,7 +455,6 @@ config: {
 ```
 
 During instance creation, CCM resolves this dependency and injects a datastore accessor into the configuration.
-
 The component can then interact with the datastore programmatically:
 
 ```js
@@ -478,5 +477,4 @@ config: {
 ```
 
 During instance creation, CCM automatically resolves this dependency and injects the retrieved datasets into the component configuration.
-
 This allows components to declare required data **declaratively**, without manual loading logic.
