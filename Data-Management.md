@@ -234,7 +234,7 @@ Some datastore implementations may support **more advanced query capabilities**.
 For example, a remote datastore backed by MongoDB may allow the full MongoDB query language.
 Advanced queries may also support additional parameters such as **field projections** and datastore-specific **query options**.
 
-Example:
+Example (MongoDB-style query):
 
 ```js
 const tasks = await ccm.get(
