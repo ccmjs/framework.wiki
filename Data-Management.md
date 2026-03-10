@@ -482,7 +482,7 @@ This allows components to declare required data **declaratively**, without manua
 Datasets can also provide the configuration for a component instance.
 In this example, the configuration for a quiz component is stored in a datastore and loaded declaratively using `ccm.get()`:
 
-``` js
+```js
 ccm.start(
   "https://ccmjs.github.io/quiz/ccm.quiz.mjs",
   ["ccm.get", { "name": "quiz_configs", "url": "https://example.com/api" }, "math_quiz"],
