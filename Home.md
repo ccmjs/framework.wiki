@@ -3,8 +3,6 @@
 The [Client-side Component Model (CCM)](Client‐side-Component-Model-(CCM)) defines a conceptual framework for developing modular and reusable web components.
 The [[ccmjs framework]] provides the official JavaScript reference implementation of this model.
 
-***
-
 # Differentiation
 
 While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
@@ -157,7 +155,7 @@ ccmjs intentionally keeps its core minimal and focused on runtime composition.
 Common concerns such as [[Routing]], [[User Authentication]], or [[Internationalization]] are not built into the framework itself.
 Instead, they are provided as optional ccmjs components that can be added via configuration when needed.
 
-Similarly, ccmjs does not prescribe a specific [[HTML Templating]] system.
+Similarly, ccmjs does not prescribe any specific [[HTML Templating]] system.
 Component developers are free to choose how rendering is implemented.
 For convenience, ccmjs offers optional utilities such as `<ccm-template>` for HTML templates
 and JSON-based HTML representation, which can be used but are not required.
