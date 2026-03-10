@@ -416,7 +416,6 @@ const tasks = await ccm.get(
 ## Description
 
 `ccm.get()` is a convenience function for retrieving datasets.
-
 Internally it performs the following steps:
 
 ```
@@ -426,7 +425,6 @@ store.get(key_or_query)
 ```
 
 This function is especially useful when data should be read only once and no further datastore interaction is required.
-
 It is also commonly used inside component configurations to declare **data dependencies**.
 
 ## Notes
