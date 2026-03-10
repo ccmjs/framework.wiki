@@ -490,9 +490,7 @@ ccm.start(
 );
 ```
 
-The retrieved dataset becomes the configuration for the component
-instance.
-
+The retrieved dataset becomes the configuration for the component instance.
 The same configuration dependency can also be declared directly in HTML:
 
 ```html
@@ -501,5 +499,3 @@ The same configuration dependency can also be declared directly in HTML:
   config='["ccm.get", { "name": "quiz_configs", "url": "/api" }, "math_quiz"]'>
 </ccm-app>
 ```
-
-When the page loads, CCM automatically resolves the dependency, retrieves the dataset, and uses it as the configuration for the quiz instance.
