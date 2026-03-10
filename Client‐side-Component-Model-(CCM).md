@@ -84,7 +84,7 @@ Different dependency types are expressed using the same structured dependency fo
 | Data dependency | `["ccm.get", { name: "tasks" }, { done: false }]` |
 
 During instantiation, the framework automatically resolves these dependencies and replaces them with the resulting component objects, instances, functions, or data.
-Because the same declarative mechanism is used for resources, components, functions and data, entire application structures can be expressed within configuration objects.
+Because the same declarative mechanism is used for different dependency types, entire application structures can be expressed within configuration objects.
 This enables a highly dynamic runtime composition model where applications are assembled from reusable parts without requiring explicit wiring code.
 
 # Runtime Composition
