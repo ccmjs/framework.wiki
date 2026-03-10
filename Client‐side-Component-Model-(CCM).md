@@ -192,7 +192,7 @@ By separating definitions, configuration, and runtime instances, CCM enables hig
 
 # Implementation
 
-The [[ccmjs framework]] is the official JavaScript reference implementation of CCM.
+The [ccmjs framework](https://github.com/ccmjs/framework) is the official JavaScript reference implementation of CCM.
 It realizes the model’s concepts in a practical, production-ready runtime system.
 
 Alternative implementations in other programming languages or execution environments are conceptually possible, as the model itself is implementation-independent.
