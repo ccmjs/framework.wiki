@@ -228,7 +228,7 @@ Example:
 
 This query returns all datasets whose properties match the provided values.
 
-All datastore implementations in CCM guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects consistently across all datastore implementations.
+All datastore implementations in CCM guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects and works consistently across all datastore implementations.
 
 Some datastore implementations may support **more advanced query capabilities**.
 For example, a remote datastore backed by MongoDB may allow the full MongoDB query language.
