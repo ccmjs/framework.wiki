@@ -43,7 +43,7 @@ Used when no `name` is provided.
 |------|------|-------------|
 | `datasets` | `Object \| dataset[]` | Initial datasets. May be provided as `{ key: dataset }` map or array of datasets. |
 
-#### Example:
+Example:
 
 ```js
 const store = await ccm.store({
@@ -64,7 +64,7 @@ Used when `name` is provided but no `url`.
 |------|------|-------------|
 | `name` | `string` | Name of the object store inside IndexedDB. |
 
-#### Example:
+Example:
 
 ```js
 const store = await ccm.store({
@@ -93,7 +93,7 @@ Used when both `name` and `url` are provided.
 | `onchange` | `function` | Callback triggered when observed datasets change. |
 | `user` | `Object` | User component instance used for authentication. |
 
-#### Example:
+Example:
 
 ```js
 const store = await ccm.store({
