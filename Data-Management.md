@@ -239,7 +239,7 @@ Example (MongoDB-style query):
 ```js
 const tasks = await ccm.get(
   { name: "tasks", url: "https://example.com/api" },
-  { age: { $gt: 18 } }
+  { age: { $gt: 18 } },  // advanced query
   { title: 1, done: 1 },  // projection
   { limit: 10, sort: { title: 1 } }  // options
 );
