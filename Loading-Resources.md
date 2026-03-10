@@ -264,7 +264,7 @@ Example transformation:
 
 ```js
 ccm.load({
-  url: 'api/user',
+  url: 'https://example.com/api/user',
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   params: { name: 'Mika' }
@@ -274,7 +274,7 @@ ccm.load({
 becomes:
 
 ```js
-fetch('api/user', {
+fetch('https://example.com/api/user', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: '{"name":"Mika"}'
