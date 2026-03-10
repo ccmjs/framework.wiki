@@ -190,8 +190,7 @@ Example:
 ```
 
 The `key` uniquely identifies a dataset within a datastore.
-
-Apart from the key, datasets may contain arbitrary properties.  
+Apart from the key, datasets may contain arbitrary properties.
 CCM does not enforce a predefined schema.
 
 # Datastore API
