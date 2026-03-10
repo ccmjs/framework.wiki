@@ -243,6 +243,7 @@ const tasks = await ccm.get(
   { title: 1, done: 1 },  // projection
   { limit: 10, sort: { title: 1 } }  // options
 );
+```
 
 However, such advanced queries are **not guaranteed to be portable** across different datastore implementations.
 
