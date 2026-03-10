@@ -206,21 +206,16 @@ store.get( key_or_query )
 ```
 
 If a key is provided, the corresponding dataset is returned.
+If no dataset exists for the given key, the result is `null`.
 
 ```js
 const dataset = await store.get("task1");
 ```
 
-If a query object is provided, all matching datasets are returned.
+If a query object is provided, all matching datasets are returned as an array.
 
 ```js
 const tasks = await store.get({ done: false });
-```
-
-If no dataset exists for the given key, the result is:
-
-```
-null
 ```
 
 Queries used with `get()` follow a simple object-based matching model.
@@ -233,19 +228,7 @@ Example:
 
 This query returns all datasets whose properties match the provided values.
 
-All datastore implementations in CCM guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects.
-
-Example:
-
-```js
-{ status: "open" }
-```
-
-This portable query subset works consistently across all datastore implementations:
-
-- `InMemoryStore`
-- `OfflineStore`
-- `RemoteStore`
+All datastore implementations in CCM guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects consistently across all datastore implementations.
 
 Some datastore implementations may support **more advanced query capabilities**.  
 For example, a remote datastore backed by MongoDB may allow the full MongoDB query language.
