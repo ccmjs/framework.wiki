@@ -36,7 +36,6 @@ ccm.store( [config] ) → Promise<Datastore>
 
 ### Configuration Options
 
-The behavior of `ccm.store()` is determined by the provided configuration.
 Depending on the configuration, the framework automatically selects the appropriate datastore implementation:
 
 | Condition | Store Type |
