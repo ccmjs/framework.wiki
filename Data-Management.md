@@ -266,7 +266,8 @@ await store.set({
 });
 ```
 
-If no key is provided, a key is generated automatically.
+If no key is provided, a key is generated automatically.  
+The operation resolves to the created or updated dataset.
 
 ## del()
 
