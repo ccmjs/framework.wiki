@@ -478,3 +478,28 @@ config: {
 
 During instance creation, CCM automatically resolves this dependency and injects the retrieved datasets into the component configuration.
 This allows components to declare required data **declaratively**, without manual loading logic.
+
+Datasets can also provide the configuration for a component instance.
+In this example, the configuration for a quiz component is stored in a datastore and loaded declaratively using `ccm.get()`:
+
+``` js
+ccm.start(
+  "https://ccmjs.github.io/quiz/ccm.quiz.mjs",
+  ["ccm.get", { "name": "quiz_configs", "url": "https://example.com/api" }, "math_quiz"],
+  document.body
+);
+```
+
+The retrieved dataset becomes the configuration for the component
+instance.
+
+The same configuration dependency can also be declared directly in HTML:
+
+```html
+<ccm-app
+  component="https://ccmjs.github.io/quiz/ccm.quiz.mjs"
+  config='["ccm.get", { "name": "quiz_configs", "url": "/api" }, "math_quiz"]'>
+</ccm-app>
+```
+
+When the page loads, CCM automatically resolves the dependency, retrieves the dataset, and uses it as the configuration for the quiz instance.
