@@ -231,13 +231,16 @@ This query returns all datasets whose properties match the provided values.
 All datastore implementations in CCM guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects consistently across all datastore implementations.
 
 Some datastore implementations may support **more advanced query capabilities**.  
-For example, a remote datastore backed by MongoDB may allow the full MongoDB query language.
-
-Example (MongoDB-style query):
+Advanced queries may also support additional parameters such as **field projections** and datastore-specific **query options**.
+For example, a remote datastore backed by MongoDB may allow the full MongoDB query language:
 
 ```js
-{ age: { $gt: 18 } }
-```
+const tasks = await ccm.get(
+  { name: "tasks", url: "https://example.com/api" },
+  { age: { $gt: 18 } }
+  { title: 1, done: 1 },  // projection
+  { limit: 10, sort: { title: 1 } }  // options
+);
 
 However, such advanced queries are **not guaranteed to be portable** across different datastore implementations.
 
@@ -401,7 +404,7 @@ null
 
 ```js
 const dataset = await ccm.get(
-  { name: "tasks", url: "/api" },
+  { name: "tasks", url: "https://example.com/api" },
   "task1"
 );
 ```
@@ -416,7 +419,7 @@ Query example:
 
 ```js
 const tasks = await ccm.get(
-  { name: "tasks", url: "/api" },
+  { name: "tasks", url: "https://example.com/api" },
   { done: false }
 );
 ```
@@ -460,7 +463,7 @@ Example:
 
 ```js
 config: {
-  store: [ "ccm.store", { name: "tasks", url: "/api" } ]
+  store: [ "ccm.store", { name: "tasks", url: "https://example.com/api" } ]
 }
 ```
 
@@ -483,7 +486,7 @@ Example:
 
 ```js
 config: {
-  tasks: [ "ccm.get", { name: "tasks", url: "/api" }, { done: false } ]
+  tasks: [ "ccm.get", { name: "tasks", url: "https://example.com/api" }, { done: false } ]
 }
 ```
 
