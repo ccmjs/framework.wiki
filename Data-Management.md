@@ -97,7 +97,7 @@ Used when both `name` and `url` are provided.
 
 #### Example:
 
-```
+```js
 const store = await ccm.store({
   url: "https://example.com/api",
   name: "tasks",
