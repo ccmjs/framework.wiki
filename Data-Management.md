@@ -97,8 +97,8 @@ Example:
 
 ```js
 const store = await ccm.store({
-  url: "https://example.com/api",
   name: "tasks",
+  url: "https://example.com/api",
   db: "redis",
   observe: { done: false },
   onchange: dataset => {
