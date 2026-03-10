@@ -202,7 +202,7 @@ All datastore accessors expose the same asynchronous API for interacting with da
 Reads one or multiple datasets.
 
 ```js
-store.get( key_or_query )
+store.get( [key_or_query] ) → Promise<Dataset | Dataset[]>
 ```
 
 If a key is provided, the corresponding dataset is returned.
@@ -248,7 +248,7 @@ To ensure that components remain datastore-independent and reusable, it is recom
 Creates or updates a dataset.
 
 ```js
-store.set( dataset )
+store.set( dataset ) → Promise<Dataset>
 ```
 
 Example:
@@ -267,7 +267,7 @@ If no key is provided, a key is generated automatically.
 Deletes a dataset.
 
 ```js
-store.del( key )
+store.del( key ) → Promise<Dataset>
 ```
 
 Example:
