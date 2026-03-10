@@ -32,7 +32,16 @@ No build tools, bundlers, or framework-specific knowledge are required.
 
 # Basic Principle
 
-With the JavaScript command `ccm.start(component, config, area)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`area`). The combination of a component definition and a configuration results in a concrete component instance, whose lifecycle is executed and which is then rendered into the specified area.
+With the JavaScript command `ccm.start(component, config, area)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`area`).
+The combination of a component definition and a configuration results in a concrete component instance whose lifecycle is executed and which is then rendered into the specified area.
+In CCM there is no strict separation between a *component* and an *application*.
+A component instantiated with a specific configuration already represents a complete application.
+
+In other words:
+
+```
+component + configuration → instance → application
+```
 
 As soon as ccmjs is integrated into a web page, `ccm.start()` is available.
 Here is an example of embedding a quiz app:
