@@ -290,7 +290,7 @@ The operation resolves to the deleted dataset or `null`.
 Counts datasets matching a query.
 
 ```js
-store.count( query )
+store.count( query ) → Promise<number>
 ```
 
 Example:
@@ -304,7 +304,7 @@ const total = await store.count({ done: false });
 Removes all datasets from the datastore.
 
 ```js
-store.clear()
+store.clear() → Promise<void>
 ```
 
 Example:
