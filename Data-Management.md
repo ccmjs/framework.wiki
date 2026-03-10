@@ -160,9 +160,7 @@ Console output:
 ## Description
 
 `ccm.store()` is the primary entry point for data access in CCM.
-
 It creates a datastore accessor that encapsulates the underlying storage mechanism and exposes a uniform API for interacting with datasets.
-
 Depending on the configuration, CCM automatically selects one of the following datastore implementations:
 
 * **InMemoryStore** – volatile storage in a JavaScript object
@@ -173,7 +171,7 @@ All implementations expose the same datastore API.
 
 ## Notes
 
-* If no configuration is provided, an **InMemoryStore** is created.
+* If no configuration is provided, an empty **InMemoryStore** is created.
 * Datastore accessors are lightweight and can be created multiple times.
 * Components interact only with the datastore API and remain independent of the storage implementation.
 
