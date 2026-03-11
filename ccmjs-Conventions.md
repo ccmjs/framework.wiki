@@ -72,6 +72,21 @@ usually renders a language selection UI.
 
 Child components inherit the language context automatically.
 
+## ignore
+
+The property `ignore` can be used to exclude configuration sections
+from dependency resolution.
+
+All values inside the `ignore` object are skipped by `ccm.helper.solveDependencies()`.
+
+Example:
+
+{
+  ignore: {
+    raw_config: ["ccm.load", "./config.json"]
+  }
+}
+
 ## Declarative Configuration Mapping
 
 When creating a component instance, the configuration may optionally contain a `mapper` property.
