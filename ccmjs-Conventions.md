@@ -223,21 +223,15 @@ Example:
 
 # Component API Conventions
 
-## getValue()
+## getAppState()
 
-Components that produce user-generated data typically expose a
-method `getValue()`.
+Interactive components typically expose a method `getAppState()`.
 
-This method returns the current result or value of the component.
+This method returns the current application state produced by
+user interaction with the component.
 
-Example:
-
-```js
-const result = instance.getValue();
-```
-
-This method is commonly used by parent components or applications
-to retrieve the data produced by a component.
+The returned object contains all user-dependent data that represents
+the current state of the application.
 
 # Reserved Properties
 
