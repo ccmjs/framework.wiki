@@ -12,28 +12,7 @@ between components.
 
 Many ccmjs ecosystem components rely on these conventions.
 
-# Configuration Conventions
-
-Several configuration properties have commonly accepted meanings
-within the ccmjs ecosystem.
-
-## Shadow DOM Configuration
-
-The property `shadow` controls how the component's DOM is encapsulated.
-
-Possible values:
-
-| Value | Behavior |
-|------|---------|
-| `"open"` | creates an open Shadow DOM |
-| `"closed"` | creates a closed Shadow DOM |
-| `false` | disables Shadow DOM |
-
-Example:
-
-{
-  shadow: "open"
-}
+# Context Conventions
 
 ## user
 
@@ -71,6 +50,47 @@ Similar to the `user` convention, only the highest language instance in a compon
 usually renders a language selection UI.
 
 Child components inherit the language context automatically.
+
+# Lifecycle Callback Conventions
+
+Certain configuration properties are commonly used for lifecycle callbacks.
+
+## onstart
+
+Executed after the component instance has started.
+
+Example:
+
+```js
+{
+  onstart: instance => {
+    console.log("Component started", instance);
+  }
+}
+```
+
+## onchange
+
+Executed when component state changes.
+
+## onfinish
+
+Executed when a component finishes its main task.
+
+Example:
+
+```js
+{
+  onfinish: result => {
+    console.log("Result:", result);
+  }
+}
+```
+
+These callback conventions allow components to integrate easily
+into larger application workflows.
+
+# Configuration Processing
 
 ## ignore
 
@@ -181,22 +201,27 @@ Declarative configuration mapping is particularly useful when:
 - adapting data structures returned by a datastore
 - building reusable adapters between independent components
 
-## Reserved Properties
+# Rendering
 
-The following property names are reserved by the framework and should not be used
-in component configurations because they are used internally by ccmjs instances.
+## shadow
 
-- host
-- root
-- element
-- parent
-- children
-- inner
-- init
-- ready
-- start
+The property `shadow` controls how the component's DOM is encapsulated.
 
-Using these names in configurations may overwrite internal instance properties.
+Possible values:
+
+| Value | Behavior |
+|------|---------|
+| `"open"` | creates an open Shadow DOM |
+| `"closed"` | creates a closed Shadow DOM |
+| `false` | disables Shadow DOM |
+
+Example:
+
+{
+  shadow: "open"
+}
+
+# Component API Conventions
 
 ## getValue()
 
@@ -214,44 +239,22 @@ const result = instance.getValue();
 This method is commonly used by parent components or applications
 to retrieve the data produced by a component.
 
-## Lifecycle Callback Conventions
+# Reserved Properties
 
-Certain configuration properties are commonly used for lifecycle callbacks.
+The following property names are reserved by the framework and should not be used
+in component configurations because they are used internally by ccmjs instances.
 
-### onstart
+- host
+- root
+- element
+- parent
+- children
+- inner
+- init
+- ready
+- start
 
-Executed after the component instance has started.
-
-Example:
-
-```js
-{
-  onstart: instance => {
-    console.log("Component started", instance);
-  }
-}
-```
-
-### onchange
-
-Executed when component state changes.
-
-### onfinish
-
-Executed when a component finishes its main task.
-
-Example:
-
-```js
-{
-  onfinish: result => {
-    console.log("Result:", result);
-  }
-}
-```
-
-These callback conventions allow components to integrate easily
-into larger application workflows.
+Using these names in configurations may overwrite internal instance properties.
 
 # Convention Philosophy
 
