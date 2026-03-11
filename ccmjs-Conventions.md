@@ -87,7 +87,7 @@ Example:
   }
 }
 
-## Declarative Configuration Mapping
+## mapper
 
 When creating a component instance, the configuration may optionally contain a `mapper` property.
 
@@ -197,6 +197,17 @@ in component configurations because they are used internally by ccmjs instances.
 - start
 
 Using these names in configurations may overwrite internal instance properties.
+
+## getValue()
+
+Components that produce user-generated data typically expose a
+method `getValue()`.
+
+This method returns the current result or value of the component.
+
+Example:
+
+const result = instance.getValue();
 
 ## Lifecycle Callback Conventions
 
