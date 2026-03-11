@@ -17,6 +17,24 @@ Many ccmjs ecosystem components rely on these conventions.
 Several configuration properties have commonly accepted meanings
 within the ccmjs ecosystem.
 
+## Shadow DOM Configuration
+
+The property `shadow` controls how the component's DOM is encapsulated.
+
+Possible values:
+
+| Value | Behavior |
+|------|---------|
+| `"open"` | creates an open Shadow DOM |
+| `"closed"` | creates a closed Shadow DOM |
+| `false` | disables Shadow DOM |
+
+Example:
+
+{
+  shadow: "open"
+}
+
 ## user
 
 The property `user` is conventionally used to reference a **user component instance**.
@@ -58,10 +76,10 @@ Child components inherit the language context automatically.
 
 When creating a component instance, the configuration may optionally contain a `mapper` property.
 
-A mapper allows transforming the configuration before it is applied to the created component instance.  
+A mapper allows transforming the configuration before it is applied to the created component instance.
 This is useful when connecting components that use different configuration structures.
-This makes it possible to adapt configuration structures **purely declaratively**, without modifying component code.  
-Independent components can therefore be integrated even if their configuration schemas do not match.
+Configuration structures can therefore be adapted **purely declaratively**, without modifying component code.
+Independent components can be integrated even if their configuration schemas do not match.
 
 The mapper is executed **after dependency resolution** and **before the instance initialization phase**.
 Internally this feature uses `ccm.helper.mapObject()`.
