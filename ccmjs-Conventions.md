@@ -80,7 +80,7 @@ The mapper can be:
 
 * a mapping object
 * a mapping function
-* a dependency resolving to a function
+* a dependency resolving to an object or function
 
 Internally this feature uses `ccm.helper.mapObject()`.
 
