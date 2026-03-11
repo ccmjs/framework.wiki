@@ -153,7 +153,7 @@ mapper: ["ccm.load", "./mapper.mjs#transform"]
 
 The dependency is resolved during configuration processing.
 
-## Execution Order
+### Execution Order
 
 The mapper is applied in the following order during instance creation:
 
