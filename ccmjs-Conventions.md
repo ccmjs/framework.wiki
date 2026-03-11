@@ -54,36 +54,6 @@ usually renders a language selection UI.
 
 Child components inherit the language context automatically.
 
-## mapper
-
-The property `mapper` allows **declarative configuration transformation**.
-
-The mapper is applied automatically during instance creation
-after dependency resolution but before instance initialization.
-
-Example:
-
-```js
-{
-  result: ["ccm.get", { name: "quiz_results" }, "quiz1"],
-
-  mapper: {
-    "result.score": "points",
-    "result.max": "total"
-  }
-}
-```
-
-The mapping adapts configuration structures between independent components.
-
-The mapper can be:
-
-* a mapping object
-* a mapping function
-* a dependency resolving to an object or function
-
-Internally this feature uses `ccm.helper.mapObject()`.
-
 ## Declarative Configuration Mapping
 
 When creating a component instance, the configuration may optionally contain a `mapper` property.
@@ -92,6 +62,7 @@ A mapper allows transforming the configuration before it is applied to the creat
 This is useful when connecting components that use different configuration structures.
 
 The mapper is executed **after dependency resolution** and **before the instance initialization phase**.
+Internally this feature uses `ccm.helper.mapObject()`.
 
 ### Mapping Object
 
