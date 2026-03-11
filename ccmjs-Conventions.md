@@ -217,9 +217,11 @@ Possible values:
 
 Example:
 
+```js
 {
   shadow: "open"
 }
+```
 
 # Component API Conventions
 
@@ -251,15 +253,15 @@ ccmjs deliberately does not specify how UI state is managed.
 The following property names are reserved by the framework and should not be used
 in component configurations because they are used internally by ccmjs instances.
 
-- host
-- root
-- element
-- parent
-- children
-- inner
-- init
-- ready
-- start
+- `host`
+- `root`
+- `element`
+- `parent`
+- `children`
+- `inner`
+- `init`
+- `ready`
+- `start`
 
 Using these names in configurations may overwrite internal instance properties.
 
