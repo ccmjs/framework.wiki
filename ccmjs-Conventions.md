@@ -166,6 +166,23 @@ Declarative configuration mapping is particularly useful when:
 - adapting data structures returned by a datastore
 - building reusable adapters between independent components
 
+## Reserved Properties
+
+The following property names are reserved by the framework and should not be used
+in component configurations because they are used internally by ccmjs instances.
+
+- host
+- root
+- element
+- parent
+- children
+- inner
+- init
+- ready
+- start
+
+Using these names in configurations may overwrite internal instance properties.
+
 ## Lifecycle Callback Conventions
 
 Certain configuration properties are commonly used for lifecycle callbacks.
