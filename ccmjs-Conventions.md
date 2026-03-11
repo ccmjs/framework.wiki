@@ -207,7 +207,12 @@ This method returns the current result or value of the component.
 
 Example:
 
+```js
 const result = instance.getValue();
+```
+
+This method is commonly used by parent components or applications
+to retrieve the data produced by a component.
 
 ## Lifecycle Callback Conventions
 
