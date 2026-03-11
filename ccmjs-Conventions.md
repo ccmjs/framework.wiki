@@ -233,6 +233,19 @@ user interaction with the component.
 The returned object contains all user-dependent data that represents
 the current state of the application.
 
+In addition to app state, there is also UI state in applications.
+UI state is typically managed internally by the component.
+
+Depending on the application requirements it may optionally be:
+
+- kept in memory (default)
+- included in the application state (`getAppState()`)
+- stored in a datastore (`ccm.store()`)
+- persisted in browser storage (localStorage / sessionStorage)
+- encoded in routing state
+
+ccmjs deliberately does not specify how UI state is managed.
+
 # Reserved Properties
 
 The following property names are reserved by the framework and should not be used
