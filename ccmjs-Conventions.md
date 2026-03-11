@@ -60,6 +60,8 @@ When creating a component instance, the configuration may optionally contain a `
 
 A mapper allows transforming the configuration before it is applied to the created component instance.  
 This is useful when connecting components that use different configuration structures.
+This makes it possible to adapt configuration structures **purely declaratively**, without modifying component code.  
+Independent components can therefore be integrated even if their configuration schemas do not match.
 
 The mapper is executed **after dependency resolution** and **before the instance initialization phase**.
 Internally this feature uses `ccm.helper.mapObject()`.
