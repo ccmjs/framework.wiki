@@ -280,3 +280,5 @@ Conventions in ccmjs follow three principles:
 
 Instead, conventions provide lightweight coordination mechanisms
 for component ecosystems.
+
+CCM applications are composed by orchestrating independent components through shared datastores, lifecycle callbacks, and runtime DOM composition.
