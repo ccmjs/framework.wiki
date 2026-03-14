@@ -89,7 +89,7 @@ into larger application workflows.
 
 # Configuration Processing
 
-## config
+## Base Configuration via `config`
 
 A component configuration may contain a property named `config` that references a **base configuration**.
 Before the final instance configuration is applied, the referenced base configuration is loaded and merged with the local configuration.
@@ -119,6 +119,28 @@ Result:
 
 A base configuration may itself contain another `config` property.
 In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
+
+## Light DOM Content via `inner`
+
+When a component is embedded using `<ccm-app>`, the remaining Light DOM content of the element is provided to the component via the configuration property `inner`.
+
+Example:
+
+```html
+<ccm-app component="./ccm.card.mjs">
+  <h1>Hello</h1>
+</ccm-app>
+```
+
+The component receives:
+
+```js
+{
+  inner: "<h1>Hello</h1>"
+}
+```
+
+If a `<script type="application/json">` element is present inside `<ccm-app>`, it is interpreted as configuration data and not included in `inner`.
 
 ## ignore
 
