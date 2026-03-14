@@ -375,6 +375,8 @@ The configuration snapshot can be useful for:
 The following property names are reserved by the framework and should not be used
 in component configurations because they are used internally by ccmjs instances.
 
+- `config`
+- `meta`
 - `host`
 - `root`
 - `element`
