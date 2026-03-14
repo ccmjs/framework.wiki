@@ -334,6 +334,42 @@ Depending on the application requirements it may optionally be:
 
 ccmjs deliberately does not specify how UI state is managed.
 
+# Instance Metadata
+
+## Instance Configuration Snapshot via `config`
+
+Every ccmjs instance exposes the configuration used for its creation via the property `this.config`.
+The value is stored as a JSON string representing the resolved configuration that was applied to the instance.
+
+Example:
+
+```js
+console.log(this.config);
+```
+
+Example output:
+
+```js
+'{"feedback":true,"questions":[...]}'
+```
+
+### Characteristics
+
+- The configuration is stored after dependency resolution.
+- The value represents the final configuration used to create the instance.
+- It is stored as a JSON string to ensure that the configuration can be easily serialized.
+
+### Use Cases
+
+The configuration snapshot can be useful for:
+
+- debugging component instances
+- reproducing application states
+- exporting application setups
+- logging instance configurations
+- extract app von complex apps
+- share app via bookmarklet
+
 # Reserved Properties
 
 The following property names are reserved by the framework and should not be used
