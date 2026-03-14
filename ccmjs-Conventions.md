@@ -4,11 +4,9 @@ The ccmjs framework intentionally keeps its core small and flexible.
 Instead of introducing additional APIs for many common patterns,
 ccmjs relies on **conventions** that define optional meanings for certain
 configuration properties.
-
 These conventions are not strictly required by the framework,
 but when followed they enable automatic behavior and interoperability
 between components.
-
 Many ccmjs ecosystem components rely on these conventions.
 
 # Context Conventions
