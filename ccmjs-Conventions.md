@@ -9,87 +9,9 @@ but when followed they enable automatic behavior and interoperability
 between components.
 Many ccmjs ecosystem components rely on these conventions.
 
-# Context Conventions
-
-## user
-
-The property `user` is conventionally used to reference a **user component instance**.
-
-Example:
-
-```js
-{
-  user: ["ccm.start", "./ccm.user.mjs"]
-}
-```
-
-When multiple components in a dependency tree require authentication,
-only the **highest user instance in the tree** typically renders a login UI.
-
-Lower instances detect the parent user instance and reuse its authentication state.
-
-This avoids rendering multiple login interfaces in nested components.
-
-## lang
-
-The property `lang` is conventionally used to reference a **language component instance**
-that provides internationalization support.
-
-Example:
-
-```js
-{
-  lang: ["ccm.start", "./ccm.lang.mjs"]
-}
-```
-
-Similar to the `user` convention, only the highest language instance in a component tree
-usually renders a language selection UI.
-
-Child components inherit the language context automatically.
-
-# Lifecycle Callback Conventions
-
-Certain configuration properties are commonly used for lifecycle callbacks.
-
-## onstart
-
-Executed after the component instance has started.
-
-Example:
-
-```js
-{
-  onstart: instance => {
-    console.log("Component started", instance);
-  }
-}
-```
-
-## onchange
-
-Executed when component state changes.
-
-## onfinish
-
-Executed when a component finishes its main task.
-
-Example:
-
-```js
-{
-  onfinish: result => {
-    console.log("Result:", result);
-  }
-}
-```
-
-These callback conventions allow components to integrate easily
-into larger application workflows.
-
 # Configuration Processing
 
-## config
+## config.config
 
 A component configuration may contain a property named `config` that references a **base configuration**.
 Before the final instance configuration is applied, the referenced base configuration is loaded and merged with the local configuration.
@@ -192,7 +114,7 @@ Because base configurations can be loaded via dependencies, they may originate f
 
 The `config` property is not part of the final instance configuration, but is only used during configuration resolution.
 
-## mapper
+## config.mapper
 
 When creating a component instance, the configuration may optionally contain a `mapper` property.
 
@@ -286,9 +208,105 @@ Declarative configuration mapping is particularly useful when:
 - adapting data structures returned by a datastore
 - building reusable adapters between independent components
 
+# Context Conventions
+
+## user
+
+The property `user` is conventionally used to reference a **user component instance**.
+
+Example:
+
+```js
+{
+  user: ["ccm.start", "./ccm.user.mjs"]
+}
+```
+
+When multiple components in a dependency tree require authentication,
+only the **highest user instance in the tree** typically renders a login UI.
+
+Lower instances detect the parent user instance and reuse its authentication state.
+
+This avoids rendering multiple login interfaces in nested components.
+
+## lang
+
+The property `lang` is conventionally used to reference a **language component instance**
+that provides internationalization support.
+
+Example:
+
+```js
+{
+  lang: ["ccm.start", "./ccm.lang.mjs"]
+}
+```
+
+Similar to the `user` convention, only the highest language instance in a component tree
+usually renders a language selection UI.
+
+Child components inherit the language context automatically.
+
+# Framework Conventions
+
+## config.ccm
+
+A component configuration may optionally contain the property `ccm`.
+This property allows overriding the framework version used by the component instance.
+
+Example:
+
+```js
+ccm.start("./ccm.quiz.mjs", {
+  ccm: "https://ccmjs.github.io/framework/ccm.js",
+  feedback: true
+});
+```
+
+In this case the component instance will run using the specified framework version instead of the default version defined in the component.
+
+# Lifecycle Callback Conventions
+
+Certain configuration properties are commonly used for lifecycle callbacks.
+
+## onstart
+
+Executed after the component instance has started.
+
+Example:
+
+```js
+{
+  onstart: instance => {
+    console.log("Component started", instance);
+  }
+}
+```
+
+## onchange
+
+Executed when component state changes.
+
+## onfinish
+
+Executed when a component finishes its main task.
+
+Example:
+
+```js
+{
+  onfinish: result => {
+    console.log("Result:", result);
+  }
+}
+```
+
+These callback conventions allow components to integrate easily
+into larger application workflows.
+
 # Rendering
 
-## shadow
+## config.shadow
 
 The property `shadow` controls how the component's DOM is encapsulated.
 
@@ -310,7 +328,7 @@ Example:
 
 # Component API Conventions
 
-## getAppState()
+## instance.getAppState()
 
 Interactive components typically expose a method `getAppState()`.
 
