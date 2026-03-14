@@ -1,7 +1,6 @@
 # Overview
 
 The ccmjs framework intentionally keeps its core small and flexible.
-
 Instead of introducing additional APIs for many common patterns,
 ccmjs relies on **conventions** that define optional meanings for certain
 configuration properties.
