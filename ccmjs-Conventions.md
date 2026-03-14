@@ -3,7 +3,7 @@
 The ccmjs framework intentionally keeps its core small and flexible.
 Instead of introducing additional APIs for many common patterns,
 ccmjs relies on **conventions** that define optional meanings for certain
-properties in configurations and instances.
+properties in configurations and component API.
 These conventions are not strictly required by the framework,
 but when followed they enable automatic behavior and interoperability
 between components.
@@ -11,7 +11,7 @@ Many ccmjs ecosystem components rely on these conventions.
 
 # Configuration Conventions
 
-## `ccm`
+## ccm
 
 A component configuration may optionally contain the property `ccm`.
 This property allows overriding the framework version used by the component instance.
@@ -27,7 +27,7 @@ ccm.start("./ccm.quiz.mjs", {
 
 In this case the component instance will run using the specified framework version instead of the default version defined in the component.
 
-## `config`
+## config
 
 A component configuration may contain a property named `config` that references a **base configuration**.
 Before the final instance configuration is applied, the referenced base configuration is loaded and merged with the local configuration.
@@ -58,7 +58,7 @@ Result:
 A base configuration may itself contain another `config` property.
 In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
 
-## `ignore`
+## ignore
 
 The property `ignore` can be used to exclude configuration sections
 from dependency resolution.
@@ -108,7 +108,7 @@ Because base configurations can be loaded via dependencies, they may originate f
 
 The `config` property is not part of the final instance configuration, but is only used during configuration resolution.
 
-## `inner`
+## inner
 
 When a component is embedded using `<ccm-app>`, the remaining Light DOM content of the element is provided to the component via the configuration property `inner`.
 
@@ -130,7 +130,7 @@ The component receives:
 
 If a `<script type="application/json">` element is present inside `<ccm-app>`, it is interpreted as configuration data and not included in `inner`.
 
-## `lang`
+## lang
 
 The property `lang` is conventionally used to reference a **language component instance**
 that provides internationalization support.
@@ -148,7 +148,7 @@ usually renders a language selection UI.
 
 Child components inherit the language context automatically.
 
-## `mapper`
+## mapper
 
 When creating a component instance, the configuration may optionally contain a `mapper` property.
 
@@ -242,7 +242,7 @@ Declarative configuration mapping is particularly useful when:
 - adapting data structures returned by a datastore
 - building reusable adapters between independent components
 
-## `onchange`
+## onchange
 
 Executed when component state changes.
 
@@ -263,7 +263,7 @@ Example:
 These callback conventions allow components to integrate easily
 into larger application workflows.
 
-## `onstart`
+## onstart
 
 Executed after the component instance has started.
 
@@ -277,7 +277,7 @@ Example:
 }
 ```
 
-## `shadow`
+## shadow
 
 The property `shadow` controls how the component's DOM is encapsulated.
 
@@ -297,7 +297,7 @@ Example:
 }
 ```
 
-## `user`
+## user
 
 The property `user` is conventionally used to reference a **user component instance**.
 
@@ -316,9 +316,9 @@ Lower instances detect the parent user instance and reuse its authentication sta
 
 This avoids rendering multiple login interfaces in nested components.
 
-# Component API Conventions
+# Instance Conventions
 
-## `instance.config`
+## config
 
 Every ccmjs instance exposes the configuration used for its creation via the property `this.config`.
 The value is stored as a JSON string representing the resolved configuration that was applied to the instance.
@@ -352,7 +352,7 @@ The configuration snapshot can be useful for:
 - extract app von complex apps
 - share app via bookmarklet
 
-## `instance.getAppState()`
+## getAppState()
 
 Interactive components typically expose a method `getAppState()`.
 
@@ -375,7 +375,7 @@ Depending on the application requirements it may optionally be:
 
 ccmjs deliberately does not specify how UI state is managed.
 
-## `instance.meta`
+## meta
 
 A ccmjs component instance may optionally expose application metadata via the property `instance.meta`.
 Metadata describes the application itself and is independent of both the component configuration and the runtime application state.
