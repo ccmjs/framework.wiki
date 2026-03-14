@@ -89,6 +89,37 @@ into larger application workflows.
 
 # Configuration Processing
 
+## config
+
+A component configuration may contain a property named `config` that references a **base configuration**.
+Before the final instance configuration is applied, the referenced base configuration is loaded and merged with the local configuration.
+The local configuration always overrides properties from the base configuration.
+
+Example:
+
+```js
+{
+  config: ["ccm.get", { name: "quiz_configs" }, "default"],
+  feedback: false
+}
+```
+
+The base configuration is first resolved via the dependency.
+The resulting configuration object is then used as the base configuration,
+which is subsequently overridden by the local properties.
+
+Result:
+
+```js
+{
+  feedback: false,
+  questions: [...]
+}
+```
+
+A base configuration may itself contain another `config` property.
+In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
+
 ## ignore
 
 The property `ignore` can be used to exclude configuration sections
@@ -103,6 +134,42 @@ Example:
     raw_config: ["ccm.load", "./config.json"]
   }
 }
+
+Example:
+
+```js
+{
+  config: ["ccm.get", { name: "quiz_configs" }, "intermediate"],
+  feedback: true
+}
+```
+
+If the configuration `intermediate` contains:
+
+```js
+{
+  config: ["ccm.get", { name: "quiz_configs" }, "default"],
+  shuffle: true
+}
+```
+
+the resulting configuration will be composed from all layers.
+
+This mechanism enables several powerful patterns:
+
+- configuration inheritance
+- reusable configuration templates
+- shared configuration presets
+- separating configuration data from component code
+
+Because base configurations can be loaded via dependencies, they may originate from:
+
+- local files
+- remote datastores
+- other components
+
+The `config` property is not part of the final instance configuration, but is only used during configuration resolution.
+
 
 ## mapper
 
