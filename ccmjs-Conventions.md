@@ -89,7 +89,7 @@ into larger application workflows.
 
 # Configuration Processing
 
-## Base Configuration via `config`
+## config
 
 A component configuration may contain a property named `config` that references a **base configuration**.
 Before the final instance configuration is applied, the referenced base configuration is loaded and merged with the local configuration.
@@ -120,7 +120,7 @@ Result:
 A base configuration may itself contain another `config` property.
 In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
 
-## Light DOM Content via `inner`
+## inner
 
 When a component is embedded using `<ccm-app>`, the remaining Light DOM content of the element is provided to the component via the configuration property `inner`.
 
@@ -191,7 +191,6 @@ Because base configurations can be loaded via dependencies, they may originate f
 - other components
 
 The `config` property is not part of the final instance configuration, but is only used during configuration resolution.
-
 
 ## mapper
 
@@ -336,7 +335,7 @@ ccmjs deliberately does not specify how UI state is managed.
 
 # Instance Metadata
 
-## Instance Configuration Snapshot via `instance.config`
+## instance.config
 
 Every ccmjs instance exposes the configuration used for its creation via the property `this.config`.
 The value is stored as a JSON string representing the resolved configuration that was applied to the instance.
@@ -370,7 +369,7 @@ The configuration snapshot can be useful for:
 - extract app von complex apps
 - share app via bookmarklet
 
-## Application Metadata via `instance.meta`
+## instance.meta
 
 A ccmjs component instance may optionally expose application metadata via the property `instance.meta`.
 Metadata describes the application itself and is independent of both the component configuration and the runtime application state.
