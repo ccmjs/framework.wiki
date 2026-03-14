@@ -336,7 +336,7 @@ ccmjs deliberately does not specify how UI state is managed.
 
 # Instance Metadata
 
-## Instance Configuration Snapshot via `config`
+## Instance Configuration Snapshot via `instance.config`
 
 Every ccmjs instance exposes the configuration used for its creation via the property `this.config`.
 The value is stored as a JSON string representing the resolved configuration that was applied to the instance.
@@ -369,6 +369,30 @@ The configuration snapshot can be useful for:
 - logging instance configurations
 - extract app von complex apps
 - share app via bookmarklet
+
+## Application Metadata via `instance.meta`
+
+A ccmjs component instance may optionally expose application metadata via the property `instance.meta`.
+Metadata describes the application itself and is independent of both the component configuration and the runtime application state.
+Typical metadata may include information such as:
+
+- title
+- description
+- icon
+- author
+- categories
+- tags
+
+Example metadata object:
+
+```js
+{
+  title: "Math Quiz",
+  description: "A simple quiz for practicing basic arithmetic.",
+  icon: "quiz.png",
+  categories: ["education", "math"]
+}
+```
 
 # Reserved Properties
 
