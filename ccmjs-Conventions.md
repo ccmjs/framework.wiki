@@ -32,6 +32,7 @@ In this case the component instance will run using the specified framework versi
 A component configuration may contain a property named `config` that references a **base configuration**.
 Before the final instance configuration is applied, the referenced base configuration is loaded and merged with the local configuration.
 The local configuration always overrides properties from the base configuration.
+The base configuration is merged before dependency resolution and mapper execution.
 
 Example:
 
@@ -67,11 +68,13 @@ All values inside the `ignore` object are skipped by `ccm.helper.solveDependenci
 
 Example:
 
+```js
 {
   ignore: {
     raw_config: ["ccm.load", "./config.json"]
   }
 }
+```
 
 Example:
 
@@ -129,6 +132,7 @@ The component receives:
 ```
 
 If a `<script type="application/json">` element is present inside `<ccm-app>`, it is interpreted as configuration data and not included in `inner`.
+The `inner` property contains the Light DOM content before the component modifies the DOM.
 
 ## lang
 
@@ -242,11 +246,13 @@ Declarative configuration mapping is particularly useful when:
 - adapting data structures returned by a datastore
 - building reusable adapters between independent components
 
-## onchange
+## Lifecycle Callbacks
+
+### onchange
 
 Executed when component state changes.
 
-## onfinish
+### onfinish
 
 Executed when a component finishes its main task.
 
@@ -263,7 +269,7 @@ Example:
 These callback conventions allow components to integrate easily
 into larger application workflows.
 
-## onstart
+### onstart
 
 Executed after the component instance has started.
 
@@ -399,21 +405,23 @@ Example metadata object:
 }
 ```
 
+Metadata should not contain runtime application data.
+
 # Reserved Properties
 
 The following property names are reserved by the framework and should not be used
 in component configurations because they are used internally by ccmjs instances.
 
-- `config`
-- `meta`
-- `host`
-- `root`
-- `element`
-- `parent`
 - `children`
-- `inner`
+- `component`
+- `element`
+- `host`
 - `init`
+- `instance`
+- `meta`
+- `parent`
 - `ready`
+- `root`
 - `start`
 
 Using these names in configurations may overwrite internal instance properties.
