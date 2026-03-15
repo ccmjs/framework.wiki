@@ -76,15 +76,6 @@ Example:
 }
 ```
 
-Example:
-
-```js
-{
-  config: ["ccm.get", { name: "quiz_configs" }, "intermediate"],
-  feedback: true
-}
-```
-
 If the configuration `intermediate` contains:
 
 ```js
@@ -110,29 +101,6 @@ Because base configurations can be loaded via dependencies, they may originate f
 - other components
 
 The `config` property is not part of the final instance configuration, but is only used during configuration resolution.
-
-## inner
-
-When a component is embedded using `<ccm-app>`, the remaining Light DOM content of the element is provided to the component via the configuration property `inner`.
-
-Example:
-
-```html
-<ccm-app component="./ccm.card.mjs">
-  <h1>Hello</h1>
-</ccm-app>
-```
-
-The component receives:
-
-```js
-{
-  inner: "<h1>Hello</h1>"
-}
-```
-
-If a `<script type="application/json">` element is present inside `<ccm-app>`, it is interpreted as configuration data and not included in `inner`.
-The `inner` property contains the Light DOM content before the component modifies the DOM.
 
 ## lang
 
@@ -248,6 +216,9 @@ Declarative configuration mapping is particularly useful when:
 
 ## Lifecycle Callbacks
 
+Lifecycle callbacks are optional configuration properties.
+The exact behavior and invocation timing depend on the component implementation.
+
 ### onchange
 
 Executed when component state changes.
@@ -355,7 +326,7 @@ The configuration snapshot can be useful for:
 - reproducing application states
 - exporting application setups
 - logging instance configurations
-- extract app von complex apps
+- extracting applications from complex compositions
 - share app via bookmarklet
 
 ## getAppState()
@@ -405,7 +376,8 @@ Example metadata object:
 }
 ```
 
-Metadata should not contain runtime application data.
+Metadata is typically provided by application platforms such as the Digital Makerspace.
+It should not contain runtime application data.
 
 # Reserved Properties
 
@@ -416,6 +388,7 @@ in component configurations because they are used internally by ccmjs instances.
 - `component`
 - `element`
 - `host`
+- `inner`
 - `init`
 - `instance`
 - `meta`
