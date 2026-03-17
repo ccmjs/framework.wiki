@@ -33,7 +33,6 @@ ccm.component( component [, config ] ) → Promise<Component>
 ## Return Value
 
 Returns a Promise that resolves to a clone of the registered component object.
-
 The returned component object provides the following methods, which can be used to create instances manually:
 
 ```js
@@ -181,8 +180,9 @@ beginning with the deepest child instances and propagating back to the root.
 At this point, all dependencies are fully available and the instance hierarchy is stable.
 
 As a rule of thumb:
-- `init()` is used for dynamic pre-configuration.
-- `ready()` is used for the first meaningful actions that require all dependencies to be present.
+
+* `init()` is used for dynamic pre-configuration.
+* `ready()` is used for the first meaningful actions that require all dependencies to be present.
 
 The following simplified example illustrates this lifecycle for a linear dependency chain of three instances:
 
@@ -292,6 +292,117 @@ When using `ccm.instance()`, starting the instance is an explicit decision made 
 
 * `ccm.start()` is ideal for standalone apps and simple embeddings.
 * It offers the least manual control, but the most concise usage.
+
+# Configuration Resolution Order
+
+When creating a component instance, configuration values may originate from multiple sources.
+ccmjs merges these sources in a defined priority order. Lower layers provide default values, while higher layers override them.
+
+Configuration Source Priority (low → high):
+
+1. Component default configuration (`component.config`)
+2. Configuration update passed to `ccm.component()`
+3. Instance configuration passed to `ccm.instance()` or `ccm.start()`
+
+The instance configuration (3) may itself reference a **base configuration** via the `config` property.
+If present, this base configuration is resolved first (recursively if necessary) and then overridden by the properties defined in the instance configuration.
+
+The following example demonstrates how the different configuration sources interact and how higher layers override lower layers:
+
+**1. Component Definition**
+
+The component defines a default configuration:
+
+```js
+export const component = {
+   name: "quiz",
+   config: {
+      feedback: false,
+      shuffle: false
+   }
+};
+```
+
+**2. Component Registration Update**
+
+When registering the component, the default configuration can be updated:
+
+```js
+const comp = await ccm.component("./ccm.quiz.mjs", {
+  shuffle: true  // updates component default configuration
+});
+```
+
+Resulting configuration after component registration:
+
+```js
+{
+  feedback: false,
+  shuffle: true
+}
+```
+
+This becomes the effective default configuration used for all instances created
+from the registered component, unless overridden by the instance configuration.
+
+**3. Instance Configuration with Base Configuration**
+
+When creating a component instance the configuration may reference a base configuration via the `config` property:
+
+```js
+await comp.start({
+  // base configuration loaded from datastore
+  config: ["ccm.get", { name: "quiz_configs" }, "default"],
+  feedback: true,
+  theme: "dark"
+});
+```
+
+Assume the datastore returns the following base configuration:
+
+```js
+{
+  questions: ["2+2?", "3+3?"],
+  theme: "light"
+}
+```
+
+After resolving the base configuration and merging it with the instance configuration:
+
+```js
+{
+  feedback: true,
+  shuffle: true,
+  questions: ["2+2?", "3+3?"],
+  theme: "dark"
+}
+```
+
+Explanation:
+
+* `feedback` from the component default configuration is overridden during instance configuration
+* `shuffle` from the component default configuration is overridden during component registration
+* `questions` comes from the base configuration
+* `theme` from the base configuration is overridden during instance configuration
+
+When using `<ccm-app>`, the instance configuration is constructed from the `config` attribute and an optional inline `<script type="application/json">`.
+The inline configuration overrides values defined in the `config` attribute:
+
+```html
+<ccm-app component="./ccm.quiz.mjs" config='{ "feedback": true }'>
+  <script type="application/json">
+    { "feedback": false }
+  </script>
+</ccm-app>
+```
+
+This example illustrates how each configuration layer overrides the previous ones:
+
+* Component defaults provide initial values
+* Component registration updates modify defaults
+* Base configuration extends the configuration
+* Instance configuration overrides base values
+* Inline HTML configuration overrides values defined in the `config` attribute
 
 # Choosing the Right Entry Point
 
