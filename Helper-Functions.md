@@ -4,58 +4,29 @@ The `ccm.helper` namespace provides a set of utility functions for
 working with configurations, dependencies, data structures, and
 ccmjs-specific concepts.
 
-------------------------------------------------------------------------
-
 ## 🧰 Object & Data Utilities
 
-  -----------------------------------------------------------------------
-  Helper                      Description
-  --------------------------- -------------------------------------------
-  `clone`                     Deep copy of arrays and plain objects
-                              (cycle-safe, preserves special objects).
-
-  `deepValue`                 Get, set, or delete nested values via dot
-                              notation.
-
-  `integrate`                 Merge priority data into a dataset using
-                              dot notation (**mutates target**).
-
-  `mapObject`                 Transform object structure using mapping
-                              rules or a function.
-
-  `stringify`                 Serialize to strict JSON (removes
-                              functions, DOM, instances, etc.).
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
+Helper      | Description
+------------|-------------------------------------------------------------------------------
+`clone`     | Deep copy of arrays and plain objects (cycle-safe, preserves special objects).
+`deepValue` | Get, set, or delete nested values via dot notation.
+`integrate` | Merge priority data into a dataset using dot notation (**mutates target**).
+`mapObject` | Transform object structure using mapping rules or a function.
+`stringify` | Serialize to strict JSON (removes functions, DOM, instances, etc.).
 
 ## 🔍 Type Checks
 
-  -----------------------------------------------------------------------
-  Helper                      Description
-  --------------------------- -------------------------------------------
-  `isObject`                  Checks for object (excluding arrays and
-                              `null`).
-
-  `isKey`                     Validates ccmjs keys and compound keys.
-
-  `isDataset`                 Checks for valid dataset (`{ key: ... }`).
-
-  `isDependency`              Detects declarative ccmjs dependencies.
-
-  `isComponent`               Validates component structure.
-
-  `isInstance`                Checks for ccmjs instance.
-
-  `isFramework`               Checks for ccmjs core instance.
-
-  `isStore`                   Checks for datastore API.
-
-  `isNonCloneable`            Detects values that must not be cloned
-                              (DOM, instances, etc.).
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
+Helper           | Description
+-----------------|---------------------------------------------------------------
+`isObject`       | Checks for object (excluding arrays and `null`).
+`isKey`          | Validates ccmjs keys and compound keys.
+`isDataset`      | Checks for valid dataset (`{ key: ... }`).
+`isDependency`   | Detects declarative ccmjs dependencies.
+`isComponent`    | Validates component structure.
+`isInstance`     | Checks for ccmjs instance.
+`isFramework`    | Checks for ccmjs core instance.
+`isStore`        | Checks for datastore API.
+`isNonCloneable` | Detects values that must not be cloned (DOM, instances, etc.).
 
 ## ⚙️ Configuration Handling
 
@@ -159,11 +130,3 @@ ccm.helper.`<function>`{=html}
 
 Mutating helpers are explicitly documented. Prefer helpers over custom
 implementations.
-
-------------------------------------------------------------------------
-
-## 🧠 Summary
-
-The `ccm.helper` namespace provides a compact and powerful toolkit for
-configuration processing, dependency resolution, data transformation,
-and framework-aware utilities.
