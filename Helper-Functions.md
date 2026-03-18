@@ -110,18 +110,6 @@ strings.
 
 ------------------------------------------------------------------------
 
-## ⭐ Most Commonly Used Helpers
-
-  Helper                Typical Use Case
-  --------------------- -------------------------------------------------
-  `clone`               Avoid side effects when working with configs
-  `prepareConfig`       Merge configuration layers before instantiation
-  `solveDependencies`   Resolve runtime dependencies in configs
-  `stringify`           Persist or share app configurations
-  `deepValue`           Access or modify nested configuration values
-
-------------------------------------------------------------------------
-
 ## 💡 Notes
 
 All helpers are available via:
