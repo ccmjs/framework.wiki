@@ -120,6 +120,60 @@ usually renders a language selection UI.
 
 Child components inherit the language context automatically.
 
+## loading
+
+A component configuration may optionally contain a property `loading`.
+
+This property allows defining a custom loading indicator that is shown
+while the component instance is being created and its dependencies are resolved.
+
+If no custom loading indicator is provided, a default loading indicator
+from `ccm.helper.loading()` is used.
+
+The loading indicator is rendered immediately when the component is embedded
+and remains visible until the component instance is ready.
+
+### Usage
+
+The `loading` property can be defined as a function that returns a DOM element:
+
+```js
+ccm.start("./ccm.app.mjs", {
+   loading: () => {
+      const el = document.createElement("div");
+      el.textContent = "Please wait...";
+      return el;
+   }
+});
+```
+
+The returned element will be inserted into the component’s web page area.
+
+### Default Behavior
+
+If no `loading` property is defined, the framework uses a minimal built-in loading indicator:
+
+```js
+ccm.helper.loading();
+```
+
+The default implementation is lightweight, self-contained, and does not rely on external CSS.
+
+### Characteristics
+
+* The loading indicator is shown during instance creation.
+* It is removed automatically when the component is ready.
+* The loading indicator is optional and can be omitted entirely.
+* Custom implementations may return any DOM element.
+
+### Use Cases
+
+The `loading` convention is useful for:
+
+* providing visual feedback while dependencies are loaded
+* displaying progress indicators for remote data access
+* customizing the initial user experience of a component
+
 ## mapper
 
 When creating a component instance, the configuration may optionally contain a `mapper` property.
