@@ -169,6 +169,9 @@ instance.host
    └─ instance.element
 ```
 
+During instance creation, a loading indicator is rendered in the target DOM area
+to provide visual feedback while dependencies are resolved.
+
 Each instance participates in a well-defined lifecycle that spans the entire dependency tree.
 After an instance is created, optional `init()` methods are invoked **top-down**,
 starting from the root instance and continuing recursively through all dependent child instances.
