@@ -1,7 +1,7 @@
 # Overview
 
-The [Client-side Component Model (CCM)](Client‐side-Component-Model-(CCM)) defines a conceptual framework for developing modular and reusable web components.
-The [ccmjs framework](https://github.com/ccmjs/framework) provides the official JavaScript reference implementation of this model.
+The Client-Side Component Model (CCM) defines a conceptual framework for developing modular and reusable web components.
+The ccmjs framework provides the official JavaScript reference implementation of this model.
 
 # Differentiation
 
