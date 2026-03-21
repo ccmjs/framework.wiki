@@ -179,3 +179,21 @@ Components and instances are encapsulated and accessible only via explicit refer
 Immutable component registration prevents later modification.
 Subresource Integrity (SRI) ensures trusted resource loading.
 Shadow DOM isolation (open by default, configurable to closed or none) provides structural encapsulation.
+
+## 🔍 Code Transparency
+
+Each ccmjs component is a standalone file that can be inspected at runtime.
+
+There is no build step, bundling, or hidden abstraction layer.
+
+You can always:
+
+- read the original source code
+- understand how the component works
+- inspect it directly in the browser (via source maps)
+
+This makes ccmjs especially suitable for:
+
+- learning
+- teaching
+- long-term maintainability
