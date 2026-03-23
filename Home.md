@@ -24,9 +24,24 @@ Example:
 <script src="https://ccmjs.github.io/framework/ccm.js"></script>
 
 <script>
-ccm.start("./ccm.hello.mjs", {
-  name: "Mika"
-}, document.body);
+const component = "https://ccmjs.github.io/quiz/ccm.quiz.mjs";
+
+const config = {
+  feedback: true,
+  questions: [
+    {
+      text: "Does this example work immediately without setup?",
+      input: "radio",
+      answers: [
+        { text: "Yes — no installation, no build step required", correct: true },
+        { text: "No — it requires bundling first" },
+        { text: "No — it needs a server-side runtime" }
+      ]
+    }
+  ]
+};
+
+ccm.start(component, config, document.body);
 </script>
 ```
 
