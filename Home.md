@@ -126,14 +126,15 @@ const config = {
 };
 ```
 
-Dependencies in CCM are expressed declaratively and resolved automatically at runtime.
+Dependencies in ccmjs are expressed declaratively and resolved automatically at runtime.
 
-# Design Philosophy
+# 🧭 Design Philosophy
 
 ccmjs intentionally keeps its core minimal and focused on runtime composition.
 Common concerns such as Routing, User Authentication, or Internationalization are not built into the framework itself.
 Instead, they are provided as optional ccmjs components that can be added via configuration when needed.
-Similarly, ccmjs does not prescribe any specific HTML Templating system.
+
+Similarly, ccmjs does not prescribe any specific HTML templating system.
 Component developers are free to choose how rendering is implemented.
 
 In addition to JavaScript-based embedding, ccmjs also supports declarative component embedding via HTML:
@@ -147,11 +148,12 @@ In addition to JavaScript-based embedding, ccmjs also supports declarative compo
 ```
 
 This feature is optional and intended as a convenience mechanism.
-The primary and recommended interaction model of CCM remains explicit embedding via JavaScript (`ccm.start()`),
+The primary and recommended interaction model of ccmjs remains explicit embedding via JavaScript (`ccm.start()`),
 which enables dynamic composition, runtime configuration, and full programmatic control.
 
 [[Versioning and Isolation]] are core design principles of ccmjs.
-Both the framework and CCM components are explicitly versioned, allowing multiple framework versions and multiple versions of the same component to safely coexist on the same web page. Each component is bound to a specific ccmjs version and executes within its own namespace, preventing global conflicts and enabling independent evolution.
+Both the framework and ccmjs components are explicitly versioned, allowing multiple framework versions and multiple versions of the same component to safely coexist on the same web page.
+Each component is bound to a specific ccmjs version and executes within its own namespace, preventing global conflicts and enabling independent evolution.
 
 CCM follows a [[Security by Design]] approach.
 Components and instances are encapsulated and accessible only via explicit references.
@@ -159,20 +161,9 @@ Immutable component registration prevents later modification.
 Subresource Integrity (SRI) ensures trusted resource loading.
 Shadow DOM isolation (open by default, configurable to closed or none) provides structural encapsulation.
 
-## 🔍 Code Transparency
-
-Each ccmjs component is a standalone file that can be inspected at runtime.
-
+ccmjs emphasizes [[Code Transparency]] as a core principle.
+Each component is a standalone, human-readable file that can be inspected at runtime.
 There is no build step, bundling, or hidden abstraction layer.
 
-You can always:
-
-- read the original source code
-- understand how the component works
-- inspect it directly in the browser (via source maps)
-
-This makes ccmjs especially suitable for:
-
-- learning
-- teaching
-- long-term maintainability
+Developers can always access the original source code, understand how a component works, and debug it directly in the browser using source maps.
+This makes ccmjs particularly suitable for learning, teaching, and long-term maintainability.
