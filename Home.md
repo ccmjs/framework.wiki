@@ -5,7 +5,7 @@ This wiki provides detailed documentation for the **ccmjs framework**.
 # 🧠 Core Idea
 
 Once the ccmjs framework is included in a web page, the global `ccm` namespace becomes available.
-This creates a global object (window.ccm) that provides access to the core API.
+This creates a global object (`window.ccm`) that provides access to the core API.
 The central operation is:
 
 ```js
