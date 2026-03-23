@@ -55,8 +55,8 @@ export const component = {
   name: "quiz",                                    // Unique name
   ccm: "https://ccmjs.github.io/framework/ccm.js", // URL to ccmjs
   config: {/*...*/},                               // Contains the default configuration
-  Instance: function () {                       // Defines the blueprint for creating component instances
-    this.start = async () => {/*...*/};            // The web page area of ​​the component is designed here.
+  Instance: function () {                // Defines the blueprint for creating component instances
+    this.start = async () => {/*...*/};  // The web page area of ​​the component is designed here.
   }
 };
 ```
