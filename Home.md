@@ -58,7 +58,7 @@ export const component = {
   ccm: "https://ccmjs.github.io/framework/ccm.js", // URL to ccmjs
   config: {/*...*/},                               // Contains the default configuration
   Instance: function () {
-    this.start = async () => {/*...*/};            // Web page area of ​​the component is designed here.
+    this.start = async () => {/*...*/};            // The web page area of ​​the component is designed here.
   }
 };
 ```
