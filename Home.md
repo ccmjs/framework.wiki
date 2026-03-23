@@ -46,69 +46,6 @@ ccm.start(component, config, document.body);
 
 This loads the component, creates an instance, and renders it into the page.
 
-# Differentiation
-
-While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
-ccmjs focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript)-based composition and [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation)-driven configuration.
-
-Unlike frameworks such as [Angular](https://angular.io/), [React](https://react.dev/), or [Vue](https://vuejs.org/), ccmjs composes components at runtime.
-Components are loaded, configured, and instantiated dynamically in the browser — without a build step or bundler.
-
-ccmjs components are configured via declarative data and resolve their dependencies on demand. This enables highly dynamic applications where structure and behavior can change at runtime.
-
-# Prerequisites
-
-CCM is designed as a lightweight, runtime-based model.
-To work productively with CCM, basic knowledge of standard web technologies is expected:
-
-- [HTML](https://en.wikipedia.org/wiki/HTML) and [CSS](https://en.wikipedia.org/wiki/CSS)
-- JavaScript (ES6+)
-- [DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) selection and manipulation
-- Asynchronous programming using `async` / `await`
-- [JSON](https://en.wikipedia.org/wiki/JSON) as a configuration format
-- [ES6 modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (`import` / `export`)
-- Basic understanding of the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM) (conceptually)
-
-No build tools, bundlers, or framework-specific knowledge are required.
-
-# Basic Principle
-
-With the JavaScript command `ccm.start(component, config, area)`, a component (`component`) with a specific configuration (`config`) can be embedded in a web page area (`area`).
-The combination of a component definition and a configuration results in a concrete component instance whose lifecycle is executed and which is then rendered into the specified area.
-
-In CCM there is no strict separation between a *component* and an *application*.
-A component instantiated with a specific configuration already represents a complete application.
-In other words:
-
-```
-component + configuration → instance → application
-```
-
-As soon as ccmjs is integrated into a web page, `ccm.start()` is available.
-Here is an example of embedding a quiz app:
-
-```html
-<!DOCTYPE html>
-<meta charset="UTF-8">
-<body>
-<script src="https://ccmjs.github.io/framework/ccm.js"></script>
-<script>
-  ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.mjs", {
-    feedback: true,
-    questions: [
-      {
-        text: "Does this example work?",
-        input: "radio",
-        answers: [
-          {text: "Yes", correct: true},
-          {text: "No"}
-        ]
-      }
-    ]
-  }, document.body);
-</script>
-```
-
 # Structure of a Component
 
 A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.mjs`. Example: `ccm.quiz.mjs`.
@@ -161,6 +98,31 @@ Usage of the `hello` component:
 ```
 
 The `<body>` of the web page then contains `Hello Mika`.
+
+# Differentiation
+
+While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
+ccmjs focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript)-based composition and [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation)-driven configuration.
+
+Unlike frameworks such as [Angular](https://angular.io/), [React](https://react.dev/), or [Vue](https://vuejs.org/), ccmjs composes components at runtime.
+Components are loaded, configured, and instantiated dynamically in the browser — without a build step or bundler.
+
+ccmjs components are configured via declarative data and resolve their dependencies on demand. This enables highly dynamic applications where structure and behavior can change at runtime.
+
+# Prerequisites
+
+CCM is designed as a lightweight, runtime-based model.
+To work productively with CCM, basic knowledge of standard web technologies is expected:
+
+- [HTML](https://en.wikipedia.org/wiki/HTML) and [CSS](https://en.wikipedia.org/wiki/CSS)
+- JavaScript (ES6+)
+- [DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) selection and manipulation
+- Asynchronous programming using `async` / `await`
+- [JSON](https://en.wikipedia.org/wiki/JSON) as a configuration format
+- [ES6 modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (`import` / `export`)
+- Basic understanding of the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM) (conceptually)
+
+No build tools, bundlers, or framework-specific knowledge are required.
 
 # Services
 
