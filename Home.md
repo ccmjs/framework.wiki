@@ -24,6 +24,8 @@ ccm.start(component, config, area);
 
 A component combined with a configuration results in a running application.
 
+Example:
+
 ```html
 <!DOCTYPE html>
 <meta charset="UTF-8">
