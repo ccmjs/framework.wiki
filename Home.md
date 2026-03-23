@@ -2,6 +2,44 @@ This wiki provides detailed documentation for the **ccmjs framework**.
 
 👉 **New to ccmjs?** Start with the [README](https://github.com/ccmjs/framework).
 
+## 🧠 Core Idea
+
+Once the ccmjs framework is included in a web page, the global `ccm` namespace becomes available:
+
+```html
+<script src="https://ccmjs.github.io/framework/ccm.js"></script>
+```
+
+This creates a global object (window.ccm) that provides access to the core API.
+
+The central operation is:
+
+```js
+ccm.start(component, config, area);
+```
+
+* component → URL or object of a component
+* config → configuration data (JSON-based)
+* area → DOM element where the instance is rendered
+
+A component combined with a configuration results in a running application.
+
+```html
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<body>
+
+<script src="https://ccmjs.github.io/framework/ccm.js"></script>
+
+<script>
+ccm.start("./ccm.hello.mjs", {
+  name: "Mika"
+}, document.body);
+</script>
+```
+
+This loads the component, creates an instance, and renders it into the page.
+
 # Differentiation
 
 While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
