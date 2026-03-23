@@ -95,7 +95,7 @@ Usage of the `hello` component:
 <script src="https://ccmjs.github.io/framework/ccm.js"></script>
 <script>
   ccm.start("./ccm.hello.mjs", {
-    name: "Mika"                 // overrides "World" in the default configuration
+    name: "Mika"                 // Overrides "World" in the default configuration.
   }, document.body);
 </script>
 ```
