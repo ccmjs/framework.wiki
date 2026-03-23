@@ -2,7 +2,7 @@ This wiki provides detailed documentation for the **ccmjs framework**.
 
 👉 **New to ccmjs?** Start with the [README](https://github.com/ccmjs/framework).
 
-# 🧠 Basic Principle
+## 🧠 Basic Principle
 
 Once the ccmjs framework is included in a web page, the global `ccm` namespace becomes available.
 This creates a global object (`window.ccm`) that provides access to the core API.
@@ -44,7 +44,7 @@ ccm.start(component, config, document.body);
 </script>
 ```
 
-# 🏗️ Structure of a Component
+## 🏗️ Structure of a Component
 
 A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.mjs`. Example: `ccm.quiz.mjs`.
 
@@ -97,7 +97,7 @@ Usage of the `hello` component:
 
 The `<body>` of the web page then contains `Hello Mika`.
 
-# ⚙️ Services
+## ⚙️ Services
 
 ccmjs offers the following services:
 
@@ -107,7 +107,7 @@ ccmjs offers the following services:
 
 In addition, ccmjs also offers useful [[Helper Functions]] for component developers under `ccm.helper`.
 
-# 🔗 Declarative Dependencies
+## 🔗 Declarative Dependencies
 
 Additional dependent resources can be dynamically integrated at runtime via the `config` of a component.
 Dependencies to other resources are specified as an array in the form of `[functionName, ...params]`.
@@ -128,7 +128,7 @@ const config = {
 
 Dependencies in ccmjs are expressed declaratively and resolved automatically at runtime.
 
-# 🧭 Design Philosophy
+## 🧭 Design Philosophy
 
 ccmjs intentionally keeps its core minimal and focused on runtime composition.
 Common concerns such as Routing, User Authentication, or Internationalization are not built into the framework itself.
