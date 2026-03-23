@@ -55,7 +55,7 @@ export const component = {
   name: "quiz",                                    // Unique name
   ccm: "https://ccmjs.github.io/framework/ccm.js", // URL to ccmjs
   config: {/*...*/},                               // Contains the default configuration
-  Instance: function () {
+  Instance: function () {.                         // Defines the blueprint for creating component instances.
     this.start = async () => {/*...*/};            // The web page area of ​​the component is designed here.
   }
 };
@@ -63,10 +63,6 @@ export const component = {
 
 Within the `start()` method, the web page area to be designed can be accessed via `this.element`.
 Every entry in the `config` can be accessed via `this`.
-
-Each component acts as a blueprint for creating instances.
-The `Instance` function defines how a component instance behaves.
-Multiple instances of the same component can be created on a page — each with its own configuration and independent state.
 
 Example of a `hello` component:
 
