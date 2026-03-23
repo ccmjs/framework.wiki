@@ -63,6 +63,10 @@ export const component = {
 };
 ```
 
+Each component acts as a blueprint for creating instances.
+The `Instance` function defines how a component instance behaves.
+Multiple instances of the same component can be created on a page — each with its own configuration and independent state.
+
 Within the `start()` the web page area to be designed can be accessed with `this.element`.
 Every entry in the `config` can be accessed via `this`.
 
