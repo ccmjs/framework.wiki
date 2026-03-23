@@ -4,25 +4,15 @@ This wiki provides detailed documentation for the **ccmjs framework**.
 
 ## 🧠 Core Idea
 
-Once the ccmjs framework is included in a web page, the global `ccm` namespace becomes available:
-
-```html
-<script src="https://ccmjs.github.io/framework/ccm.js"></script>
-```
-
+Once the ccmjs framework is included in a web page, the global `ccm` namespace becomes available.
 This creates a global object (window.ccm) that provides access to the core API.
-
 The central operation is:
 
 ```js
 ccm.start(component, config, area);
 ```
 
-* component → URL or object of a component
-* config → configuration data (JSON-based)
-* area → DOM element where the instance is rendered
-
-A component combined with a configuration results in a running application.
+The specified component (`component`) is instantiated with the given configuration (`config`) and rendered into the provided web page area (`area`). A component combined with a configuration results in a running application.
 
 Example:
 
