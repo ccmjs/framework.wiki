@@ -155,7 +155,7 @@ which enables dynamic composition, runtime configuration, and full programmatic 
 Both the framework and ccmjs components are explicitly versioned, allowing multiple framework versions and multiple versions of the same component to safely coexist on the same web page.
 Each component is bound to a specific ccmjs version and executes within its own namespace, preventing global conflicts and enabling independent evolution.
 
-CCM follows a [[Security by Design]] approach.
+ccmjs follows a [[Security by Design]] approach.
 Components and instances are encapsulated and accessible only via explicit references.
 Immutable component registration prevents later modification.
 Subresource Integrity (SRI) ensures trusted resource loading.
