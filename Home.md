@@ -102,31 +102,6 @@ Usage of the `hello` component:
 
 The `<body>` of the web page then contains `Hello Mika`.
 
-# Differentiation
-
-While [W3C Web Components](https://developer.mozilla.org/en-US/docs/Web/Web_Components) focus on extending HTML,
-ccmjs focuses on [JavaScript](https://en.wikipedia.org/wiki/JavaScript)-based composition and [JSON](https://en.wikipedia.org/wiki/JavaScript_Object_Notation)-driven configuration.
-
-Unlike frameworks such as [Angular](https://angular.io/), [React](https://react.dev/), or [Vue](https://vuejs.org/), ccmjs composes components at runtime.
-Components are loaded, configured, and instantiated dynamically in the browser — without a build step or bundler.
-
-ccmjs components are configured via declarative data and resolve their dependencies on demand. This enables highly dynamic applications where structure and behavior can change at runtime.
-
-# Prerequisites
-
-CCM is designed as a lightweight, runtime-based model.
-To work productively with CCM, basic knowledge of standard web technologies is expected:
-
-- [HTML](https://en.wikipedia.org/wiki/HTML) and [CSS](https://en.wikipedia.org/wiki/CSS)
-- JavaScript (ES6+)
-- [DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) selection and manipulation
-- Asynchronous programming using `async` / `await`
-- [JSON](https://en.wikipedia.org/wiki/JSON) as a configuration format
-- [ES6 modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) (`import` / `export`)
-- Basic understanding of the [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM) (conceptually)
-
-No build tools, bundlers, or framework-specific knowledge are required.
-
 # Services
 
 ccmjs offers the following services:
@@ -141,7 +116,8 @@ In addition, ccmjs also offers useful [[Helper Functions]] for component develop
 
 Additional dependent resources can be dynamically integrated at runtime via the `config` of a component.
 Dependencies to other resources are specified as an array in the form of `[functionName, ...params]`.
-Examples:
+
+Example:
 
 ```js
 const config = {
