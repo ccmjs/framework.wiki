@@ -2,7 +2,7 @@ This wiki provides detailed documentation for the **ccmjs framework**.
 
 👉 **New to ccmjs?** Start with the [README](https://github.com/ccmjs/framework).
 
-# Basic Principle
+# 🧠 Basic Principle
 
 Once the ccmjs framework is included in a web page, the global `ccm` namespace becomes available.
 This creates a global object (`window.ccm`) that provides access to the core API.
@@ -44,9 +44,7 @@ ccm.start(component, config, document.body);
 </script>
 ```
 
-This loads the component, creates an instance, and renders it into the page.
-
-# Structure of a Component
+# 🏗️ Structure of a Component
 
 A component is a file whose name starts with `ccm.`, followed by the component's unique name and ends with `.mjs`. Example: `ccm.quiz.mjs`.
 
@@ -63,11 +61,12 @@ export const component = {
 };
 ```
 
+Within the `start()` method, the web page area to be designed can be accessed via `this.element`.
+Every entry in the `config` can be accessed via `this`.
+
 Each component acts as a blueprint for creating instances.
 The `Instance` function defines how a component instance behaves.
 Multiple instances of the same component can be created on a page — each with its own configuration and independent state.
-Within the `start()` the web page area to be designed can be accessed with `this.element`.
-Every entry in the `config` can be accessed via `this`.
 
 Example of a `hello` component:
 
@@ -102,7 +101,7 @@ Usage of the `hello` component:
 
 The `<body>` of the web page then contains `Hello Mika`.
 
-# Services
+# ⚙️ Services
 
 ccmjs offers the following services:
 
@@ -112,7 +111,7 @@ ccmjs offers the following services:
 
 In addition, ccmjs also offers useful [[Helper Functions]] for component developers under `ccm.helper`.
 
-# Integration of Resources
+# 🔗 Declarative Dependencies
 
 Additional dependent resources can be dynamically integrated at runtime via the `config` of a component.
 Dependencies to other resources are specified as an array in the form of `[functionName, ...params]`.
@@ -123,11 +122,11 @@ Example:
 const config = {
   html: ["ccm.load", "./templates.html"],                       // HTML templates
   css: ["ccm.load", "./styles.css"],                            // CSS
-  store: ["ccm.store", {name: "mycollection"}],                 // datastore
-  dataset: ["ccm.get", {name: "mycollection"}, "mykey"],        // single dataset
-  comp: ["ccm.component", "./ccm.component.mjs", {/*config*/}], // component object
-  inst: ["ccm.instance", "./ccm.component.mjs", {/*config*/}],  // instance of a component
-  app: ["ccm.start", "./ccm.component.mjs", {/*config*/}]       // directly started instance
+  store: ["ccm.store", {name: "mycollection"}],                 // Datastore
+  dataset: ["ccm.get", {name: "mycollection"}, "mykey"],        // Single dataset
+  comp: ["ccm.component", "./ccm.component.mjs", {/*config*/}], // Component object
+  inst: ["ccm.instance", "./ccm.component.mjs", {/*config*/}],  // Instance of a component
+  app: ["ccm.start", "./ccm.component.mjs", {/*config*/}]       // Directly started instance
 };
 ```
 
