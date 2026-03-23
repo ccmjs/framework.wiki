@@ -161,9 +161,8 @@ Immutable component registration prevents later modification.
 Subresource Integrity (SRI) ensures trusted resource loading.
 Shadow DOM isolation (open by default, configurable to closed or none) provides structural encapsulation.
 
-ccmjs emphasizes [[Code Transparency]] as a core principle.
+ccmjs emphasizes [[Code Transparency]] as a first-class design principle.
 Each component is a standalone, human-readable file that can be inspected at runtime.
 There is no build step, bundling, or hidden abstraction layer.
-
 Developers can always access the original source code, understand how a component works, and debug it directly in the browser using source maps.
 This makes ccmjs particularly suitable for learning, teaching, and long-term maintainability.
