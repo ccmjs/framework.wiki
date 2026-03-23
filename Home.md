@@ -166,3 +166,8 @@ Each component is a standalone, human-readable file that can be inspected at run
 There is no build step, bundling, or hidden abstraction layer.
 Developers can always access the original source code, understand how a component works, and debug it directly in the browser using source maps.
 This makes ccmjs particularly suitable for learning, teaching, and long-term maintainability.
+
+ccmjs follows a set of conventions that define how components are structured, configured, and composed.
+These conventions are intentionally lightweight but provide a consistent foundation for interoperability and reuse.
+They cover aspects such as configuration structure, dependency declarations, naming patterns, and component behavior.
+See [[ccmjs Conventions]] for a complete overview.
