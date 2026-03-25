@@ -116,7 +116,7 @@ Example:
 
 ```js
 const config = {
-  html: ["ccm.load", "./templates.html"],                       // HTML templates
+  html: ["ccm.load", "./templates.mjs"],                        // HTML templates
   css: ["ccm.load", "./styles.css"],                            // CSS
   store: ["ccm.store", {name: "mycollection"}],                 // Datastore
   dataset: ["ccm.get", {name: "mycollection"}, "mykey"],        // Single dataset
