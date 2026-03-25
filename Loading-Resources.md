@@ -1,6 +1,6 @@
 # Overview
 
-In CCM, resources are treated as declarative dependencies that are resolved at runtime.
+In ccmjs, resources are treated as declarative dependencies that are resolved at runtime.
 Resource loading participates in the same dependency model that is used for components and datasets.
 
 `ccm.load()` is the low-level service that powers this mechanism and can also be used directly.
