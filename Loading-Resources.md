@@ -21,12 +21,12 @@ const results = await ccm.load('data.json', 'hello.html'); // [{"foo":"bar"}, "H
 ccm.load( ...resources ) → Promise<any>
 ```
 
-## Parameters
+**Parameters**
 
 * `...resources` — One or more resources to load (URLs or resource objects).  
 Resources can be provided individually or nested in arrays to control parallel and sequential loading.
 
-## Returns
+**Returns**
 
 A Promise that
 * resolves when all resources load successfully
