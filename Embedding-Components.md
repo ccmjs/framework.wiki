@@ -314,7 +314,7 @@ If present, this base configuration is resolved first (recursively if necessary)
 
 The following example shows how the different configuration sources interact and how higher layers override lower layers:
 
-<u>**1. Component Definition**</u>
+## 1. Component Definition
 
 The component defines a default configuration:
 
@@ -328,7 +328,7 @@ export const component = {
 };
 ```
 
-<u>**2. Component Registration Update**</u>
+## 2. Component Registration Update
 
 When registering the component, the default configuration can be updated:
 
@@ -350,7 +350,7 @@ Resulting configuration after component registration:
 This becomes the effective default configuration used for all instances created
 from the registered component, unless overridden by the instance configuration.
 
-<u>**3. Instance Configuration with Base Configuration**</u>
+## 3. Instance Configuration with Base Configuration
 
 When creating a component instance the configuration may reference a base configuration via the `config` property:
 
@@ -383,12 +383,14 @@ After resolving the base configuration and merging it with the instance configur
 }
 ```
 
-Explanation:
+## Explanation
 
 * `feedback` from the component default configuration is overridden during instance configuration
 * `shuffle` from the component default configuration is overridden during component registration
 * `questions` comes from the base configuration
 * `theme` from the base configuration is overridden during instance configuration
+
+## Using `<ccm-app>`
 
 When using `<ccm-app>`, the instance configuration is constructed from the `config` attribute and an optional inline `<script type="application/json">`.
 The inline configuration overrides values defined in the `config` attribute:
@@ -401,7 +403,7 @@ The inline configuration overrides values defined in the `config` attribute:
 </ccm-app>
 ```
 
-<u>** Conclusion **</u>
+## Conclusion
 
 This example illustrates how each configuration layer overrides the previous ones:
 
