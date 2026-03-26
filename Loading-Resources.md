@@ -50,6 +50,8 @@ Each array level alternates between parallel and sequential execution.
 Top-level entries are loaded in parallel.
 Each nested array switches the execution mode:
 
+Example:
+
 ```js
 ccm.load(
   'hello.html',     // Array Level 0: Parallel
