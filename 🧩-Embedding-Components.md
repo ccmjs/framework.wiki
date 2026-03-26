@@ -356,7 +356,7 @@ Resulting configuration after component registration:
 This becomes the effective default configuration used for all instances created
 from the registered component, unless overridden by the instance configuration.
 
-## 3️⃣ Instance Configuration with Base Configuration
+## 3️⃣ Instance Creation
 
 When creating a component instance, the configuration may reference a base configuration via the `config` property:
 
