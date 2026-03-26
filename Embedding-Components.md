@@ -230,7 +230,6 @@ ccm.instance("A", {
 When multiple dependencies exist on the same level, the relative execution order between sibling instances is intentionally undefined.
 
 After the lifecycle initialization has completed, the instance is fully prepared but **not yet running**.
-
 At this point, it is important to distinguish between `ready()` and `start()`.
 
 The `ready()` method is part of the initialization lifecycle and is guaranteed to run at most once for a given instance.
