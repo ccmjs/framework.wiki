@@ -244,7 +244,8 @@ For instances created via `ccm.instance()`, calling `start()` is controlled expl
 
 Creates, initializes, and immediately starts a ccmjs component instance.
 
-`ccm.start()` does not introduce additional lifecycle behavior. It is strictly equivalent to calling `ccm.instance()` followed by `instance.start()`.
+`ccm.start()` does not introduce additional lifecycle behavior.
+It is equivalent to calling `ccm.instance()` followed by `instance.start()`.
 
 ## Syntax
 
@@ -301,7 +302,9 @@ When using `ccm.instance()`, starting the instance is an explicit decision made 
 # Configuration Resolution Order
 
 When creating a component instance, configuration values may originate from multiple sources.
-ccmjs merges these sources in a defined priority order. Lower layers provide default values, while higher layers override them.
+ccmjs merges these sources in a defined priority order.
+Lower layers provide default values, while higher layers override them.
+This merging process is deterministic and consistent across all instances.
 
 Configuration Source Priority (low → high):
 
@@ -402,6 +405,8 @@ The inline configuration overrides values defined in the `config` attribute:
   </script>
 </ccm-app>
 ```
+
+Internally, `<ccm-app>` uses `ccm.start()` to create and run the instance.
 
 ## Conclusion
 
