@@ -48,7 +48,7 @@ This means:
 The parallel and sequential loading can be flexibly controlled as deep as desired.
 Each array level alternates between parallel and sequential execution.
 Top-level entries are loaded in parallel.
-Each nested array switches the execution mode.
+Each nested array switches the execution mode:
 
 ```js
 ccm.load(
