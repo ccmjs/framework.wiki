@@ -89,7 +89,7 @@ The optional `config` parameter is merged with the component’s default configu
 
 ## Notes
 
-* Calling `ccm.component()` multiple times for the same component and version does not reload or re-register the component.
+* Calling `ccm.component()` multiple times for the same component does not reload or re-register the component.
 * The returned component object is **not** an instance.
 * No DOM elements are created until `component.instance()` or `component.start()` is called.
 * Component URLs must follow the ccmjs component filename convention (see [[ccmjs Conventions]]).
