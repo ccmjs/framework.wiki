@@ -1,11 +1,11 @@
-Embedding in ccmjs is based on a strict separation between component definitions and component instances.
+Embedding in ccmjs follows a strict separation between component definitions and component instances.
 A component describes what can be instantiated, while an instance represents a concrete app created from a component and a specific configuration.
 
 The ccmjs framework provides three closely related API functions for embedding:
 
-* `ccm.component()` - Registering a Component Definition
-* `ccm.instance()` - Creating a Component Instance
-* `ccm.start()` - Creating and Running an Instance
+* `ccm.component()` – Register a component definition
+* `ccm.instance()` – Create a component instance
+* `ccm.start()` – Create and run an instance
 
 They build upon each other and differ mainly in how much control they give over instantiation and execution.
 
@@ -30,7 +30,7 @@ ccm.component( component [, config ] ) → Promise<Component>
 
 ## Return Value
 
-Returns a Promise that resolves to a clone of the registered component object.
+Returns a Promise that resolves to a clone of the registered component definition.
 The returned component object provides the following methods, which can be used to create instances manually:
 
 ```js
@@ -76,7 +76,7 @@ Hello Mika
 
 ## Description
 
-`ccm.component()` is the lowest-level entry point for embedding.
+`ccm.component()` is the lowest-level entry point for working with component definitions.
 It loads a component definition, resolves the required ccmjs framework version, and registers the component internally.
 If the component depends on a different ccmjs version than the currently active one, the required version is automatically loaded and the operation is delegated to that framework instance.
 As a result, every component is always bound to its own compatible ccmjs version.
@@ -314,7 +314,7 @@ If present, this base configuration is resolved first (recursively if necessary)
 
 The following example shows how the different configuration sources interact and how higher layers override lower layers.
 
-## 1. Component Definition
+## 1️⃣ Component Definition
 
 The component defines a default configuration:
 
@@ -328,7 +328,7 @@ export const component = {
 };
 ```
 
-## 2. Component Registration
+## 2️⃣ Component Registration
 
 When registering the component, the default configuration can be updated:
 
@@ -350,7 +350,7 @@ Resulting configuration after component registration:
 This becomes the effective default configuration used for all instances created
 from the registered component, unless overridden by the instance configuration.
 
-## 3. Instance Configuration with Base Configuration
+## 3️⃣ Instance Configuration with Base Configuration
 
 When creating a component instance the configuration may reference a base configuration via the `config` property:
 
