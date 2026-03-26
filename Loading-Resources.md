@@ -1,7 +1,5 @@
-# Overview
-
 In ccmjs, resources are treated as declarative dependencies that are resolved at runtime.
-Resource loading participates in the same dependency model that is used for components and datasets.
+Resource loading follows the same dependency model that is used for components and datasets.
 
 `ccm.load()` is the low-level service that powers this mechanism and can also be used directly.
 
@@ -14,7 +12,7 @@ const data = await ccm.load('data.json'); // {"foo":"bar"}
 Load multiple resources:
 
 ```js
-const results = await ccm.load('data.json', 'hello.html'); // [{"foo","bar"}, "Hello, world!"]
+const results = await ccm.load('data.json', 'hello.html'); // [{"foo":"bar"}, "Hello, world!"]
 ```
 
 # Syntax
