@@ -384,7 +384,7 @@ ccm.get( [config], [key_or_query] ) → Promise<Dataset | Dataset[]>
 
 ## Return Value
 
-Returns a Promise that resolves to a Dataset or an array of Datasets depending on whether a key or query was provided.
+Returns a Promise that resolves to a dataset or an array of datasets depending on whether a key or query was provided.
 If a dataset does not exist, the result is `null`.
 
 ## Example
