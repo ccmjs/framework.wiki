@@ -310,7 +310,7 @@ Configuration Source Priority (low → high):
 3. Instance configuration passed to `ccm.instance()` or `ccm.start()`
 
 The instance configuration (3) may itself reference a **base configuration** via the `config` property.
-If present, this base configuration is resolved first (recursively if necessary) and then overridden by properties defined in the instance configuration.
+If present, this base configuration is resolved first (recursively if necessary) and then overridden by properties defined in instance configuration.
 
 The following example demonstrates how the different configuration sources interact and how higher layers override lower layers:
 
