@@ -15,7 +15,7 @@ Load multiple resources:
 const results = await ccm.load('data.json', 'hello.html'); // [{"foo":"bar"}, "Hello, world!"]
 ```
 
-# Syntax
+# 🧾 Syntax
 
 ```js
 ccm.load( ...resources ) → Promise<any>
@@ -33,7 +33,7 @@ A Promise that
 * rejects when at least one resource fails
 * resolves/rejects with either a single value or an array of values/errors
 
-# Error Handling
+# ⚠️ Error Handling
 
 If at least one resource fails, the Promise is rejected — but all resources are still attempted to be loaded.
 This means:
@@ -43,7 +43,7 @@ This means:
 * The Promise rejects with the entire result array, allowing detailed inspection.
 * The order of results always matches the order of the input resources.
 
-# Parallel and Sequential Loading
+# 🔀 Parallel and Sequential Loading
 
 The parallel and sequential loading can be flexibly controlled as deep as desired.
 Each array level alternates between parallel and sequential execution.
@@ -80,7 +80,7 @@ Resource      | Timeline
 `logo.gif`    | ------------------******
 `picture.jpg` | ******------------------
 
-# Resource Objects
+# 🧩 Resource Objects
 
 Instead of a string, a resource may also be passed as an object.
 
@@ -100,7 +100,7 @@ context  | Element | DOM context into which the resource will be loaded (default
 attr     | object  | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
 params   | object  | HTTP GET/POST parameters to send. | json
 
-# Shadow DOM Support
+# 🌑 Shadow DOM Support
 
 `ccm.load()` can load resources directly into a [Shadow DOM](https://en.wikipedia.org/wiki/Web_Components#Shadow_DOM).
 To do so, pass the _shadow root_ as the `context` property of the resource object.
@@ -128,13 +128,13 @@ ccm.load({
 });
 ```
 
-# Image Preloading
+# 🖼️ Image Preloading
 
 `ccm.load()` can be used to preload image files.
 This helps ensure that images can be displayed without delay when they are needed.
 All common web image formats are supported, including PNG, JPEG, SVG, WebP, and AVIF.
 
-# Loading with Subresource Integrity (SRI)
+# 🔐 Loading with Subresource Integrity (SRI)
 
 `ccm.load()` supports loading CSS and JavaScript files with [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity).
 
@@ -174,7 +174,7 @@ const exports = await ccm.load({
 Behind the scenes, module files are first fetched and verified against the SRI hash.
 Only if the hash matches, the verified source code is executed as a module (via a Blob URL), without a second network request.
 
-# Loading Specific Module Exports
+# 📦 Loading Specific Module Exports
 
 When loading ES modules with `ccm.load()`, it is possible to request specific exports instead of the entire module object.
 This is done by appending one or more hash fragments (`#`) to the module URL.
@@ -229,7 +229,7 @@ This enables **fine-grained declarative dependencies** inside ccmjs configuratio
 
 In ccmjs, dependencies are not limited to resources, components, or data — functions can also be injected declaratively.
 
-# Loading Data
+# 📡 Loading Data
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
 The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
@@ -256,7 +256,7 @@ fetch('https://example.com/api/user', {
 });
 ```
 
-# Loading XML
+# 🗂️ Loading XML
 
 `ccm.load()` supports loading XML files.
 When the resource type is `'xml'` (either detected from the file extension or set explicitly), the result is parsed as XML and returned as a [DOM Document object](https://en.wikipedia.org/wiki/Document_Object_Model).
@@ -272,7 +272,7 @@ console.log( xml.querySelector('title')?.textContent );
 
 `ccm.load()` uses `fetch()` internally, reads the response as text, and parses it via the browser’s XML parser ([DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser)). The resulting Document behaves like any other XML DOM document: elements can be queried, modified, and traversed.
 
-# Differentiation
+# ⚖️ Differentiation
 
 Unlike `fetch()`, `ccm.load()`
 - integrates directly into CCM’s declarative dependency system,
