@@ -314,7 +314,7 @@ If present, this base configuration is resolved first (recursively if necessary)
 
 The following example shows how the different configuration sources interact and how higher layers override lower layers:
 
-**1. Component Definition**
+<u>**1. Component Definition**</u>
 
 The component defines a default configuration:
 
@@ -328,7 +328,7 @@ export const component = {
 };
 ```
 
-**2. Component Registration Update**
+<u>**2. Component Registration Update**</u>
 
 When registering the component, the default configuration can be updated:
 
@@ -350,7 +350,7 @@ Resulting configuration after component registration:
 This becomes the effective default configuration used for all instances created
 from the registered component, unless overridden by the instance configuration.
 
-**3. Instance Configuration with Base Configuration**
+<u>**3. Instance Configuration with Base Configuration**</u>
 
 When creating a component instance the configuration may reference a base configuration via the `config` property:
 
