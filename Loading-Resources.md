@@ -41,6 +41,7 @@ This means:
 * Successful resources appear normally in the result array.
 * Failed resources appear at their corresponding index as an Error object.
 * The Promise rejects with the entire result array, allowing detailed inspection.
+* The order of results always matches the order of the input resources.
 
 # Parallel and Sequential Loading
 
