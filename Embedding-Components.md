@@ -154,7 +154,12 @@ The instance reference is returned exclusively to the caller. No other global ac
 If the component has not been registered yet, it is registered automatically using `ccm.component()`.
 
 During instance creation, the configuration is fully prepared and merged, and all declarative dependencies are resolved at runtime.
-This may include loading additional components, creating nested instances, or embedding complete apps.
+This may include
+
+* loading additional components, data, functions, resources,
+* creating nested instances, datastore accessors, or
+* embedding complete apps.
+
 As a result, instance creation can trigger the construction of an entire dependency tree.
 
 For each instance, a dedicated DOM structure is created.
