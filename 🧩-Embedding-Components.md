@@ -302,7 +302,7 @@ When using `ccm.instance()`, starting the instance is an explicit decision made 
 * `ccm.start()` is ideal for standalone apps and simple embeddings.
 * It offers the least manual control, but the most concise usage.
 
-# 🔀 Configuration Resolution Order
+# 🔀 Config Resolution Order
 
 When creating a component instance, configuration values may originate from multiple sources.
 ccmjs merges these sources in a defined priority order.
