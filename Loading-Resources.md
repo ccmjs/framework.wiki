@@ -223,9 +223,9 @@ This mechanism is particularly useful for declaring dependencies on specific fun
 ```
 
 The property `mapper` will contain the exported function `json2json`.
-This enables **fine-grained declarative dependencies** inside CCM configurations.
+This enables **fine-grained declarative dependencies** inside ccmjs configurations.
 
-In CCM, dependencies are not limited to resources, components, or data — functions can also be injected declaratively.
+In ccmjs, dependencies are not limited to resources, components, or data — functions can also be injected declaratively.
 
 # Loading Data
 
