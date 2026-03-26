@@ -45,7 +45,7 @@ component.start( config [, area ] ) → Promise<Instance>
 <html lang="en">
   <head>
     <title>Registering a Component Definition</title>
-    <script src="./ccm.js"></script>
+    <script src="https://ccmjs.github.io/framework/ccm.js"></script>
     <script type="module">
       // Load and register the component once
       const component = await ccm.component("./ccm.hello.js", {
