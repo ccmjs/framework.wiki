@@ -401,6 +401,8 @@ The inline configuration overrides values defined in the `config` attribute:
 </ccm-app>
 ```
 
+<u>** Conculsion **</u>
+
 This example illustrates how each configuration layer overrides the previous ones:
 
 * Component defaults provide initial values
