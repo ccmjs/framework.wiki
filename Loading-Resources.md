@@ -43,7 +43,7 @@ This means:
 * The Promise rejects with the entire result array, allowing detailed inspection.
 * The order of results always matches the order of the input resources.
 
-# 🔀 Parallel and Sequential Loading
+# 🔀 Parallel/Sequential Loading
 
 The parallel and sequential loading can be flexibly controlled as deep as desired.
 Each array level alternates between parallel and sequential execution.
