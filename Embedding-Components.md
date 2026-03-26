@@ -401,7 +401,7 @@ The inline configuration overrides values defined in the `config` attribute:
 </ccm-app>
 ```
 
-<u>** Conculsion **</u>
+<u>** Conclusion **</u>
 
 This example illustrates how each configuration layer overrides the previous ones:
 
