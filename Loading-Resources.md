@@ -227,11 +227,11 @@ This enables **fine-grained declarative dependencies** inside ccmjs configuratio
 
 In ccmjs, dependencies are not limited to resources, components, or data — functions can also be injected declaratively.
 
-# Loading Data
+# Loading JSON
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
 The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
-The returned value depends on the response content type and is automatically parsed when possible (for example JSON).
+The returned value depends on the response content type and is automatically parsed as JSON when possible.
 
 Example transformation:
 
