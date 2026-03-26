@@ -116,10 +116,10 @@ Returns a Promise that resolves to the created ccmjs instance.
 
 The returned instance exposes the following relevant properties:
 
-* `instance.host` – The host DOM element of the instance
-* `instance.root` – The Shadow DOM root (if enabled)
-* `instance.element` – The content element rendered by the component
-* `instance.parent` – The parent instance (if embedded as a dependency)
+* `instance.host` – Host DOM element of the instance
+* `instance.root` – Shadow DOM root (if enabled)
+* `instance.element` – Content element rendered by the component
+* `instance.parent` – Parent instance (if embedded as a dependency)
 * `instance.children` – Child instances created via declarative dependencies
 
 The instance reference is returned exclusively to the caller. No other global access path exists, ensuring encapsulation and preventing unintended external interaction.
