@@ -421,7 +421,7 @@ This example illustrates how each configuration layer overrides the previous one
 * Instance configuration overrides base values
 * Inline HTML configuration overrides values defined in the `config` attribute
 
-# 🎯 Choosing the Right Entry Point
+# 🎯 Choosing Right Entry Point
 
 Use `ccm.component()` when you want to register a component definition explicitly and prepare it for later instantiation, without creating any instances yet.
 
