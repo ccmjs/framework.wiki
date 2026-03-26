@@ -1,6 +1,4 @@
-# Overview
-
-Embedding in CCM is based on a strict separation between component definitions and component instances.
+Embedding in ccmjs is based on a strict separation between component definitions and component instances.
 A component describes what can be instantiated, while an instance represents a concrete app created from a component and a specific configuration.
 
 The ccmjs framework provides three closely related API functions for embedding:
@@ -13,7 +11,7 @@ They build upon each other and differ mainly in how much control they give over 
 
 # ccm.component()
 
-Registers a CCM component definition and prepares it for instantiation.
+Registers a ccmjs component definition and prepares it for instantiation.
 
 `ccm.component()` operates purely on the definition level. It does not create application instances but prepares a reusable component factory bound to a specific framework version.
 
@@ -98,7 +96,7 @@ The optional `config` parameter is merged with the component’s default configu
 
 # ccm.instance()
 
-Creates and initializes a concrete instance from a registered CCM component.
+Creates and initializes a concrete instance from a registered ccmjs component.
 
 ## Syntax
 
@@ -114,7 +112,7 @@ ccm.instance( component [, config ] [, area ] ) → Promise<Instance>
 
 ## Return Value
 
-Returns a Promise that resolves to the created CCM instance.
+Returns a Promise that resolves to the created ccmjs instance.
 
 The returned instance exposes the following relevant properties:
 
@@ -241,7 +239,7 @@ For instances created via `ccm.instance()`, calling `start()` is controlled expl
 
 # ccm.start()
 
-Creates, initializes, and immediately starts a CCM component instance.
+Creates, initializes, and immediately starts a ccmjs component instance.
 
 `ccm.start()` does not introduce additional lifecycle behavior. It is strictly equivalent to calling `ccm.instance()` followed by `instance.start()`.
 
@@ -255,7 +253,7 @@ The syntax and parameters are identical to `ccm.instance()`.
 
 ## Return Value
 
-Returns a Promise that resolves to the created **and started** CCM instance.
+Returns a Promise that resolves to the created **and started** ccmjs instance.
 
 The returned instance is identical to one created via `ccm.instance()` and exposes the same properties and guarantees.
 
