@@ -134,7 +134,7 @@ ccm.load({
 This helps ensure that images can be displayed without delay when they are needed.
 All common web image formats are supported, including PNG, JPEG, SVG, WebP, and AVIF.
 
-# 🔐 Loading with SR)
+# 🔐 Loading with SRI
 
 `ccm.load()` supports loading CSS and JavaScript files with [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity).
 
