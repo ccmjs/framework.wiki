@@ -134,7 +134,7 @@ ccm.load({
 This helps ensure that images can be displayed without delay when they are needed.
 All common web image formats are supported, including PNG, JPEG, SVG, WebP, and AVIF.
 
-# 🔐 Loading with Subresource Integrity (SRI)
+# 🔐 Loading with SR)
 
 `ccm.load()` supports loading CSS and JavaScript files with [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity).
 
@@ -174,7 +174,7 @@ const exports = await ccm.load({
 Behind the scenes, module files are first fetched and verified against the SRI hash.
 Only if the hash matches, the verified source code is executed as a module (via a Blob URL), without a second network request.
 
-# 📦 Loading Specific Module Exports
+# 📦 Loading Module Exports
 
 When loading ES modules with `ccm.load()`, it is possible to request specific exports instead of the entire module object.
 This is done by appending one or more hash fragments (`#`) to the module URL.
