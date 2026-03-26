@@ -1,5 +1,8 @@
 Embedding in ccmjs follows a strict separation between component definitions and component instances.
-A component describes what can be instantiated, while an instance represents a concrete app created from a component and a specific configuration.
+
+A component defines what can be instantiated, while an instance represents a concrete app created from a component and a specific configuration.
+
+> Component + Configuration → Instance → Application
 
 The ccmjs framework provides three closely related API functions for embedding:
 
@@ -9,11 +12,11 @@ The ccmjs framework provides three closely related API functions for embedding:
 
 They build upon each other and differ mainly in how much control they give over instantiation and execution.
 
-# ccm.component()
+# ⚙️ ccm.component()
 
 Registers a ccmjs component definition and prepares it for instantiation.
 
-`ccm.component()` operates purely on the definition level. It does not create application instances but prepares a reusable component factory bound to a specific framework version.
+`ccm.component()` operates purely on the definition level. It does not create application instances but prepares a reusable component definition for instantiation bound to a specific framework version.
 
 ## Syntax
 
@@ -94,7 +97,7 @@ The optional `config` parameter is merged with the component’s default configu
 * No DOM elements are created until `component.instance()` or `component.start()` is called.
 * Component URLs must follow the ccmjs component filename convention (see [[ccmjs Conventions]]).
 
-# ccm.instance()
+# ⚙️ ccm.instance()
 
 Creates a concrete instance from a registered ccmjs component.
 
@@ -154,11 +157,11 @@ The instance reference is returned exclusively to the caller. No other global ac
 If the component has not been registered yet, it is registered automatically using `ccm.component()`.
 
 During instance creation, the configuration is fully prepared and merged, and all declarative dependencies are resolved at runtime.
-This may include
+This may include:
 
-* loading additional components, data, functions, resources, or
-* creating nested instances, datastore accessors, or
-* embedding complete apps.
+* Koading additional components, data, functions, resources
+* Creating nested instances, datastore accessors
+* Embedding complete apps
 
 As a result, instance creation can trigger the construction of an entire dependency tree.
 
@@ -228,19 +231,19 @@ ccm.instance("A", {
 ```
 
 When multiple dependencies exist on the same level, the relative execution order between sibling instances is intentionally undefined.
-After the lifecycle initialization has completed, the instance is fully prepared but **not yet running**.
+After lifecycle initialization has completed, the instance is fully prepared but **not yet running**.
 At this point, it is important to distinguish between `ready()` and `start()`.
 
 The `ready()` method is part of the initialization lifecycle and is guaranteed to run at most once for a given instance.
 It finalizes preparation but does not represent the execution of application logic.
 
-In contrast, `start()` marks the execution phase of an instance.
+In contrast, `start()` marks the execution phase of an instance. It is not part of the initialization lifecycle.
 It is responsible for rendering, activating behavior, or otherwise running the application logic **and may be called multiple times** during the lifetime of an instance, for example when an app is restarted or re-rendered.
 
 For instances created via `ccm.start()`, this final step happens automatically.
 For instances created via `ccm.instance()`, calling `start()` is controlled explicitly by the caller.
 
-# ccm.start()
+# ⚙️ ccm.start()
 
 Creates, initializes, and immediately starts a ccmjs component instance.
 
@@ -290,7 +293,7 @@ Both `ccm.instance()` and `ccm.start()` perform the same steps up to lifecycle i
    2. `ready()` is invoked bottom-up once all instances are initialized
 
 After the `ready()` phase, the instance is fully prepared **but not yet running**.
-Execution of application logic begins only when the instance’s `start()` method is called.
+Application logic is executed only when the instance’s `start()` method is called.
 `ccm.start()` performs this final step automatically and always returns a running instance.
 When using `ccm.instance()`, starting the instance is an explicit decision made by the caller.
 
@@ -299,7 +302,7 @@ When using `ccm.instance()`, starting the instance is an explicit decision made 
 * `ccm.start()` is ideal for standalone apps and simple embeddings.
 * It offers the least manual control, but the most concise usage.
 
-# Configuration Resolution Order
+# 🔀 Configuration Resolution Order
 
 When creating a component instance, configuration values may originate from multiple sources.
 ccmjs merges these sources in a defined priority order.
@@ -355,7 +358,7 @@ from the registered component, unless overridden by the instance configuration.
 
 ## 3️⃣ Instance Configuration with Base Configuration
 
-When creating a component instance the configuration may reference a base configuration via the `config` property:
+When creating a component instance, the configuration may reference a base configuration via the `config` property:
 
 ```js
 await comp.start({
@@ -418,7 +421,7 @@ This example illustrates how each configuration layer overrides the previous one
 * Instance configuration overrides base values
 * Inline HTML configuration overrides values defined in the `config` attribute
 
-# Choosing the Right Entry Point
+# 🎯 Choosing the Right Entry Point
 
 Use `ccm.component()` when you want to register a component definition explicitly and prepare it for later instantiation, without creating any instances yet.
 
