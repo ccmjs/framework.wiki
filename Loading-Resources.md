@@ -24,7 +24,7 @@ ccm.load( ...resources ) → Promise<any>
 ## Parameters
 
 * `...resources` — One or more resources to load (URLs or resource objects).  
-Resources can be provided individually or nested in arrays to control parallel and sequential execution.
+Resources can be provided individually or nested in arrays to control parallel and sequential loading.
 
 ## Returns
 
