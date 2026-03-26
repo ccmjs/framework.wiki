@@ -87,7 +87,7 @@ Example:
 ccm.load({ url: 'script.js', type: 'module' });
 ```
 
-## Configurable Properties
+Configurable Properties:
 
 Property | Type    | Description | Applies to resource types
 ---------|---------|-------------|--------------------------
