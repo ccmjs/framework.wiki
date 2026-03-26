@@ -85,7 +85,7 @@ The component definition is registered once per version and stored in a private 
 External JavaScript code only receives a cloned copy of the component object.
 This ensures that once a component version is registered, it cannot be modified accidentally or intentionally by other scripts.
 
-The optional `config` parameter is merged with the component’s default configuration and serves as the base configuration for all instances created from this component.
+The optional `config` parameter is merged with the component’s default configuration and serves as the base configuration for all instances created from this component object.
 
 ## Notes
 
