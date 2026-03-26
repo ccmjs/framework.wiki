@@ -49,7 +49,7 @@ component.start( config [, area ] ) → Promise<Instance>
     <script type="module">
       // Load and register the component once
       const component = await ccm.component("https://ccmjs.github.io/hello/ccm.hello.mjs", {
-        name: "Mika", // merged into the component's default instance configuration
+        name: "Mika", // Merged into the component's default instance configuration
       });
 
       // Create and start multiple instances with different configurations
