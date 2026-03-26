@@ -96,7 +96,7 @@ The optional `config` parameter is merged with the component’s default configu
 
 # ccm.instance()
 
-Creates and initializes a concrete instance from a registered ccmjs component.
+Creates a concrete instance from a registered ccmjs component.
 
 ## Syntax
 
