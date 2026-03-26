@@ -131,9 +131,9 @@ The instance reference is returned exclusively to the caller. No other global ac
 <html lang="en">
   <head>
     <title>Creating a Component Instance</title>
-    <script src="./ccm.js"></script>
+    <script src="https://ccmjs.github.io/framework/ccm.js"></script>
     <script type="module">
-      const instance = await ccm.instance('./ccm.hello.js', {
+      const instance = await ccm.instance('https://ccmjs.github.io/hello/ccm.hello.mjs', {
         name: 'Mika'
       });
 
