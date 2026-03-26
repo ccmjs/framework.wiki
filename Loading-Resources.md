@@ -187,8 +187,6 @@ const data = await ccm.load('module.mjs#data');
 
 Note: When loading specific module exports (e.g. `module.mjs#data`), the browser still downloads the entire module file. The export selection happens client-side after the module has been imported. This mechanism improves dependency clarity and configuration expressiveness, but it does not reduce the network transfer size.
 
-<u>**Accessing Nested Properties**</u>
-
 You can also access nested properties using dot notation:
 
 ```js
@@ -196,8 +194,6 @@ const value = await ccm.load('module.mjs#data.foo');
 ```
 
 This returns the property `foo` of the exported object `data`.
-
-<u>**Loading Multiple Exports**</u>
 
 Multiple exports can be requested by adding additional hash fragments:
 
@@ -213,8 +209,6 @@ Result:
   name: "John"
 }
 ```
-
-<u>**Declarative Function Dependencies**</u>
 
 This mechanism is particularly useful for declaring dependencies on specific functions:
 
