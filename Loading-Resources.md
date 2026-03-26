@@ -127,9 +127,10 @@ ccm.load({
 
 # Image Preloading
 
-`ccm.load()` can be used to preload image files such as `.jpg`, `.gif`, `.png`, `.svg`, and others.
+`ccm.load()` can be used to preload image files.
 Preloading ensures that an image is already available in the browser cache before it is needed in the webpage.
 This helps display images without delay.
+All common web image formats are supported, including PNG, JPEG, SVG, WebP, and AVIF.
 
 # Loading with Subresource Integrity (SRI)
 
