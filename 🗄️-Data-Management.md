@@ -1,4 +1,4 @@
-Data management in CCM is based on **datastore accessors** that abstract the underlying storage mechanism and provide a unified interface for reading, writing, and querying datasets.
+Data management in ccmjs is based on **datastore accessors** that abstract the underlying storage mechanism and provide a unified interface for reading, writing, and querying datasets.
 
 The ccmjs framework provides two closely related API functions:
 
@@ -157,9 +157,9 @@ Console output:
 
 ## Description
 
-`ccm.store()` is the primary entry point for data access in CCM.
+`ccm.store()` is the primary entry point for data access in ccmjs.
 It creates a datastore accessor that encapsulates the underlying storage mechanism and exposes a uniform API for interacting with datasets.
-Depending on the configuration, CCM automatically selects one of the following datastore implementations:
+Depending on the configuration, ccmjs automatically selects one of the following datastore implementations:
 
 * **InMemoryStore** – volatile storage in a JavaScript object
 * **OfflineStore** – persistent storage in the browser via IndexedDB
@@ -189,7 +189,7 @@ Example:
 
 The `key` uniquely identifies a dataset within a datastore.
 Apart from the key, datasets may contain arbitrary properties.
-CCM does not enforce a predefined schema.
+ccmjs does not enforce a predefined schema.
 
 # Datastore API
 
@@ -226,7 +226,7 @@ Example:
 
 This query returns all datasets whose properties match the provided values.
 
-All datastore implementations in CCM guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects and works consistently across all datastore implementations.
+All datastore implementations in ccmjs guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects and works consistently across all datastore implementations.
 
 Some datastore implementations may support **more advanced query capabilities**.
 For example, a remote datastore backed by MongoDB may allow the full MongoDB query language.
@@ -314,7 +314,7 @@ await store.clear();
 # Storage Layers
 
 The datastore implementation used by `ccm.store()` depends on the provided configuration.
-CCM supports three storage layers.
+ccmjs supports three storage layers.
 
 ## InMemoryStore
 
@@ -432,7 +432,7 @@ It is also commonly used inside component configurations to declare **data depen
 
 # Data Dependencies
 
-CCM allows components to declare data-related dependencies directly in their configuration.
+ccmjs allows components to declare data-related dependencies directly in their configuration.
 These dependencies are resolved automatically during instance creation.
 
 Two types of data dependencies exist:
@@ -452,7 +452,7 @@ config: {
 }
 ```
 
-During instance creation, CCM resolves this dependency and injects a datastore accessor into the configuration.
+During instance creation, ccmjs resolves this dependency and injects a datastore accessor into the configuration.
 The component can then interact with the datastore programmatically:
 
 ```js
@@ -474,7 +474,7 @@ config: {
 }
 ```
 
-During instance creation, CCM automatically resolves this dependency and injects the retrieved datasets into the component configuration.
+During instance creation, ccmjs automatically resolves this dependency and injects the retrieved datasets into the component configuration.
 This allows components to declare required data **declaratively**, without manual loading logic.
 
 Datasets can also provide the configuration for a component instance.
