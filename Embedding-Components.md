@@ -311,7 +311,6 @@ Configuration Source Priority (low → high):
 
 The instance configuration (3) may itself reference a **base configuration** via the `config` property.
 If present, this base configuration is resolved first (recursively if necessary) and then overridden by the properties defined in the instance configuration.
-
 The following example demonstrates how the different configuration sources interact and how higher layers override lower layers:
 
 **1. Component Definition**
