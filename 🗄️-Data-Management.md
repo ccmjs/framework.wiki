@@ -5,7 +5,7 @@ The ccmjs framework provides two closely related API functions:
 | Function | Returns | Typical usage |
 |----------|---------|---------------|
 | `ccm.store(config)` | Datastore accessor | Continuous interaction with a datastore (read/write multiple datasets) |
-| `ccm.get(config, key_or_query)` | Dataset or Dataset[] | One-time data retrieval |
+| `ccm.get(config, key_or_query)` | `Dataset` or `Dataset[]` | One-time data retrieval |
 
 # ccm.store()
 
@@ -20,8 +20,8 @@ ccm.store( [config] ) → Promise<Datastore>
 ## Parameters
 
 | Parameter | Type | Description |
-|----------|------|-------------|
-| `config` | `Object` (optional) | Datastore configuration that determines how and where datasets are stored. |
+|-----------|------|-------------|
+| `config` | `Object` (optional) | Datastore configuration that determines how and where datasets are stored |
 
 ### Configuration Options
 
@@ -41,7 +41,7 @@ Used when no `name` is provided.
 
 | Option | Type | Description |
 |------|------|-------------|
-| `datasets` | `Object \| dataset[]` | Initial datasets. May be provided as `{ key: dataset }` map or array of datasets. |
+| `datasets` | `Object \| Dataset[]` | Initial datasets. May be provided as `{ key: dataset }` map or array of datasets. |
 
 Example:
 
@@ -62,7 +62,7 @@ Used when `name` is provided but no `url`.
 
 | Option | Type | Description |
 |------|------|-------------|
-| `name` | `string` | Name of the object store inside IndexedDB. |
+| `name` | `string` | Name of the object store inside IndexedDB |
 
 Example:
 
@@ -86,12 +86,12 @@ Used when both `name` and `url` are provided.
 
 | Option | Type | Description |
 |------|------|-------------|
-| `name` | `string` | Name of the collection inside remote database. |
-| `url` | `string` | Server endpoint used for datastore communication. |
-| `db` | `string` | Optional database identifier if the server supports multiple databases. |
-| `observe` | `Object` | Query that defines which datasets should be observed. |
-| `onchange` | `function` | Callback triggered when observed datasets change. |
-| `user` | `Object` | User component instance used for authentication. |
+| `name` | `string` | Name of the collection inside remote database |
+| `url` | `string` | Server endpoint used for datastore communication |
+| `db` | `string` | Optional database identifier if the server supports multiple databases |
+| `observe` | `Object` | Query that defines which datasets should be observed |
+| `onchange` | `function` | Callback triggered when observed datasets change |
+| `user` | `Object` | User component instance used for authentication |
 
 Example:
 
@@ -319,8 +319,8 @@ await store.clear();
 
 # Storage Layers
 
+ccmjs supports three interchangeable storage layers.
 The datastore implementation used by `ccm.store()` depends on the provided configuration.
-ccmjs supports three storage layers.
 
 ## InMemoryStore
 
@@ -386,7 +386,7 @@ ccm.get( [config], [key_or_query] ) → Promise<Dataset | Dataset[]>
 | Parameter | Type | Description |
 |----------|------|-------------|
 | `config` | `Object` | Datastore configuration. Same options as in `ccm.store()`. |
-| `key_or_query` | `string \| Object` | Dataset key or query object. |
+| `key_or_query` | `string \| Object` | Dataset key or query object |
 
 ## Return Value
 
@@ -420,7 +420,7 @@ const tasks = await ccm.get(
 ## Description
 
 `ccm.get()` is a convenience function for retrieving datasets.
-Internally it performs the following steps:
+Internally, it performs the following steps:
 
 ```
 ccm.store(config)
@@ -443,8 +443,8 @@ These dependencies are resolved automatically during instance creation.
 
 Two types of data dependencies exist:
 
-* **Datastore dependencies** – provide a datastore accessor
-* **Dataset dependencies** – load datasets directly
+* **Datastore dependencies** – Provide a datastore accessor
+* **Dataset dependencies** – Load datasets directly
 
 ## Datastore Dependencies
 
@@ -459,6 +459,7 @@ config: {
 ```
 
 During instance creation, ccmjs resolves this dependency and injects a datastore accessor into the configuration.
+These dependencies are resolved before the instance’s `init()` phase.
 The component can then interact with the datastore programmatically:
 
 ```js
