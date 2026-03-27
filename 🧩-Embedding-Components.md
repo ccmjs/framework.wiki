@@ -4,6 +4,8 @@ while an instance represents a concrete app created from a component and a speci
 
 > Component + Configuration → Instance → App
 
+This principle forms the foundation of composition in ccmjs.
+
 The ccmjs framework provides three closely related API functions for embedding:
 
 * `ccm.component()` – Register a component definition
