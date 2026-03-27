@@ -1,5 +1,3 @@
-# Overview
-
 The `ccm.helper` namespace provides framework-relevant helper functions that are useful for component developers.
 They simplify common tasks such as configuration handling, dependency resolution, data processing, and instance interaction.
 
