@@ -327,7 +327,7 @@ The component URL and its configuration are defined declaratively using HTML att
 Alternatively, configuration can be provided via an inline `<script type="application/json">` element:
 
 ```html
-<ccm-app component="./ccm.hello.mjs">
+<ccm-app component="https://ccmjs.github.io/hello/ccm.hello.mjs">
   <script type="application/json">
     {
       "name": "Mika"
