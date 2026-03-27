@@ -136,7 +136,7 @@ Instead, they are provided as optional ccmjs components that can be added via co
 
 To ensure interoperability between independently developed components, ccmjs relies on a set of established conventions. 
 These conventions define common patterns for configuration structures, naming, and interaction between components. 
-Following these [[ccmjs Conventions]] enables seamless composition and reuse across different projects and developers.
+Following these [[📏 ccmjs Conventions]] enables seamless composition and reuse across different projects and developers.
 
 Similarly, ccmjs does not prescribe any specific HTML templating system.
 Component developers are free to choose how rendering is implemented.
