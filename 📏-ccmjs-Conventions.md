@@ -27,8 +27,7 @@ automatic parsing, versioning, and efficient component reuse.
    - not contain hyphens
 - `<major>.<minor>.<patch>` follows semantic versioning (three numeric segments)
 - `.min` is optional and indicates a minified build
-- `.mjs` is the standard file extension  
-  (`.js` is also supported for backward compatibility)
+- `.mjs` is the standard file extension (`.js` is also supported for backward compatibility)
 
 ### Examples
 
