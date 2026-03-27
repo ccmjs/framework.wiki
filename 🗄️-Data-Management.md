@@ -303,7 +303,7 @@ Example:
 const total = await store.count({ done: false });
 ```
 
-## 🧹 clear()
+## clear()
 
 Removes all datasets from the datastore.
 
