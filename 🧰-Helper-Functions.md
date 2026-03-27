@@ -24,6 +24,7 @@ ccm.helper.<function>
 | Function | Description |
 |----------|-------------|
 | `datasetsToStore` | Converts datasets into store-compatible format |
+| `generateKey` | Generates a unique key |
 | `runQuery` | Filters objects using a query |
 
 # 🔗 Dependency System
@@ -39,7 +40,6 @@ ccm.helper.<function>
 | Function | Description |
 |----------|-------------|
 | `embed` | Embeds a component via `<ccm-app>` |
-| `generateKey` | Generates a unique key |
 | `loading` | Creates a loading indicator element |
 | `parseComponentURL` | Extracts metadata from a component URL |
 
