@@ -440,10 +440,10 @@ This example illustrates how each configuration layer overrides the previous one
 
 | Entry Point | When to Use |
 |-------------|-------------|
-| `ccm.component()` | When you want to register and reuse a component definition |
-| `ccm.instance()` | When you need full control over instance lifecycle |
-| `ccm.start()` | When you need explicit control over when an instance starts running |
-| `<ccm-app>` | When using declarative HTML embedding |
+| `ccm.component()` | When you want to prepare a component with shared configuration for multiple instances |
+| `ccm.instance()` | When you need explicit control over when an instance starts running |
+| `ccm.start()` | When you want to quickly embed and run an app |
+| `<ccm-app>` | When you want to embed and configure an app declaratively in HTML without JavaScript |
 
 All three functions are fully compatible and interoperable.
 They differ only in their level of abstraction and in how much control they give over instantiation and execution.
