@@ -7,7 +7,7 @@ but when followed they enable automatic behavior and interoperability
 between components.
 Many ccmjs ecosystem components rely on these conventions.
 
-# Component Filename
+# 🧩 Component Filename
 
 Components follow a strict filename convention to enable
 automatic parsing, versioning, and efficient component reuse.
@@ -52,7 +52,7 @@ This convention allows ccmjs to:
 
 The filename is therefore considered part of the component's public interface.
 
-# Instance Configuration
+# ⚙️ Instance Configuration
 
 Certain properties in instance configurations follow established conventions and are interpreted by ccmjs with specific semantics and processing behavior.
 This allows configuration to remain declarative while still enabling structured behavior.
@@ -402,7 +402,7 @@ Lower instances detect the parent user instance and reuse its authentication sta
 
 This avoids rendering multiple login interfaces in nested components.
 
-# Instance API
+# 🔌 Instance API
 
 ## config
 
@@ -488,7 +488,7 @@ Example metadata object:
 Metadata is typically provided by platforms such as the Digital Makerspace.
 It should not contain runtime app data.
 
-# Reserved Properties
+# 🚫 Reserved Properties
 
 The following property names are reserved by the framework and should not be used
 in component configurations because they are used internally by ccmjs instances.
@@ -508,7 +508,7 @@ in component configurations because they are used internally by ccmjs instances.
 
 Using these names in configurations may overwrite internal instance properties.
 
-# Convention Philosophy
+# 🧭 Convention Philosophy
 
 Conventions in ccmjs follow three principles:
 
