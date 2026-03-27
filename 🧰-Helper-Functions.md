@@ -1,8 +1,7 @@
 The `ccm.helper` namespace provides utility functions used internally by the framework and available to component developers.
 This page gives an overview of available helper functions and their purpose.
 
-👉 For detailed behavior, parameters, and edge cases, refer to the actual implementation in the source code:  
-https://github.com/ccmjs/framework/blob/main/ccm.js
+👉 For detailed behavior, parameters, and edge cases, refer to the actual implementation in the source code.
 
 All helpers are available via:
 
