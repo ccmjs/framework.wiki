@@ -135,7 +135,7 @@ Common concerns such as Routing, User Authentication, or Internationalization ar
 Instead, they are provided as optional ccmjs components that can be added via configuration when needed.
 
 To ensure interoperability between independently developed components, ccmjs relies on a set of established conventions. 
-These [[ccmjs Conventions]] define common patterns for configuration structures, naming, and interaction between components. 
+These [conventions](ccmjs-Conventions) define common patterns for configuration structures, naming, and interaction between components. 
 Following these conventions enables seamless composition and reuse across different projects and developers.
 
 Similarly, ccmjs does not prescribe any specific HTML templating system.
