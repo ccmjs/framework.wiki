@@ -301,16 +301,14 @@ When using `ccm.instance()`, starting the instance is an explicit decision made 
 * `ccm.start()` is ideal for standalone apps and simple embeddings.
 * It offers the least manual control, but the most concise usage.
 
-# Declarative Embedding via `<ccm-app>`
+# 📄 `<ccm-app>`
 
 In addition to JavaScript-based embedding, ccmjs also supports a declarative way of embedding components directly in HTML using the `<ccm-app>` custom element.
 This feature is optional and intended as a convenience mechanism.
 The primary and recommended interaction model of ccmjs remains explicit embedding via JavaScript (`ccm.start()`), which enables dynamic composition, runtime configuration, and full programmatic control.
 
 This approach allows components to be defined and configured without writing JavaScript code explicitly.
-Internally, `<ccm-app>` uses `ccm.helper.embed()` to parse the configuration and start the component instance.
-
-Configuration can be provided via the `config` attribute as a JSON string:
+The component URL and configuration are provided declaratively via HTML attributes:
 
 ```html
 <ccm-app
