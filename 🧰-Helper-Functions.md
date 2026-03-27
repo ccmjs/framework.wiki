@@ -39,7 +39,7 @@ ccm.helper.<function>
 
 | Function | Description |
 |----------|-------------|
-| `embed` | Embeds and starts a component in a DOM element based on declarative configuration |
+| `embed` | Embeds a component in a DOM element based on declarative configuration |
 | `loading` | Creates a loading indicator element |
 | `parseComponentURL` | Extracts metadata from a component URL |
 
