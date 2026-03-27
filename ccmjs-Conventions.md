@@ -18,7 +18,7 @@ automatic parsing, versioning, and efficient component reuse.
 
 ### Format
 
-`ccm.\<name>-\<major>.\<minor>.\<patch>[.min].[m]js`
+`ccm.<name>-<major>.<minor>.<patch>[.min].[m]js`
 
 ### Rules
 
