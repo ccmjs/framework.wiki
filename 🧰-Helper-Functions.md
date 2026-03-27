@@ -196,8 +196,6 @@ ccm.helper.isDataset(value)
 
 Boolean.
 
----
-
 # isDependency
 
 Checks whether a value is a ccmjs dependency.
