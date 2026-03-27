@@ -322,7 +322,7 @@ await store.clear();
 ccmjs supports three interchangeable storage layers.
 The datastore implementation used by `ccm.store()` depends on the provided configuration.
 
-## InMemoryStore
+## 🧠 InMemoryStore
 
 Datasets are stored in a JavaScript object within the current runtime environment.
 
@@ -338,7 +338,7 @@ Typical use cases:
 * development and testing
 * default datasets in configurations
 
-## OfflineStore
+## 💾 OfflineStore
 
 Datasets are stored persistently in the browser using **IndexedDB**.
 
@@ -354,7 +354,7 @@ Typical use cases:
 * local user data
 * client-side caching
 
-## RemoteStore
+## 🌐 RemoteStore
 
 Datasets are stored on a remote server.
 
