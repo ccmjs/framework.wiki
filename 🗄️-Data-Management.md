@@ -7,7 +7,7 @@ The ccmjs framework provides two closely related API functions:
 | `ccm.store(config)` | Datastore accessor | Continuous interaction with a datastore (read/write multiple datasets) |
 | `ccm.get(config, key_or_query)` | `Dataset` or `Dataset[]` | One-time data retrieval |
 
-# ccm.store()
+# ⚙️ ccm.store()
 
 Creates a datastore accessor that provides unified access to datasets.
 
@@ -175,7 +175,7 @@ All implementations expose the same datastore API.
 * Datastore accessors are lightweight and can be created multiple times.
 * Components interact only with the datastore API and remain independent of the storage implementation.
 
-# Dataset Structure
+# 📄 Dataset Structure
 
 A **dataset** is a plain JavaScript object containing a unique `key`.
 The `key` must be unique within a datastore.
@@ -194,7 +194,7 @@ The `key` uniquely identifies a dataset within a datastore.
 Apart from the key, datasets may contain arbitrary properties.
 ccmjs does not enforce a predefined schema.
 
-# Datastore API
+# 🔧 Datastore API
 
 All datastore accessors expose the same asynchronous API for interacting with datasets.
 
@@ -317,7 +317,7 @@ Example:
 await store.clear();
 ```
 
-# Storage Layers
+# 🧱 Storage Layers
 
 ccmjs supports three interchangeable storage layers.
 The datastore implementation used by `ccm.store()` depends on the provided configuration.
@@ -371,7 +371,7 @@ Typical use cases:
 * shared application data
 * collaborative tools
 
-# ccm.get()
+# ⚙️ ccm.get()
 
 Reads one or more datasets from a datastore.
 
@@ -436,7 +436,7 @@ It is also commonly used inside component configurations to declare **data depen
 * `ccm.get()` always creates a temporary datastore accessor internally.
 * For repeated operations on the same datastore, `ccm.store()` should be used instead.
 
-# Data Dependencies
+# 🔗 Data Dependencies
 
 ccmjs allows components to declare data-related dependencies directly in their configuration.
 These dependencies are resolved automatically during instance creation.
