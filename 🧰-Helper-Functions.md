@@ -14,6 +14,7 @@ ccm.helper.<function>
 | Function | Description |
 |----------|-------------|
 | `clone` | Creates a deep copy of a value |
+| `deepValue` | Gets, sets, or deletes nested values via dot notation |
 | `integrate` | Merges priority data into a dataset |
 | `mapObject` | Maps values from one object structure to another |
 | `stringify` | Serializes a value into JSON |
@@ -33,11 +34,10 @@ ccm.helper.<function>
 | `solveDependencies` | Resolves dependencies in a structure |
 | `solveDependency` | Resolves a single dependency |
 
-# ⚙️ Framework Integration & Misc
+# ⚙️ Framework Integration
 
 | Function | Description |
 |----------|-------------|
-| `deepValue` | Gets, sets, or deletes nested values via dot notation |
 | `embed` | Embeds a component via `<ccm-app>` |
 | `generateKey` | Generates a unique key |
 | `loading` | Creates a loading indicator element |
