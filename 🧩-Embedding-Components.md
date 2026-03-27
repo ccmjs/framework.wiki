@@ -16,7 +16,8 @@ They build upon each other and differ mainly in how much control they give over 
 
 Registers a ccmjs component definition and prepares it for instantiation.
 
-`ccm.component()` operates purely on the definition level. It does not create app instances but prepares a reusable component definition for instantiation bound to a specific framework version.
+`ccm.component()` operates purely on the definition level.
+It does not create app instances but prepares a reusable component definition for creating instances bound to a specific framework version.
 
 ## Syntax
 
