@@ -14,11 +14,11 @@ Many ccmjs ecosystem components rely on these conventions.
 Components follow a strict filename convention to enable
 automatic parsing, versioning, and efficient component reuse.
 
-### Format
+The following format applies to the file name of a ccmjs component:
 
 `ccm.<name>-<major>.<minor>.<patch>[.min].[m]js`
 
-### Rules
+The following rules apply to this format:
 
 - The filename must start with `ccm.`
 - `<name>` must:
@@ -28,8 +28,6 @@ automatic parsing, versioning, and efficient component reuse.
 - `<major>.<minor>.<patch>` follows semantic versioning (three numeric segments)
 - `.min` is optional and indicates a minified build
 - `.mjs` is the standard file extension (`.js` is also supported for backward compatibility)
-
-### Examples
 
 Valid:
 
@@ -47,14 +45,12 @@ ccm.my-component-1.0.0.mjs  (hyphen in name)
 ccm.Quiz-1.0.0.mjs          (uppercase letter)
 ```
 
-### Purpose
-
 This convention allows ccmjs to:
 
-- extract component name and version directly from the filename
-- generate unique component identifiers
-- avoid reloading already registered component versions
-- ensure consistent caching behavior
+- Extract component name and version directly from the filename
+- Generate unique component identifiers
+- Avoid reloading already registered component versions
+- Ensure consistent caching behavior
 
 The filename is therefore considered part of the component's public interface.
 
