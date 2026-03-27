@@ -402,7 +402,7 @@ Lower instances detect the parent user instance and reuse its authentication sta
 
 This avoids rendering multiple login interfaces in nested components.
 
-# Instance Conventions
+# Instance API
 
 ## config
 
