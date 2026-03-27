@@ -423,7 +423,7 @@ After resolving the base configuration and merging it with the instance configur
 }
 ```
 
-## Reflexion
+## Resulting Configuration
 
 * `feedback` from the component default configuration is overridden during instance configuration
 * `shuffle` from the component default configuration is overridden during component registration
