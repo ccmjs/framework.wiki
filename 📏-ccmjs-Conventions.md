@@ -52,7 +52,7 @@ This convention allows ccmjs to:
 
 The filename is therefore considered part of the component's public interface.
 
-# Configuration Conventions
+# Instance Configuration
 
 ## ccm
 
