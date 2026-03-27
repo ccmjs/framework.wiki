@@ -198,7 +198,7 @@ ccmjs does not enforce a predefined schema.
 
 All datastore accessors expose the same asynchronous API for interacting with datasets.
 
-## get()
+## 🔍 get()
 
 Reads one or multiple datasets.
 
@@ -252,7 +252,7 @@ However, such advanced queries are **not guaranteed to be portable** across diff
 
 To ensure that components remain datastore-independent and reusable, it is recommended to rely only on the **portable query subset** unless a specific datastore implementation is intentionally required.
 
-## set()
+## ✏️ set()
 
 Creates or updates a dataset.
 
@@ -273,7 +273,7 @@ If no key is provided, a key is generated automatically.
 If a dataset with the same key already exists, it is updated.
 The operation resolves to the created or updated dataset.
 
-## del()
+## ❌ del()
 
 Deletes a dataset.
 
@@ -289,7 +289,7 @@ await store.del("task1");
 
 The operation resolves to the deleted dataset, or `null` if no dataset existed for the given key.
 
-## count()
+## 🔢 count()
 
 Counts datasets matching a query.
 
@@ -303,7 +303,7 @@ Example:
 const total = await store.count({ done: false });
 ```
 
-## clear()
+## 🧹 clear()
 
 Removes all datasets from the datastore.
 
