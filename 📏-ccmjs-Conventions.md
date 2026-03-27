@@ -116,11 +116,9 @@ while all other properties (`questions`) are inherited unchanged.
 A base configuration may itself contain another `config` property.
 In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
 
-## ignore
+## `ignore`
 
-The property `ignore` can be used to exclude configuration sections
-from dependency resolution.
-
+This property can be used to exclude configuration sections from dependency resolution.
 All values inside the `ignore` object are skipped by `ccm.helper.solveDependencies()`.
 
 Example:
