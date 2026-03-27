@@ -2,7 +2,7 @@ Embedding in ccmjs follows a strict separation between component definitions and
 A component defines what can be instantiated,
 while an instance represents a concrete app created from a component and a specific configuration.
 
-> Component + Configuration → Instance → Application
+> Component + Configuration → Instance → App
 
 The ccmjs framework provides three closely related API functions for embedding:
 
@@ -16,7 +16,7 @@ They build upon each other and differ mainly in how much control they give over 
 
 Registers a ccmjs component definition and prepares it for instantiation.
 
-`ccm.component()` operates purely on the definition level. It does not create application instances but prepares a reusable component definition for instantiation bound to a specific framework version.
+`ccm.component()` operates purely on the definition level. It does not create app instances but prepares a reusable component definition for instantiation bound to a specific framework version.
 
 ## Syntax
 
