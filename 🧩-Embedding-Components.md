@@ -438,7 +438,7 @@ This example illustrates how each configuration layer overrides the previous one
 * Instance configuration overrides base values
 * Inline HTML configuration overrides values defined in the `config` attribute
 
-# 🎯 Choosing Right Entry Point
+# 🎯 Choosing the Right Entry Point
 
 | Entry Point | When to Use |
 |-------------|-------------|
