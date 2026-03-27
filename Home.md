@@ -137,20 +137,6 @@ Instead, they are provided as optional ccmjs components that can be added via co
 Similarly, ccmjs does not prescribe any specific HTML templating system.
 Component developers are free to choose how rendering is implemented.
 
-In addition to JavaScript-based embedding, ccmjs also supports declarative component embedding via HTML:
-
-```html
-<!DOCTYPE html>
-<meta charset="UTF-8">
-<body>
-<script src="https://ccmjs.github.io/framework/ccm.js"></script>
-<ccm-app component="./ccm.hello.mjs" config='{"name":"Mika"}'></ccm-app>
-```
-
-This feature is optional and intended as a convenience mechanism.
-The primary and recommended interaction model of ccmjs remains explicit embedding via JavaScript (`ccm.start()`),
-which enables dynamic composition, runtime configuration, and full programmatic control.
-
 [[Versioning and Isolation]] are core design principles of ccmjs.
 Both the framework and ccmjs components are explicitly versioned, allowing multiple framework versions and multiple versions of the same component to safely coexist on the same web page.
 Each component is bound to a specific ccmjs version and executes within its own namespace, preventing global conflicts and enabling independent evolution.
