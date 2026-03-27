@@ -116,32 +116,6 @@ while all other properties (`questions`) are inherited unchanged.
 A base configuration may itself contain another `config` property.
 In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
 
-## `ignore`
-
-This property can be used to exclude configuration sections from dependency resolution.
-All values inside the `ignore` object are skipped by `ccm.helper.solveDependencies()`.
-
-Example:
-
-```js
-{
-  ignore: {
-    raw_config: ["ccm.load", "./config.json"]
-  }
-}
-```
-
-If the configuration `intermediate` contains:
-
-```js
-{
-  config: ["ccm.get", { name: "quiz_configs" }, "default"],
-  shuffle: true
-}
-```
-
-the resulting configuration will be composed from all layers.
-
 This mechanism enables several powerful patterns:
 
 - configuration inheritance
@@ -156,6 +130,21 @@ Because base configurations can be loaded via dependencies, they may originate f
 - other components
 
 The `config` property is not part of the final instance configuration, but is only used during configuration resolution.
+
+## `ignore`
+
+This property can be used to exclude configuration sections from dependency resolution.
+All values inside the `ignore` object are skipped by `ccm.helper.solveDependencies()`.
+
+Example:
+
+```js
+{
+  ignore: {
+    raw_config: ["ccm.load", "./config.json"]
+  }
+}
+```
 
 ## lang
 
