@@ -75,6 +75,11 @@ ccm.helper.deepValue(obj, path [, value])
 
 Retrieved or set value.
 
+## Notes
+
+- If `value` is provided, the value is set.
+- If `value` is `undefined`, the property is deleted.
+
 # embed
 
 Embeds a component via `<ccm-app>`.
