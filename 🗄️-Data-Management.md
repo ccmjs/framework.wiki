@@ -1,11 +1,11 @@
-Data management in ccmjs is based on **datastore accessors** that abstract the underlying storage mechanism and provide a unified interface for reading, writing, and querying datasets.
+Data management in ccmjs is based on **datastore accessors** that abstract the underlying storage layer and provide a unified interface for reading, writing, and querying datasets.
 
 The ccmjs framework provides two closely related API functions:
 
-| Function | Result | Typical Usage |
-|--------|--------|----------------|
+| Function | Returns | Typical usage |
+|----------|---------|---------------|
 | `ccm.store(config)` | Datastore accessor | Continuous interaction with a datastore (read/write multiple datasets) |
-| `ccm.get(config, key_or_query)` | Dataset(s) | One-time data retrieval |
+| `ccm.get(config, key_or_query)` | Dataset or Dataset[] | One-time data retrieval |
 
 # ccm.store()
 
@@ -28,8 +28,8 @@ ccm.store( [config] ) → Promise<Datastore>
 Depending on the configuration, the framework automatically selects the appropriate datastore implementation:
 
 | Condition | Store Type |
-|----------|------------|
-| no `name` | InMemoryStore (volatile memory) |
+|-----------|------------|
+| no `name` provided | InMemoryStore (volatile memory) |
 | `name` but no `url` | OfflineStore (persistent browser storage via IndexedDB) |
 | `name` and `url` | RemoteStore (server-based datastore) |
 
