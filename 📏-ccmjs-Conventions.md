@@ -155,27 +155,7 @@ this.ignore.hello
 
 This also applies when the value is a direct dependency and not wrapped in an object.
 
-## lang
-
-The property `lang` is conventionally used to reference a **language component instance**
-that provides internationalization support.
-
-Example:
-
-```js
-{
-  lang: ["ccm.start", "./ccm.lang.mjs"]
-}
-```
-
-Similar to the `user` convention, only the highest language instance in a component tree
-usually renders a language selection UI.
-
-Child components inherit the language context automatically.
-
-## loading
-
-A component configuration may optionally contain a property `loading`.
+## `loading`
 
 This property allows defining a custom loading indicator that is shown
 while the component instance is being created and its dependencies are resolved.
@@ -186,12 +166,10 @@ from `ccm.helper.loading()` is used.
 The loading indicator is rendered immediately when the component is embedded
 and remains visible until the component instance is ready.
 
-### Usage
-
 The `loading` property can be defined as a function that returns a DOM element:
 
 ```js
-ccm.start("./ccm.app.mjs", {
+ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.mjs", {
    loading: () => {
       const el = document.createElement("div");
       el.textContent = "Please wait...";
@@ -199,8 +177,6 @@ ccm.start("./ccm.app.mjs", {
    }
 });
 ```
-
-The returned element will be inserted into the component’s web page area.
 
 ### Default Behavior
 
