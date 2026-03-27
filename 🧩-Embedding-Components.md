@@ -421,29 +421,12 @@ After resolving the base configuration and merging it with the instance configur
 }
 ```
 
-## Explanation
+## Reflexion
 
 * `feedback` from the component default configuration is overridden during instance configuration
 * `shuffle` from the component default configuration is overridden during component registration
 * `questions` comes from the base configuration
 * `theme` from the base configuration is overridden during instance configuration
-
-## Using `<ccm-app>`
-
-When using `<ccm-app>`, the instance configuration is constructed from the `config` attribute and an optional inline `<script type="application/json">`.
-The inline configuration overrides values defined in the `config` attribute:
-
-```html
-<ccm-app component="./ccm.quiz.mjs" config='{ "feedback": true }'>
-  <script type="application/json">
-    { "feedback": false }
-  </script>
-</ccm-app>
-```
-
-Internally, `<ccm-app>` uses `ccm.start()` to create and run the instance.
-
-## Conclusion
 
 This example illustrates how each configuration layer overrides the previous ones:
 
