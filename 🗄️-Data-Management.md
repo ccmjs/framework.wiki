@@ -178,6 +178,7 @@ All implementations expose the same datastore API.
 # Dataset Structure
 
 A **dataset** is a plain JavaScript object containing a unique `key`.
+The `key` must be unique within a datastore.
 
 Example:
 
@@ -228,9 +229,11 @@ Example:
 
 This query returns all datasets whose properties match the provided values.
 
-All datastore implementations in ccmjs guarantee support for a **portable subset of query functionality** based on simple equality matching with plain JavaScript objects and works consistently across all datastore implementations.
+All datastore implementations in ccmjs guarantee support for a **portable subset of query functionality**
+based on simple equality matching with plain JavaScript objects and works consistently across all datastore implementations.
 
 Some datastore implementations may support **more advanced query capabilities**.
+The exact capabilities depend on the underlying datastore implementation.
 For example, a remote datastore backed by MongoDB may allow the full MongoDB query language.
 Advanced queries may also support additional parameters such as **field projections** and datastore-specific **query options**.
 
