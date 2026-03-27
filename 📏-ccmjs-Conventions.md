@@ -54,15 +54,19 @@ The filename is therefore considered part of the component's public interface.
 
 # Instance Configuration
 
-## ccm
+Certain properties in instance configurations follow established conventions and are interpreted by ccmjs with specific semantics and processing behavior.
+This allows configuration to remain declarative while still enabling structured behavior.
 
-A component configuration may optionally contain the property `ccm`.
+These properties and their meaning are explained below.
+
+## `ccm`
+
 This property allows overriding the framework version used by the component instance.
 
 Example:
 
 ```js
-ccm.start("./ccm.quiz.mjs", {
+ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.mjs", {
   ccm: "https://ccmjs.github.io/framework/ccm.js",
   feedback: true
 });
