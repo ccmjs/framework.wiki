@@ -7,9 +7,7 @@ but when followed they enable automatic behavior and interoperability
 between components.
 Many ccmjs ecosystem components rely on these conventions.
 
-# Component Conventions
-
-## Component Filename
+# Component Filename
 
 Components follow a strict filename convention to enable
 automatic parsing, versioning, and efficient component reuse.
