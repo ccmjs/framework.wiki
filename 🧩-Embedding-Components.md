@@ -448,7 +448,7 @@ This example illustrates how each configuration layer overrides the previous one
 All entry points are fully compatible and interoperable.
 They differ only in their level of abstraction and in how much control they give over instantiation and execution.
 
-The following behavior applies uniformly to all three entry points:
+The following behavior applies uniformly to all entry points:
 If a component depends on a different ccmjs version than the currently active one,
 the call is transparently delegated to the appropriate framework instance,
 and the resulting component or instance is forwarded back to the caller.
