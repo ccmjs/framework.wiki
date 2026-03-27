@@ -287,7 +287,7 @@ Example:
 await store.del("task1");
 ```
 
-The operation resolves to the deleted dataset or `null`.
+The operation resolves to the deleted dataset, or `null` if no dataset existed for the given key.
 
 ## count()
 
