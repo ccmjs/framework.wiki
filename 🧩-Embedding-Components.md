@@ -1,5 +1,6 @@
 Embedding in ccmjs follows a strict separation between component definitions and component instances.
-A component defines what can be instantiated, while an instance represents a concrete app created from a component and a specific configuration.
+A component defines what can be instantiated,
+while an instance represents a concrete app created from a component and a specific configuration.
 
 > Component + Configuration → Instance → Application
 
@@ -158,7 +159,7 @@ If the component has not been registered yet, it is registered automatically usi
 During instance creation, the configuration is fully prepared and merged, and all declarative dependencies are resolved at runtime.
 This may include:
 
-* Koading additional components, data, functions, resources
+* Loading additional components, data, functions, resources
 * Creating nested instances, datastore accessors
 * Embedding complete apps
 
