@@ -488,7 +488,7 @@ Example metadata object:
 Metadata is typically provided by platforms such as the Digital Makerspace.
 It should not contain runtime app data.
 
-# 🚫 Reserved Properties
+# 🔒 Reserved Properties
 
 The following property names are reserved by the framework and should not be used
 in component configurations because they are used internally by ccmjs instances.
