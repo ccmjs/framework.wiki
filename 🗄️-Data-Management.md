@@ -270,6 +270,7 @@ await store.set({
 ```
 
 If no key is provided, a key is generated automatically.
+If a dataset with the same key already exists, it is updated.
 The operation resolves to the created or updated dataset.
 
 ## del()
