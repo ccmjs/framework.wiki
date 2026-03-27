@@ -133,18 +133,27 @@ The `config` property is not part of the final instance configuration, but is on
 
 ## `ignore`
 
-This property can be used to exclude configuration sections from dependency resolution.
-All values inside the `ignore` object are skipped by `ccm.helper.solveDependencies()`.
+This property can be used to exclude parts of a configuration from dependency resolution.
+Any value inside the `ignore` object is left unchanged, even if it contains a dependency.
 
 Example:
 
 ```js
 {
   ignore: {
-    raw_config: ["ccm.load", "./config.json"]
+    hello: ["ccm.start", "https://ccmjs.github.io/hello/ccm.hello.mjs", { name: "Mika" }]
   }
 }
 ```
+
+After instance creation, the value remains unresolved:
+
+```js
+this.ignore.hello
+// ["ccm.start", "https://ccmjs.github.io/hello/ccm.hello.mjs", { name: "Mika" }]
+```
+
+This also applies when the value is a direct dependency and not wrapped in an object.
 
 ## lang
 
