@@ -39,7 +39,7 @@ ccm.helper.<function>
 
 | Function | Description |
 |----------|-------------|
-| `embed` | Embeds a component via `<ccm-app>` |
+| `embed` | Parses declarative configuration from a DOM element and starts the component inside it |
 | `loading` | Creates a loading indicator element |
 | `parseComponentURL` | Extracts metadata from a component URL |
 
