@@ -11,7 +11,7 @@ Many ccmjs ecosystem components rely on these conventions.
 
 ## Component Filename
 
-ccmjs components follow a strict filename convention to enable
+Components follow a strict filename convention to enable
 automatic parsing, versioning, and efficient component reuse.
 
 ### Format
