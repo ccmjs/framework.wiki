@@ -480,7 +480,7 @@ Example metadata object:
 }
 ```
 
-Metadata is typically provided by application platforms such as the Digital Makerspace.
+Metadata is typically provided by platforms such as the Digital Makerspace.
 It should not contain runtime app data.
 
 # Reserved Properties
