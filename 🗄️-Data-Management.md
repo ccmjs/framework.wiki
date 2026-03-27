@@ -23,7 +23,7 @@ ccm.store( [config] ) → Promise<Datastore>
 |-----------|------|-------------|
 | `config` | `Object` (optional) | Datastore configuration that determines how and where datasets are stored |
 
-### Configuration Options
+**Configuration Options**
 
 Depending on the configuration, the framework automatically selects the appropriate datastore implementation:
 
@@ -35,7 +35,7 @@ Depending on the configuration, the framework automatically selects the appropri
 
 All datastore implementations share the same API and can be used interchangeably.
 
-### InMemoryStore Options
+**InMemoryStore Options**
 
 Used when no `name` is provided.
 
@@ -56,7 +56,7 @@ const store = await ccm.store({
 const data = await store.get("a");
 ```
 
-### OfflineStore Options
+**OfflineStore Options**
 
 Used when `name` is provided but no `url`.
 
@@ -80,7 +80,7 @@ await store.set({
 const tasks = await store.get({ done: false });
 ```
 
-### RemoteStore Options
+**RemoteStore Options**
 
 Used when both `name` and `url` are provided.
 
