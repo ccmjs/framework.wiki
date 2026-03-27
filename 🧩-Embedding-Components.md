@@ -445,7 +445,7 @@ This example illustrates how each configuration layer overrides the previous one
 | `ccm.start()` | When you want to quickly embed and run an app |
 | `<ccm-app>` | When you want to embed and configure an app declaratively in HTML without JavaScript |
 
-All three functions are fully compatible and interoperable.
+All entry points are fully compatible and interoperable.
 They differ only in their level of abstraction and in how much control they give over instantiation and execution.
 
 The following behavior applies uniformly to all three entry points:
