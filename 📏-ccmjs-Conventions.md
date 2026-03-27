@@ -57,8 +57,6 @@ The filename is therefore considered part of the component's public interface.
 Certain properties in instance configurations follow established conventions and are interpreted by ccmjs with specific semantics and processing behavior.
 This allows configuration to remain declarative while still enabling structured behavior.
 
-These properties and their meaning are explained below.
-
 ## `ccm`
 
 This property allows overriding the framework version used by the component instance.
@@ -72,11 +70,9 @@ ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.mjs", {
 });
 ```
 
-In this case the component instance will run using the specified framework version instead of the default version defined in the component.
+## `config`
 
-## config
-
-A component configuration may contain a property named `config` that references a **base configuration**.
+A configuration may contain a property named `config` that references a **base configuration**.
 Before the final instance configuration is applied, the referenced base configuration is loaded and merged with the local configuration.
 The local configuration always overrides properties from the base configuration.
 The base configuration is merged before dependency resolution and mapper execution.
@@ -85,23 +81,37 @@ Example:
 
 ```js
 {
-  config: ["ccm.get", { name: "quiz_configs" }, "default"],
+  config: ["ccm.get", { name: "quiz_configs" }, "default"],  // Base configuration
   feedback: false
 }
 ```
 
-The base configuration is first resolved via the dependency.
-The resulting configuration object is then used as the base configuration,
-which is subsequently overridden by the local properties.
+Assume the referenced base configuration resolves to:
 
-Result:
+```js
+{
+  feedback: true,
+  questions: [
+    "2+2?",
+    "3+3?"
+  ]
+}
+```
+
+After resolving the base configuration and merging it with the local configuration, the final configuration becomes:
 
 ```js
 {
   feedback: false,
-  questions: [...]
+  questions: [
+    "2+2?",
+    "3+3?"
+  ]
 }
 ```
+
+The local configuration overrides properties from the base configuration (`feedback`),
+while all other properties (`questions`) are inherited unchanged.
 
 A base configuration may itself contain another `config` property.
 In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
