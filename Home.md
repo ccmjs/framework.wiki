@@ -12,7 +12,7 @@ The central operation is:
 ccm.start(component, config, area);
 ```
 
-The specified component (`component`) is instantiated with the given configuration (`config`) and rendered into the provided web page area (`area`). A component combined with a configuration results in a running application.
+The specified component (`component`) is instantiated with the given configuration (`config`) and rendered into the provided web page area (`area`). A component combined with a configuration results in a running app.
 
 Example:
 
