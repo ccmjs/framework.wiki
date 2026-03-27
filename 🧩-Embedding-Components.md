@@ -438,11 +438,12 @@ This example illustrates how each configuration layer overrides the previous one
 
 # 🎯 Choosing Right Entry Point
 
-Use `ccm.component()` when you want to register a component definition explicitly and prepare it for later instantiation, without creating any instances yet.
-
-Use `ccm.instance()` when you want to create an instance and explicitly control when (and if) it is started.
-
-Use `ccm.start()` when embedding a standalone app and you want instance creation, lifecycle initialization, and execution to happen automatically in a single step.
+| Entry Point | When to Use |
+|-------------|-------------|
+| `ccm.component()` | When you want to register and reuse a component definition |
+| `ccm.instance()` | When you need full control over instance lifecycle |
+| `ccm.start()` | When you need explicit control over when an instance starts running |
+| `<ccm-app>` | When using declarative HTML embedding |
 
 All three functions are fully compatible and interoperable.
 They differ only in their level of abstraction and in how much control they give over instantiation and execution.
