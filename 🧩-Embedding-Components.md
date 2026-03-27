@@ -310,7 +310,7 @@ In addition to programmatic embedding via `ccm.start()`, ccmjs also supports a d
 Internally, this mechanism simply translates the declarative definition into a call to `ccm.start()` using the provided component and configuration.
 
 This feature is optional and intended as a convenience mechanism.
-The primary and recommended interaction model of ccmjs remains explicit embedding via JavaScript, which enables dynamic composition, runtime configuration, and full programmatic control.
+The primary and interaction model of ccmjs remains explicit embedding via JavaScript, which enables dynamic composition, runtime configuration, and full programmatic control.
 
 This approach allows components to be defined and configured without writing JavaScript code explicitly.
 The component URL and its configuration are defined declaratively using HTML attributes:
