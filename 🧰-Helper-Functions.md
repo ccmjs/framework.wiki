@@ -31,7 +31,7 @@ Deep copy of the provided value.
 ## Notes
 
 - Cyclic references are handled safely.
-- Special objects are not cloned.
+- Some special objects (e.g. DOM elements, functions) are not cloned.
 
 # datasetsToStore
 
