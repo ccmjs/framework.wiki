@@ -72,10 +72,9 @@ ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.mjs", {
 
 ## `config`
 
-A configuration may contain a property named `config` that references a **base configuration**.
-Before the final instance configuration is applied, the referenced base configuration is loaded and merged with the local configuration.
-The local configuration always overrides properties from the base configuration.
-The base configuration is merged before dependency resolution and mapper execution.
+A configuration may include a `config` property that references a base configuration.
+This base configuration is resolved first and then merged with the local configuration.
+Properties defined locally override those from the base configuration.
 
 Example:
 
@@ -112,22 +111,23 @@ After resolving the base configuration and merging it with the local configurati
 
 The local configuration overrides properties from the base configuration (`feedback`),
 while all other properties (`questions`) are inherited unchanged.
+The merge is performed before dependency resolution and mapper execution.
 
 A base configuration may itself contain another `config` property.
 In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
 
-This mechanism enables several powerful patterns:
+This mechanism enables:
 
-- configuration inheritance
-- reusable configuration templates
-- shared configuration presets
-- separating configuration data from component code
+- Configuration inheritance
+- Reusable configuration templates
+- Shared configuration presets
+- Separating configuration data from component code
 
 Because base configurations can be loaded via dependencies, they may originate from:
 
-- local files
-- remote datastores
-- other components
+- Local files
+- Remote datastores
+- Other components
 
 The `config` property is not part of the final instance configuration, but is only used during configuration resolution.
 
