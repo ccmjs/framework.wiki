@@ -33,6 +33,8 @@ Depending on the configuration, the framework automatically selects the appropri
 | `name` but no `url` | OfflineStore (persistent browser storage via IndexedDB) |
 | `name` and `url` | RemoteStore (server-based datastore) |
 
+All datastore implementations share the same API and can be used interchangeably.
+
 ### InMemoryStore Options
 
 Used when no `name` is provided.
