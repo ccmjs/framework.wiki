@@ -334,7 +334,7 @@ Characteristics:
 
 Typical use cases:
 
-* temporary application state
+* temporary app state
 * development and testing
 * default datasets in configurations
 
@@ -350,7 +350,7 @@ Characteristics:
 
 Typical use cases:
 
-* offline-capable applications
+* offline-capable apps
 * local user data
 * client-side caching
 
@@ -367,8 +367,8 @@ Characteristics:
 
 Typical use cases:
 
-* multi-user applications
-* shared application data
+* multi-user apps
+* shared app data
 * collaborative tools
 
 # ⚙️ ccm.get()
@@ -496,7 +496,7 @@ ccm.start(
 ```
 
 The retrieved dataset becomes the configuration for the component instance.
-The dataset structure therefore directly defines the configuration of the application instance.
+The dataset structure therefore directly defines the configuration of the app instance.
 
 The same configuration dependency can also be declared directly in HTML:
 
