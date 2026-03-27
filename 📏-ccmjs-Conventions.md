@@ -80,7 +80,7 @@ Example:
 
 ```js
 {
-  config: ["ccm.get", { name: "quiz_configs" }, "default"],  // Base configuration
+  config: ["ccm.get", { name: "quiz_configs" }, "default"],  // Referenced base configuration
   feedback: false
 }
 ```
