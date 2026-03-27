@@ -1,5 +1,3 @@
-# Overview
-
 The ccmjs framework intentionally keeps its core small and flexible.
 Instead of introducing additional APIs for many common patterns,
 ccmjs relies on **conventions** that define optional meanings for certain
@@ -344,7 +342,7 @@ Example:
 ```
 
 These callback conventions allow components to integrate easily
-into larger application workflows.
+into larger app workflows.
 
 ### onstart
 
@@ -429,29 +427,29 @@ Example output:
 The configuration snapshot can be useful for:
 
 - debugging component instances
-- reproducing application states
-- exporting application setups
+- reproducing app states
+- exporting app setups
 - logging instance configurations
-- extracting applications from complex compositions
+- extracting apps from complex compositions
 - share app via bookmarklet
 
 ## getAppState()
 
 Interactive components typically expose a method `getAppState()`.
 
-This method returns the current application state produced by
+This method returns the current app state produced by
 user interaction with the component.
 
 The returned object contains all user-dependent data that represents
-the current state of the application.
+the current state of the app.
 
-In addition to app state, there is also UI state in applications.
+In addition to app state, there is also UI state in apps.
 UI state is typically managed internally by the component.
 
-Depending on the application requirements it may optionally be:
+Depending on the app requirements it may optionally be:
 
 - kept in memory (default)
-- included in the application state (`getAppState()`)
+- included in the app state (`getAppState()`)
 - stored in a datastore (`ccm.store()`)
 - persisted in browser storage (localStorage / sessionStorage)
 - encoded in routing state
@@ -460,8 +458,8 @@ ccmjs deliberately does not specify how UI state is managed.
 
 ## meta
 
-A ccmjs component instance may optionally expose application metadata via the property `instance.meta`.
-Metadata describes the application itself and is independent of both the component configuration and the runtime application state.
+A ccmjs component instance may optionally expose app metadata via the property `instance.meta`.
+Metadata describes the app itself and is independent of both the component configuration and the runtime app state.
 Typical metadata may include information such as:
 
 - title
@@ -483,7 +481,7 @@ Example metadata object:
 ```
 
 Metadata is typically provided by application platforms such as the Digital Makerspace.
-It should not contain runtime application data.
+It should not contain runtime app data.
 
 # Reserved Properties
 
@@ -516,9 +514,9 @@ Conventions in ccmjs follow three principles:
    Conventions allow independent components to interoperate.
 
 3. **Minimal**  
-   The core framework does not enforce application architecture.
+   The core framework does not enforce app architecture.
 
 Instead, conventions provide lightweight coordination mechanisms
 for component ecosystems.
 
-CCM applications are composed by orchestrating independent components through shared datastores, lifecycle callbacks, and runtime DOM composition.
+ccmjs apps are composed by orchestrating independent components through shared datastores, lifecycle callbacks, and runtime DOM composition.
