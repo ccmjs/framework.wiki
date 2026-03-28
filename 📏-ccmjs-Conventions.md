@@ -155,7 +155,7 @@ this.ignore.hello
 
 This also applies when the value is a direct dependency and not wrapped in an object.
 
-## mapper
+## `mapper`
 
 When creating a component instance, the configuration may optionally contain a `mapper` property.
 
@@ -166,8 +166,6 @@ Independent components can be integrated even if their configuration schemas do 
 
 The mapper is executed **after dependency resolution** and **before the instance initialization phase**.
 Internally this feature uses `ccm.helper.mapObject()`.
-
-### Mapping Object
 
 A mapper can be defined as an object that maps source paths to target paths using dot notation.
 
@@ -198,8 +196,6 @@ The example above results in the following configuration before the component in
 }
 ```
 
-### Mapping Function
-
 Instead of a mapping object, the mapper can also be a function.
 
 The function receives the resolved configuration and must return the transformed configuration.
@@ -215,8 +211,6 @@ mapper: config => ({
 })
 ```
 
-### Mapper Dependencies
-
 Like any other configuration property, the mapper itself can be provided via a dependency.
 
 Example:
@@ -226,8 +220,6 @@ mapper: ["ccm.load", "./mapper.mjs#transform"]
 ```
 
 The dependency is resolved during configuration processing.
-
-### Execution Order
 
 The mapper is applied in the following order during instance creation:
 
@@ -240,8 +232,6 @@ integrate configuration into instance
         ↓
 instance initialization
 ```
-
-### Use Cases
 
 Declarative configuration mapping is particularly useful when:
 
