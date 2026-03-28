@@ -238,6 +238,9 @@ onaction: event => {
 
 The available action types and additional event data depend on the implementation of the respective component.
 
+The instance reference also provides access to the rendered DOM via `event.instance.element`.
+This allows external logic to extend or adapt the UI without modifying the component itself.
+
 Component developers are encouraged to emit meaningful actions for all relevant state transitions to enable flexible integration.
 
 ## shadow
