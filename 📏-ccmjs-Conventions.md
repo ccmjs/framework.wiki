@@ -241,6 +241,20 @@ The available action types and additional event data depend on the implementatio
 The instance reference also provides access to the rendered DOM via `event.instance.element`.
 This allows external logic to extend or adapt the UI without modifying the component itself.
 
+Component developers can trigger actions by invoking the configured callback and passing an event object.
+
+Example:
+
+```js
+if (this.onaction) {
+  this.onaction({
+    instance: this,
+    type: "finish",
+    data: result
+  });
+}
+```
+
 Component developers are encouraged to emit meaningful actions for all relevant state transitions to enable flexible integration.
 
 ## shadow
