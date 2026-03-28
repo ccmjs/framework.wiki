@@ -157,36 +157,24 @@ This also applies when the value is a direct dependency and not wrapped in an ob
 
 ## `mapper`
 
-When creating a component instance, the configuration may optionally contain a `mapper` property.
-
-A mapper allows transforming the configuration before it is applied to the created component instance.
-This is useful when connecting components that use different configuration structures.
-Configuration structures can therefore be adapted **purely declaratively**, without modifying component code.
-Independent components can be integrated even if their configuration schemas do not match.
-
-The mapper is executed **after dependency resolution** and **before the instance initialization phase**.
-Internally this feature uses `ccm.helper.mapObject()`.
-
-A mapper can be defined as an object that maps source paths to target paths using dot notation.
-
-Example:
+A configuration may include a `mapper` that transforms the configuration
+before it is applied to the instance.
+This enables declarative adaptation of configuration structures,
+for example when connecting components with different schemas.
+The mapper is applied after dependency resolution and before instance initialization.
+A mapper can be defined as an object that maps source paths to target paths:
 
 ```js
 ccm.start("ccm.statistics.mjs", {
-
   result: ["ccm.get", { name: "quiz_results" }, "quiz1"],
-
   mapper: {
     "result.score": "points",
     "result.max": "total"
   }
-
 });
 ```
 
-The mapping uses `ccm.helper.deepValue()` internally.
-
-The example above results in the following configuration before the component instance is initialized:
+Result:
 
 ```js
 {
@@ -196,11 +184,7 @@ The example above results in the following configuration before the component in
 }
 ```
 
-Instead of a mapping object, the mapper can also be a function.
-
-The function receives the resolved configuration and must return the transformed configuration.
-
-Example:
+Alternatively, the mapper can be a function:
 
 ```js
 mapper: config => ({
@@ -211,33 +195,11 @@ mapper: config => ({
 })
 ```
 
-Like any other configuration property, the mapper itself can be provided via a dependency.
-
-Example:
+The mapper itself may also be provided via a dependency:
 
 ```js
 mapper: ["ccm.load", "./mapper.mjs#transform"]
 ```
-
-The dependency is resolved during configuration processing.
-
-The mapper is applied in the following order during instance creation:
-
-```
-resolve dependencies
-        ↓
-apply mapper
-        ↓
-integrate configuration into instance
-        ↓
-instance initialization
-```
-
-Declarative configuration mapping is particularly useful when:
-
-- connecting components with different configuration schemas
-- adapting data structures returned by a datastore
-- building reusable adapters between independent components
 
 ## Lifecycle Callbacks
 
