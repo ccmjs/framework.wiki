@@ -73,6 +73,7 @@ ccm.start("https://ccmjs.github.io/quiz/ccm.quiz.mjs", {
 ## `config`
 
 A configuration may include a `config` property that references a base configuration.
+
 This base configuration is resolved first and then merged with the local configuration.
 Properties defined locally override those from the base configuration.
 
@@ -111,6 +112,7 @@ After resolving the base configuration and merging it with the local configurati
 
 The local configuration overrides properties from the base configuration (`feedback`),
 while all other properties (`questions`) are inherited unchanged.
+
 The merge is performed before dependency resolution and mapper execution.
 
 A base configuration may itself contain another `config` property.
@@ -159,8 +161,10 @@ This also applies when the value is a direct dependency and not wrapped in an ob
 
 A configuration may include a `mapper` that transforms the configuration
 before it is applied to the instance.
+
 This enables declarative adaptation of configuration structures,
 for example when connecting components with different schemas.
+
 The mapper is applied after dependency resolution and before instance initialization.
 A mapper can be defined as an object that maps source paths to target paths:
 
