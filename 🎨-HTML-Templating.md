@@ -1,35 +1,164 @@
-ccmjs does not prescribe any specific templating system.
+ccmjs deliberately does **not enforce a specific HTML templating system**.
+Component developers are free to choose how UI rendering is implemented.
 
-Components are free to generate and manipulate DOM using plain JavaScript.
-However, for convenience, a minimal optional utility can be used to create
-DOM structures declaratively using template literals.
+This page introduces a **minimal, optional templating approach** that integrates naturally with ccmjs:
 
-This approach:
+-   lightweight
+-   dependency-free
+-   fully declarative
+-   integrates with `onaction`
 
-* requires no build step
-* works entirely at runtime
-* integrates naturally with standard JavaScript
+# 🧠 Design Goals
 
-Example:
+The approach follows these principles:
 
-```js
-import { html, render } from "./ccm-ui.js";
+-   **No framework lock-in**
+-   **Separation of structure and behavior**
+-   **Declarative event binding**
+-   **Full compatibility with ccmjs concepts**
+
+# 📦 ccm-ui (Optional Helper Module)
+
+A small helper module can be used:
+
+-   `html()` → create DOM from template literals\
+-   `render()` → render content\
+-   `bind()` → connect DOM events to `onaction`
+
+# 🧩 Basic Example
+
+``` js
+import { html, render, bind } from "./ccm-ui.js";
 
 const view = html`
   <div>
     <h1>Hello ${name}</h1>
-    ${button}
+    <button data-on-click="next">Next</button>
   </div>
 `;
 
-render(view, this.element);
+bind(view, instance, instance.events);
+render(view, instance.element);
 ```
 
-The `html()` function converts template literals into DOM nodes,
-while `render()` replaces the content of a target element.
+# 🧱 Template Syntax
 
-Note:
+Templates are created using template literals:
 
-* No automatic event binding is performed
-* No HTML escaping is applied
-* Developers retain full control over DOM behavior
+``` js
+const view = html`
+  <h1>Hello ${name}</h1>
+`;
+```
+
+Supported values:
+
+-   strings
+-   numbers
+-   DOM nodes
+-   arrays
+
+# 🔁 Arrays
+
+``` js
+const items = ["A", "B", "C"];
+
+const view = html`
+  <ul>
+    ${items.map(item => html`<li>${item}</li>`)}
+  </ul>
+`;
+```
+
+# 🧩 DOM Nodes
+
+``` js
+const button = document.createElement("button");
+button.textContent = "Click";
+
+const view = html`
+  <div>
+    ${button}
+  </div>
+`;
+```
+
+# 🎯 Declarative Events
+
+``` html
+<button data-on-click="next">Next</button>
+<input data-on-input="typing">
+```
+
+# 🔄 Event Flow
+
+DOM Event → bind() → instance.onaction()
+
+# 🧩 Example: onaction
+
+``` js
+onaction: event => {
+  switch (event.type) {
+    case "next":
+      console.log("Next clicked");
+      break;
+  }
+}
+```
+
+# 🧩 Event Object
+
+Each event contains:
+
+-   instance
+-   type
+-   event
+-   element
+
+# 🧩 Optional Local Handlers
+
+``` js
+events: {
+  next: ({ instance }) => {
+    instance.step++;
+  }
+}
+```
+
+# 🧩 Templates as Modules
+
+``` js
+export function main(instance) {
+  return instance.ui.html`
+    <button data-on-click="next">Next</button>
+  `;
+}
+```
+
+# 🧩 Usage in Component
+
+``` js
+this.start = async () => {
+
+  const view = this.html.main(this);
+
+  this.ui.bind(view, this, this.events);
+
+  this.element.replaceChildren(view);
+};
+```
+
+# 🔥 Advantages
+
+-   Declarative UI
+-   No framework dependency
+-   Clean separation of concerns
+-   Works with `onaction`
+
+# 🧭 Summary
+
+This approach provides a minimal templating layer that:
+
+-   stays consistent with ccmjs philosophy
+-   avoids unnecessary abstraction
+-   enables scalable UI composition
