@@ -278,7 +278,6 @@ If Shadow DOM is disabled, `this.host` directly contains `this.element` without 
 The `user` property is a convention used for authentication in remote datastores.
 
 If a component instance provides a `user` property, it is automatically discovered by child instances via the component hierarchy.
-
 This is used by `ccm.store()` when working with a remote datastore to attach authentication information to server requests.
 
 The `user` instance is resolved using:
