@@ -238,8 +238,7 @@ onaction: event => {
 
 The available action types and additional event data depend on the implementation of the respective component.
 
-The instance reference also provides access to the rendered DOM via `event.instance.element`.
-This allows external logic to extend or adapt the UI without modifying the component itself.
+This pattern ensures that components remain decoupled while still exposing their internal state transitions.
 
 Component developers can trigger actions by invoking the configured callback and passing an event object.
 
@@ -254,6 +253,9 @@ if (this.onaction) {
   });
 }
 ```
+
+The instance reference also provides access to the rendered DOM via `event.instance.element`.
+This allows external logic to extend or adapt the UI without modifying the component itself.
 
 Component developers are encouraged to emit meaningful actions for all relevant state transitions to enable flexible integration.
 
