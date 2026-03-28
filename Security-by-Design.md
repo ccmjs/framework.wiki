@@ -93,7 +93,7 @@ The `root` configuration option supports the following values:
 
 - `"open"` (default): a Shadow DOM is created and accessible via `instance.root`
 - `"closed"`: a Shadow DOM is created but not externally accessible
-- `"none"`: no Shadow DOM is used; the component renders directly into the host element
+- `false`: no Shadow DOM is used; the component renders directly into the host element
 
 ```js
 ccm.start("./ccm.hello.mjs", {
