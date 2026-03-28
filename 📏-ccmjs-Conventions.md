@@ -313,7 +313,7 @@ Notes:
 Certain properties and methods on component instances follow established conventions and are provided by ccmjs with defined semantics and behavior.
 This ensures a consistent and predictable interaction model across all components.
 
-## config
+## `config`
 
 Every ccmjs instance exposes the configuration used for its creation via the property `this.config`.
 It contains the fully resolved configuration as a JSON string.
@@ -337,20 +337,17 @@ it is recommended to include functions via declarative dependencies instead.
 This snapshot can be used for debugging, reproducing application states, exporting configurations,
 or even sharing complete apps (e.g. via bookmarklets), since both the component and its configuration are known.
 
-## getAppState()
+## `getAppState()`
 
 Interactive components typically expose a method `getAppState()`.
 
-This method returns the current app state produced by
-user interaction with the component.
+This method returns the current application state resulting from user interaction.
+The returned object contains all user-dependent data that represents the logical state of the app.
 
-The returned object contains all user-dependent data that represents
-the current state of the app.
+In addition to application state, components may also maintain UI state.
+UI state is typically managed internally and is not necessarily part of `getAppState()`.
 
-In addition to app state, there is also UI state in apps.
-UI state is typically managed internally by the component.
-
-Depending on the app requirements it may optionally be:
+Depending on the requirements, UI state may be:
 
 - kept in memory (default)
 - included in the app state (`getAppState()`)
@@ -358,7 +355,7 @@ Depending on the app requirements it may optionally be:
 - persisted in browser storage (localStorage / sessionStorage)
 - encoded in routing state
 
-ccmjs deliberately does not specify how UI state is managed.
+ccmjs deliberately does not prescribe how UI state should be managed.
 
 ## meta
 
