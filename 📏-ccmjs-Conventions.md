@@ -201,6 +201,31 @@ The mapper itself may also be provided via a dependency:
 mapper: ["ccm.load", "./mapper.mjs#transform"]
 ```
 
+## `onchange`
+
+A configuration may include an `onchange` callback that is invoked when relevant state changes occur during instance execution.
+
+The callback receives an event object with the following properties:
+
+- `instance` — reference to the component instance
+- `type` — unique name of the event (e.g. `"next"`)
+
+Additional properties may be provided depending on the component and the specific event.
+
+Example:
+
+```js
+onchange: event => {
+  if (event.type === "next") {
+    console.log("Next step triggered");
+  }
+}
+```
+
+The available event types and additional event data depend on the implementation of the respective component.
+
+Component developers are encouraged to expose meaningful events for all relevant state changes to enable flexible integration.
+
 ## Lifecycle Callbacks
 
 Lifecycle callbacks are optional configuration properties.
