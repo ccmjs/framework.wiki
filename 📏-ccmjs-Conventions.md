@@ -228,30 +228,25 @@ onchange: event => {
 
 The available event types and additional event data depend on the implementation of the respective component.
 
-Component developers are encouraged to expose meaningful events for all relevant state changes to enable flexible integration.
-
-## `onfinish`
-
-A configuration may include an `onfinish` callback that is invoked when a component reaches its final state.
-
-This is typically used by components that have a defined completion point (e.g. quizzes or forms).
-
-The callback receives an event object with the following properties:
-
-- `instance` — reference to the component instance
-- `data` — result data produced by the component
-
-Example:
+Special lifecycle events such as `"start"` and `"finish"` are also emitted via `onchange`.
 
 ```js
-onfinish: event => {
-  console.log(event.data); // result data
+onchange: event => {
+  switch (event.type) {
+    case "start":
+      ...
+      break;
+    case "next":
+      ...
+      break;
+    case "finish":
+      console.log(event.data);
+      break;
+  }
 }
 ```
 
-The structure of the result data depends on the component implementation.
-
-Component developers are encouraged to provide meaningful result data to support further processing and integration.
+Component developers are encouraged to expose meaningful events for all relevant state changes to enable flexible integration.
 
 ## shadow
 
