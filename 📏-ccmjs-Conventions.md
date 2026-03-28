@@ -230,45 +230,28 @@ The available event types and additional event data depend on the implementation
 
 Component developers are encouraged to expose meaningful events for all relevant state changes to enable flexible integration.
 
-## Lifecycle Callbacks
+## `onfinish`
 
-Lifecycle callbacks are optional configuration properties.
-The exact behavior and invocation timing depend on the component implementation.
+A configuration may include an `onfinish` callback that is invoked when a component reaches its final state.
 
-### onchange
+This is typically used by components that have a defined completion point (e.g. quizzes or forms).
 
-Executed when component state changes.
+The callback receives an event object with the following properties:
 
-### onfinish
-
-Executed when a component finishes its main task.
+- `instance` — reference to the component instance
+- `data` — result data produced by the component
 
 Example:
 
 ```js
-{
-  onfinish: result => {
-    console.log("Result:", result);
-  }
+onfinish: event => {
+  console.log(event.data); // result data
 }
 ```
 
-These callback conventions allow components to integrate easily
-into larger app workflows.
+The structure of the result data depends on the component implementation.
 
-### onstart
-
-Executed after the component instance has started.
-
-Example:
-
-```js
-{
-  onstart: instance => {
-    console.log("Component started", instance);
-  }
-}
-```
+Component developers are encouraged to provide meaningful result data to support further processing and integration.
 
 ## shadow
 
