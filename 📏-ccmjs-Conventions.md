@@ -205,48 +205,40 @@ The mapper itself may also be provided via a dependency:
 mapper: ["ccm.load", "./mapper.mjs#transform"]
 ```
 
-## `onchange`
+## `onaction`
 
-A configuration may include an `onchange` callback that is invoked when relevant state changes occur during instance execution.
+A configuration may include an `onaction` callback that is invoked
+whenever an action or state transition occurs during instance execution.
 
 The callback receives an event object with the following properties:
 
-- `instance` — reference to the component instance
-- `type` — unique name of the event (e.g. `"next"`)
+- `instance` — reference to the component instance  
+- `type` — unique name of the action (e.g. `"start"`, `"next"`, `"finish"`)  
+- `data` — optional data associated with the action  
 
-Additional properties may be provided depending on the component and the specific event.
+Additional properties may be provided depending on the component and the specific action.
 
 Example:
 
 ```js
-onchange: event => {
-  if (event.type === "next") {
-    console.log("Next step triggered");
-  }
-}
-```
-
-The available event types and additional event data depend on the implementation of the respective component.
-
-Special lifecycle events such as `"start"` and `"finish"` are also emitted via `onchange`.
-
-```js
-onchange: event => {
+onaction: event => {
   switch (event.type) {
     case "start":
-      ...
+      console.log("Started");
       break;
     case "next":
-      ...
+      console.log("Next step");
       break;
     case "finish":
-      console.log(event.data);
+      console.log("Result:", event.data);
       break;
   }
 }
 ```
 
-Component developers are encouraged to expose meaningful events for all relevant state changes to enable flexible integration.
+The available action types and additional event data depend on the implementation of the respective component.
+
+Component developers are encouraged to emit meaningful actions for all relevant state transitions to enable flexible integration.
 
 ## shadow
 
