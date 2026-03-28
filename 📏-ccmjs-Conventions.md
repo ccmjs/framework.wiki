@@ -357,33 +357,6 @@ Depending on the requirements, UI state may be:
 
 ccmjs deliberately does not prescribe how UI state should be managed.
 
-## meta
-
-A ccmjs component instance may optionally expose app metadata via the property `instance.meta`.
-Metadata describes the app itself and is independent of both the component configuration and the runtime app state.
-Typical metadata may include information such as:
-
-- title
-- description
-- icon
-- author
-- categories
-- tags
-
-Example metadata object:
-
-```js
-{
-  title: "Math Quiz",
-  description: "A simple quiz for practicing basic arithmetic.",
-  icon: "quiz.png",
-  categories: ["education", "math"]
-}
-```
-
-Metadata is typically provided by platforms such as the Digital Makerspace.
-It should not contain runtime app data.
-
 # 🔒 Reserved Properties
 
 The following property names are reserved by the framework and should not be used
@@ -393,16 +366,14 @@ in component configurations because they are used internally by ccmjs instances.
 - `component`
 - `element`
 - `host`
-- `inner`
 - `init`
 - `instance`
-- `meta`
 - `parent`
 - `ready`
 - `root`
 - `start`
 
-Using these names in configurations may overwrite internal instance properties.
+If these properties are present in a configuration, they are automatically removed by ccmjs.
 
 # 🧭 Convention Philosophy
 
