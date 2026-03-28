@@ -170,7 +170,7 @@ As a result, instance creation can trigger the construction of an entire depende
 
 For each instance, a dedicated DOM structure is created.
 This includes a host element (`instance.host`), a Shadow DOM (`instance.root`, open by default), and a content element (`instance.element`) that the component renders into.
-Shadow DOM usage can be controlled via the `config.root` property (`"open"`, `"closed"`, or `"none"`).
+Shadow DOM usage can be controlled via the `config.root` property (`"open"`, `"closed"`, or `false`).
 The resulting structure is conceptually as follows:
 
 ```
