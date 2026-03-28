@@ -302,7 +302,7 @@ params.token = this.user.getAppState().token
 
 If authentication fails (e.g. HTTP 401/403), the datastore may attempt to re-authenticate automatically.
 
-Notes:
+Note:
 
 * The user property is optional and only relevant when using remote datastores.
 * Authentication logic is fully encapsulated in the user component.
