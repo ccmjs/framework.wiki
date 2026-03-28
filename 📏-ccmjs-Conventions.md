@@ -210,6 +210,8 @@ mapper: ["ccm.load", "./mapper.mjs#transform"]
 A configuration may include an `onaction` callback that is invoked
 whenever an action or state transition occurs during instance execution.
 
+This pattern ensures that components remain decoupled while still exposing their internal state transitions.
+
 The callback receives an event object with the following properties:
 
 - `instance` — reference to the component instance  
@@ -238,11 +240,9 @@ onaction: event => {
 
 The available action types and additional event data depend on the implementation of the respective component.
 
-This pattern ensures that components remain decoupled while still exposing their internal state transitions.
+Component developers can trigger actions by calling the configured callback and passing an event object.
 
-Component developers can trigger actions by invoking the configured callback and passing an event object.
-
-Example:
+Example (component implementation):
 
 ```js
 if (this.onaction) {
@@ -257,7 +257,7 @@ if (this.onaction) {
 The instance reference also provides access to the rendered DOM via `event.instance.element`.
 This allows external logic to extend or adapt the UI without modifying the component itself.
 
-Component developers are encouraged to emit meaningful actions for all relevant state transitions to enable flexible integration.
+Component developers are encouraged to emit meaningful actions for all relevant state transitions.
 
 ## shadow
 
