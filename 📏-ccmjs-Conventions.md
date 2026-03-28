@@ -259,25 +259,19 @@ This allows external logic to extend or adapt the UI without modifying the compo
 
 Component developers are encouraged to emit meaningful actions for all relevant state transitions.
 
-## shadow
+## `shadow`
 
-The property `shadow` controls how the component's DOM is encapsulated.
+The `shadow` property controls how the component's DOM is encapsulated.
 
 Possible values:
 
 | Value | Behavior |
-|------|---------|
-| `"open"` | creates an open Shadow DOM |
+|-------|----------|
+| `"open"` *(default)* | creates an open Shadow DOM |
 | `"closed"` | creates a closed Shadow DOM |
 | `false` | disables Shadow DOM |
 
-Example:
-
-```js
-{
-  shadow: "open"
-}
-```
+If Shadow DOM is disabled, `this.host` directly contains `this.element` without an intermediate Shadow Root.
 
 ## user
 
