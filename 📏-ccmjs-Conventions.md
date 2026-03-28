@@ -273,24 +273,42 @@ Possible values:
 
 If Shadow DOM is disabled, `this.host` directly contains `this.element` without an intermediate Shadow Root.
 
-## user
+## `user`
 
-The property `user` is conventionally used to reference a **user component instance**.
+The `user` property is a convention used for authentication in remote datastores.
 
-Example:
+If a component instance provides a `user` property, it is automatically discovered by child instances via the component hierarchy.
+
+This is used by `ccm.store()` when working with a remote datastore to attach authentication information to server requests.
+
+The `user` instance is resolved using:
 
 ```js
-{
-  user: ["ccm.start", "./ccm.user.mjs"]
-}
+ccm.helper.findInAncestors(this, "user")
 ```
 
-When multiple components in a dependency tree require authentication,
-only the **highest user instance in the tree** typically renders a login UI.
+This allows authentication to be defined once at a higher level and reused by all nested components.
 
-Lower instances detect the parent user instance and reuse its authentication state.
+A user instance is expected to provide the following methods:
 
-This avoids rendering multiple login interfaces in nested components.
+* `isLoggedIn()` — Returns whether a user is currently authenticated
+* `login()` — Initiates a login process
+* `logout()` — Logs out the current user
+* `getAppState()` — Returns an object containing at least a token property
+
+The token is automatically attached to remote datastore requests:
+
+```js
+params.token = this.user.getAppState().token
+```
+
+If authentication fails (e.g. HTTP 401/403), the datastore may attempt to re-authenticate automatically.
+
+Notes:
+
+* The user property is optional and only relevant when using remote datastores.
+* Authentication logic is fully encapsulated in the user component.
+* Other components remain independent of authentication details.
 
 # 🔌 Instance API
 
