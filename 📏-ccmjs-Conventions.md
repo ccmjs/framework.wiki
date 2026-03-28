@@ -310,39 +310,32 @@ Notes:
 
 # 🔌 Instance API
 
+Certain properties and methods on component instances follow established conventions and are provided by ccmjs with defined semantics and behavior.
+This ensures a consistent and predictable interaction model across all components.
+
 ## config
 
 Every ccmjs instance exposes the configuration used for its creation via the property `this.config`.
-The value is stored as a JSON string representing the resolved configuration that was applied to the instance.
-
-Example:
+It contains the fully resolved configuration as a JSON string.
 
 ```js
 console.log(this.config);
 ```
 
-Example output:
+Example:
 
 ```js
 '{"feedback":true,"questions":[...]}'
 ```
 
-### Characteristics
+The configuration is stored after dependency resolution and represents the exact state that was used to create the instance.
 
-- The configuration is stored after dependency resolution.
-- The value represents the final configuration used to create the instance.
-- It is stored as a JSON string to ensure that the configuration can be easily serialized.
+Since the value is serialized as JSON, JavaScript functions are not preserved.
+If function behavior should survive serialization (e.g. for sharing or restoring an app),
+it is recommended to include functions via declarative dependencies instead.
 
-### Use Cases
-
-The configuration snapshot can be useful for:
-
-- debugging component instances
-- reproducing app states
-- exporting app setups
-- logging instance configurations
-- extracting apps from complex compositions
-- share app via bookmarklet
+This snapshot can be used for debugging, reproducing application states, exporting configurations,
+or even sharing complete apps (e.g. via bookmarklets), since both the component and its configuration are known.
 
 ## getAppState()
 
