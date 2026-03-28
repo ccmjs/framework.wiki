@@ -1,7 +1,8 @@
 The ccmjs framework intentionally keeps its core small and flexible.
 Instead of introducing additional APIs for many common patterns,
 ccmjs relies on **conventions** that define optional meanings for certain
-properties in configurations and component API.
+properties in configurations and instance API.
+
 These conventions are not strictly required by the framework,
 but when followed they enable automatic behavior and interoperability
 between components.
@@ -12,20 +13,20 @@ Many ccmjs ecosystem components rely on these conventions.
 Components follow a strict filename convention to enable
 automatic parsing, versioning, and efficient component reuse.
 
-The following format applies to the file name of a ccmjs component:
+The following format applies to component filenames:
 
 `ccm.<name>-<major>.<minor>.<patch>[.min].[m]js`
 
 The following rules apply to this format:
 
-- The filename must start with `ccm.`
-- `<name>` must:
-   - start with a lowercase letter
-   - contain only lowercase letters, digits, and underscores
-   - not contain hyphens
-- `<major>.<minor>.<patch>` follows semantic versioning (three numeric segments)
-- `.min` is optional and indicates a minified build
-- `.mjs` is the standard file extension (`.js` is also supported for backward compatibility)
+* The filename must start with `ccm.`
+* `<name>` must:
+   * start with a lowercase letter
+   * contain only lowercase letters, digits, and underscores
+   * not contain hyphens
+* `<major>.<minor>.<patch>` follows semantic versioning (three numeric segments)
+* `.min` is optional and indicates a minified build
+* `.mjs` is the standard file extension (`.js` is also supported for backward compatibility)
 
 Valid:
 
@@ -45,10 +46,10 @@ ccm.Quiz-1.0.0.mjs          (uppercase letter)
 
 This convention allows ccmjs to:
 
-- Extract component name and version directly from the filename
-- Generate unique component identifiers
-- Avoid reloading already registered component versions
-- Ensure consistent caching behavior
+* Extract component name and version directly from the filename
+* Generate unique component identifiers
+* Avoid reloading already registered component versions
+* Ensure consistent caching behavior
 
 The filename is therefore considered part of the component's public interface.
 
@@ -118,18 +119,17 @@ The merge is performed before dependency resolution and mapper execution.
 A base configuration may itself contain another `config` property.
 In this case, the resolution process continues recursively until a configuration without a `config` property is reached.
 
-This mechanism enables:
+This mechanism enables reusable and composable configurations, including:
 
-- Configuration inheritance
-- Reusable configuration templates
-- Shared configuration presets
-- Separating configuration data from component code
+* Inheritance
+* Shared templates
+* External configuration sources
 
 Because base configurations can be loaded via dependencies, they may originate from:
 
-- Local files
-- Remote datastores
-- Other components
+* Local files
+* Remote datastores
+* Other components
 
 The `config` property is not part of the final instance configuration, but is only used during configuration resolution.
 
@@ -155,7 +155,7 @@ this.ignore.hello
 // ["ccm.start", "https://ccmjs.github.io/hello/ccm.hello.mjs", { name: "Mika" }]
 ```
 
-This also applies when the value is a direct dependency and not wrapped in an object.
+This also applies when the value itself is a dependency (not wrapped in an object).
 
 ## `mapper`
 
@@ -178,7 +178,7 @@ ccm.start("ccm.statistics.mjs", {
 });
 ```
 
-Result:
+Resulting configuration:
 
 ```js
 {
@@ -210,13 +210,13 @@ mapper: ["ccm.load", "./mapper.mjs#transform"]
 A configuration may include an `onaction` callback that is invoked
 whenever an action or state transition occurs during instance execution.
 
-This pattern ensures that components remain decoupled while still exposing their internal state transitions.
+This pattern allows components to remain decoupled while exposing their internal state transitions.
 
 The callback receives an event object with the following properties:
 
-- `instance` — reference to the component instance  
-- `type` — unique name of the action (e.g. `"start"`, `"next"`, `"finish"`)  
-- `data` — optional data associated with the action  
+* `instance` — Reference to the component instance  
+* `type` — Unique name of the action (e.g. `"start"`, `"next"`, `"finish"`)  
+* `data` — Optional data associated with the action  
 
 Additional properties may be provided depending on the component and the specific action.
 
@@ -271,7 +271,7 @@ Possible values:
 | `"closed"` | Creates a closed Shadow DOM |
 | `false` | Disables Shadow DOM |
 
-If Shadow DOM is disabled, `this.host` directly contains `this.element` without an intermediate Shadow Root.
+If Shadow DOM is disabled, `this.host` directly contains `this.element`, without an intermediate Shadow Root.
 
 ## `user`
 
@@ -292,7 +292,7 @@ A user instance is expected to provide the following methods:
 * `isLoggedIn()` — Returns whether a user is currently authenticated
 * `login()` — Initiates a login process
 * `logout()` — Logs out the current user
-* `getAppState()` — Returns an object containing at least a token property
+* `getAppState()` — Returns an object containing at least a `token` property
 
 The token is automatically attached to remote datastore requests:
 
@@ -349,11 +349,11 @@ UI state is typically managed internally and is not necessarily part of `getAppS
 
 Depending on the requirements, UI state may be:
 
-- kept in memory (default)
-- included in the app state (`getAppState()`)
-- stored in a datastore (`ccm.store()`)
-- persisted in browser storage (localStorage / sessionStorage)
-- encoded in routing state
+* kept in memory (default)
+* included in the app state (`getAppState()`)
+* stored in a datastore (`ccm.store()`)
+* persisted in browser storage (localStorage / sessionStorage)
+* encoded in routing state
 
 ccmjs deliberately does not prescribe how UI state should be managed.
 
@@ -362,18 +362,18 @@ ccmjs deliberately does not prescribe how UI state should be managed.
 The following property names are reserved by the framework and should not be used
 in component configurations because they are used internally by ccmjs instances.
 
-- `children`
-- `component`
-- `element`
-- `host`
-- `init`
-- `instance`
-- `parent`
-- `ready`
-- `root`
-- `start`
+* `children`
+* `component`
+* `element`
+* `host`
+* `init`
+* `instance`
+* `parent`
+* `ready`
+* `root`
+* `start`
 
-If these properties are present in a configuration, they are automatically removed by ccmjs.
+If these properties are present in a configuration, they are automatically removed by ccmjs to prevent conflicts with internal instance properties.
 
 # 🧭 Convention Philosophy
 
