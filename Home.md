@@ -138,8 +138,11 @@ To ensure interoperability between independently developed components, ccmjs rel
 These conventions define common patterns for configuration structures, naming, and interaction between components. 
 Following these [[📏 ccmjs Conventions]] enables seamless composition and reuse across different projects and developers.
 
-Similarly, ccmjs does not prescribe any specific HTML templating system.
-Component developers are free to choose how rendering is implemented.
+ccmjs does not prescribe how HTML is created or rendered.
+Components are free to use any approach for generating their UI, including direct DOM manipulation, template literals, or external libraries.
+This flexibility is intentional and aligns with the overall philosophy of keeping the framework minimal and unopinionated.
+For developers who prefer a lightweight, declarative approach to HTML templating and event handling, the optional companion module [ccm-ui](https://github.com/ccmjs/ccm-ui) is available.
+ccm-ui is not part of the core framework and can be added as a regular dependency when needed.
 
 [[Versioning and Isolation]] are core design principles of ccmjs.
 Both the framework and ccmjs components are explicitly versioned, allowing multiple framework versions and multiple versions of the same component to safely coexist on the same web page.
