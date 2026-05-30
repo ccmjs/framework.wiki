@@ -33,13 +33,12 @@ Valid:
 ```
 ccm.quiz-1.0.0.mjs
 ccm.user_profile-2.3.1.min.mjs
-ccm.chat-0.1.0.js
+ccm.chat.js
 ```
 
 Invalid:
 
 ```
-ccm.quiz.mjs                (missing version)
 ccm.my-component-1.0.0.mjs  (hyphen in name)
 ccm.Quiz-1.0.0.mjs          (uppercase letter)
 ```
