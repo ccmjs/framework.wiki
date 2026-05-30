@@ -15,7 +15,7 @@ automatic parsing, versioning, and efficient component reuse.
 
 The following format applies to component filenames:
 
-`ccm.<name>-<major>.<minor>.<patch>[.min].[m]js`
+`ccm.<name>[-<major>.<minor>.<patch>][.min].[m]js`
 
 The following rules apply to this format:
 
