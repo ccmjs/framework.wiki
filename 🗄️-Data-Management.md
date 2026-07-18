@@ -310,7 +310,7 @@ await store.set(
 
 Such **update operations and write options** are **not guaranteed to be portable** across different datastore implementations.
 
-For datastore-specific update documents and write options, no automatic mapping of `key` to datastore-specific field names is performed. These parameters are passed directly to the underlying datastore implementation and therefore follow its native API.
+For datastore-specific update documents and write options, **no automatic mapping of dataset properties (such as `key`) to datastore-specific field names is performed**. These parameters are passed directly to the underlying datastore implementation and therefore follow its native API.
 
 To ensure that components remain datastore-independent and reusable, it is recommended to rely only on the **portable storage operation** unless a specific datastore implementation is intentionally required.
 
