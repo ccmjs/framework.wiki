@@ -257,7 +257,7 @@ To ensure that components remain datastore-independent and reusable, it is recom
 Creates or updates a dataset.
 
 ```js
-store.set( dataset [, options] ) → Promise<Dataset>
+store.set( dataset [, update [, options]] ) → Promise<Dataset>
 ```
 
 Example:
@@ -275,9 +275,9 @@ The operation resolves to the stored dataset.
 
 All datastore implementations in ccmjs guarantee support for storing complete datasets as shown above.
 
-Some datastore implementations may support additional storage-specific options.
+Some datastore implementations may support **storage-specific update operations**  and **write options**.
 The exact capabilities depend on the underlying datastore implementation.
-For example, a remote datastore backed by MongoDB may support partial updates or other database-specific write operations.
+For example, a remote datastore backed by MongoDB may support partial updates using MongoDB update operators as well as MongoDB-specific write options.
 
 Example (MongoDB-specific):
 
@@ -293,9 +293,26 @@ await ccm.set(
 );
 ```
 
-Such options are not guaranteed to be portable across different datastore implementations.
+Example with MongoDB write options:
 
-To ensure that components remain datastore-independent and reusable, it is recommended to rely only on the portable storage operation unless a specific datastore implementation is intentionally required.
+```js
+await ccm.set(
+  { name: "tasks", url: "https://example.com/api" },
+  { key: "task1" },
+  {
+    $set: {
+      counter: 1
+    }
+  },
+  {
+    upsert: true
+  }
+);
+```
+
+Such options are **not guaranteed to be portable** across different datastore implementations.
+
+To ensure that components remain datastore-independent and reusable, it is recommended to rely only on the **portable storage operation** unless a specific datastore implementation is intentionally required.
 
 ## del()
 
