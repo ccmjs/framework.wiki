@@ -275,15 +275,14 @@ The operation resolves to the stored dataset.
 
 All datastore implementations in ccmjs guarantee support for storing complete datasets as shown above.
 
-Some datastore implementations may support **storage-specific update operations**  and **write options**.
+Some datastore implementations may support **datastore-specific update operations**  and **write options**.
 The exact capabilities depend on the underlying datastore implementation.
 For example, a remote datastore backed by MongoDB may support partial updates using MongoDB update operators as well as MongoDB-specific write options.
 
 Example (MongoDB-specific):
 
 ```js
-await ccm.set(
-  { name: "tasks", url: "https://example.com/api" },
+await store.set(
   { key: "task1" },
   {
     $set: {
@@ -296,8 +295,7 @@ await ccm.set(
 Example with MongoDB write options:
 
 ```js
-await ccm.set(
-  { name: "tasks", url: "https://example.com/api" },
+await store.set(
   { key: "task1" },
   {
     $set: {
@@ -310,7 +308,7 @@ await ccm.set(
 );
 ```
 
-Such options are **not guaranteed to be portable** across different datastore implementations.
+Such **update operations and write options** are **not guaranteed to be portable** across different datastore implementations.
 
 To ensure that components remain datastore-independent and reusable, it is recommended to rely only on the **portable storage operation** unless a specific datastore implementation is intentionally required.
 
