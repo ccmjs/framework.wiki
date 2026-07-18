@@ -293,6 +293,10 @@ await ccm.set(
 );
 ```
 
+Such options are not guaranteed to be portable across different datastore implementations.
+
+To ensure that components remain datastore-independent and reusable, it is recommended to rely only on the portable storage operation unless a specific datastore implementation is intentionally required.
+
 ## del()
 
 Deletes a dataset.
