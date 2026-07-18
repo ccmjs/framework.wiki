@@ -257,7 +257,7 @@ To ensure that components remain datastore-independent and reusable, it is recom
 Creates or updates a dataset.
 
 ```js
-store.set( dataset ) → Promise<Dataset>
+store.set( dataset [, options] ) → Promise<Dataset>
 ```
 
 Example:
@@ -270,8 +270,28 @@ await store.set({
 ```
 
 If no key is provided, a key is generated automatically.
-If a dataset with the same key already exists, it is updated.
-The operation resolves to the created or updated dataset.
+If a dataset with the same key already exists, it is replaced.
+The operation resolves to the stored dataset.
+
+All datastore implementations in ccmjs guarantee support for storing complete datasets as shown above.
+
+Some datastore implementations may support additional storage-specific options.
+The exact capabilities depend on the underlying datastore implementation.
+For example, a remote datastore backed by MongoDB may support partial updates or other database-specific write operations.
+
+Example (MongoDB-specific):
+
+```js
+await ccm.set(
+  { name: "tasks", url: "https://example.com/api" },
+  { key: "task1" },
+  {
+    $set: {
+      "address.city": "Cologne"
+    }
+  }
+);
+```
 
 ## del()
 
