@@ -84,11 +84,12 @@ const tasks = await store.get({ done: false });
 
 Used when both `name` and `url` are provided.
 
+Each server endpoint represents one concrete database. The client selects a store within that database using `name`.
+
 | Option | Type | Description |
 |------|------|-------------|
 | `name` | `string` | Name of the collection inside remote database |
 | `url` | `string` | Server endpoint used for datastore communication |
-| `db` | `string` | Optional database identifier if the server supports multiple databases |
 | `observe` | `Object` | Query that defines which datasets should be observed |
 | `onchange` | `function` | Callback triggered when observed datasets change |
 | `user` | `Object` | User component instance used for authentication |
@@ -99,7 +100,6 @@ Example:
 const store = await ccm.store({
   name: "tasks",
   url: "https://example.com/api",
-  db: "redis",
   observe: { done: false },
   onchange: dataset => {
     console.log("Dataset changed:", dataset);
