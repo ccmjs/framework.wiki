@@ -204,59 +204,60 @@ The mapper itself may also be provided via a dependency:
 mapper: ["ccm.load", "./mapper.mjs#transform"]
 ```
 
-## `onaction`
+## `extensions`
 
-A configuration may include an `onaction` callback that is invoked
-whenever an action or state transition occurs during instance execution.
+A configuration may include `extensions` to extend component behavior at defined
+lifecycle phases, actions or state transitions. The property accepts a single
+function or an array of functions; an empty array disables extensions.
 
-This pattern allows components to remain decoupled while exposing their internal state transitions.
+Each extension receives an event object with two properties:
 
-The callback receives an event object with the following properties:
+* `app` — Reference to the component instance
+* `type` — Name of the event (e.g. `"start"`, `"render"`, `"finish"`)
 
-* `instance` — Reference to the component instance  
-* `type` — Unique name of the action (e.g. `"start"`, `"next"`, `"finish"`)  
-* `data` — Optional data associated with the action  
+Extensions access application state through `app.state`, where provided by the
+component, and the rendered DOM through `app.element`. They can use the component's
+public API to extend behavior without modifying its implementation.
 
-Additional properties may be provided depending on the component and the specific action.
-
-Example:
+Example configuration:
 
 ```js
-onaction: event => {
-  switch (event.type) {
-    case "start":
-      console.log("Started");
-      break;
-    case "next":
-      console.log("Next step");
-      break;
-    case "finish":
-      console.log("Result:", event.data);
-      break;
+extensions: [
+  ({ app, type }) => {
+    if (type === "start") console.log("Started", app);
+  },
+  async ({ app, type }) => {
+    if (type === "finish") console.log("Result:", app.state);
   }
-}
+]
 ```
 
-The available action types and additional event data depend on the implementation of the respective component.
-
-Component developers can trigger actions by calling the configured callback and passing an event object.
-
-Example (component implementation):
+Reusable extensions may also be loaded as module dependencies:
 
 ```js
-if (this.onaction) {
-  this.onaction({
-    instance: this,
-    type: "finish",
-    data: result
-  });
+extensions: [
+  ["ccm.load", "./extensions.mjs#logEvents"],
+  ["ccm.load", "./extensions.mjs#saveResult"]
+]
+```
+
+The module exports functions with the same signature, for example:
+
+```js
+export function logEvents({ app, type }) {
+  console.log(type, app.state);
 }
 ```
 
-The instance reference also provides access to the rendered DOM via `event.instance.element`.
-This allows external logic to extend or adapt the UI without modifying the component itself.
+The component dispatches events through [`emit(type)`](#emittype), awaiting
+extensions sequentially in configuration order. Place extensions that prepare
+state before those that consume it. An extension should return or await its
+asynchronous work so that later extensions see the completed changes.
 
-Component developers are encouraged to emit meaningful actions for all relevant state transitions.
+Available event types, their timing and the accessible state depend on the
+component and must be documented by it. The framework does not automatically
+invoke extensions; supporting components implement `emit()` and call it at the
+appropriate points.
 
 ## `root`
 
@@ -291,12 +292,12 @@ A user instance is expected to provide the following methods:
 * `isLoggedIn()` — Returns whether a user is currently authenticated
 * `login()` — Initiates a login process
 * `logout()` — Logs out the current user
-* `getAppState()` — Returns an object containing at least a `token` property
+* `getToken()` — Returns the authentication token, or `null` when signed out
 
 The token is automatically attached to remote datastore requests:
 
 ```js
-params.token = this.user.getAppState().token
+params.token = this.user.getToken()
 ```
 
 If authentication fails (e.g. HTTP 401/403), the datastore may attempt to re-authenticate automatically.
@@ -336,25 +337,60 @@ it is recommended to include functions via declarative dependencies instead.
 This snapshot can be used for debugging, reproducing application states, exporting configurations,
 or even sharing complete apps (e.g. via bookmarklets), since both the component and its configuration are known.
 
-## `getAppState()`
+## `emit(type)`
 
-Interactive components typically expose a method `getAppState()`.
+Components supporting the `extensions` convention expose an asynchronous
+`emit(type)` method. It calls each configured extension with `{ app: this, type }`
+and resolves after all extensions have completed. This method is implemented by
+the component, not injected by the framework.
 
-This method returns the current application state resulting from user interaction.
-The returned object contains all user-dependent data that represents the logical state of the app.
+Example (inside the component's `Instance` function):
 
-In addition to application state, components may also maintain UI state.
-UI state is typically managed internally and is not necessarily part of `getAppState()`.
+```js
+this.emit = async type => {
+  for (const extension of [].concat(this.extensions || []))
+    if (extension) await extension({ app: this, type });
+};
 
-Depending on the requirements, UI state may be:
+this.init = async () => this.emit("init");
+this.ready = async () => this.emit("ready");
+```
 
-* kept in memory (default)
-* included in the app state (`getAppState()`)
-* stored in a datastore (`ccm.store()`)
-* persisted in browser storage (localStorage / sessionStorage)
-* encoded in routing state
+Component methods call `emit()` at meaningful points and await its completion:
 
-ccmjs deliberately does not prescribe how UI state should be managed.
+```js
+this.finish = async () => {
+  // Complete the component's state updates before notifying extensions.
+  this.state.finished = true;
+  await this.emit("finish");
+};
+```
+
+Consumers and extensions can also dispatch component-specific events through
+`await app.emit("custom")`. Calling `emit()` only dispatches the event; it does not
+automatically perform the action named by `type` or update the UI.
+
+If an extension throws or rejects, `emit()` rejects and the remaining extensions
+for that dispatch are skipped. Completed state changes are not rolled back.
+Callers must handle this rejection or propagate it to their caller.
+
+## `state`
+
+Interactive components may expose their logical application state directly through
+`instance.state`, including user answers, results or the current reading position.
+The property is a live reference, not a snapshot. Consumers needing an independent
+copy can use `structuredClone(instance.state)` when the state is cloneable.
+
+Components document their state shape and supported methods for changing it.
+Direct mutation does not automatically update the UI or emit extension events.
+Transient UI state may be kept separately, for example in `instance.gui`.
+
+This convention does not require sensitive session data to be public. Authentication
+components can expose metadata through `getState()` and tokens through `getToken()`.
+
+Depending on the component, state may remain in memory, be stored in a datastore,
+be persisted in browser storage, or be encoded in routing state. ccmjs does not
+prescribe a persistence mechanism.
 
 # 🔒 Reserved Properties
 
