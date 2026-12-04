@@ -14,35 +14,32 @@ ccm.start(component, config, area);
 
 The specified component (`component`) is instantiated with the given configuration (`config`) and rendered into the provided web page area (`area`). A component combined with a configuration results in a running app.
 
-Example:
+In this example, `ccm.start()` loads the Quiz component from its CDN URL and starts an instance with the supplied configuration. The configuration defines a single-choice question, its answer choices, and which answer is correct. The instance renders the quiz in `document.body`.
 
 ```html
-<!DOCTYPE html>
-<meta charset="UTF-8">
-<body>
-
+<!doctype html>
 <script src="https://ccmjs.github.io/framework/ccm.js"></script>
-
-<script>
-const component = "https://ccmjs.github.io/quiz/ccm.quiz.mjs";
-
-const config = {
-  feedback: true,
-  questions: [
-    {
-      text: "Does this example work?",
-      input: "radio",
-      answers: [
-        { text: "Yes", correct: true },
-        { text: "No" }
-      ]
-    }
-  ]
-};
-
-ccm.start(component, config, document.body);
+<script type="module">
+  const component = "https://cdn.jsdelivr.net/gh/ccmjs/quiz@v1.0.0/ccm.quiz-1.0.0.mjs";
+  const config = {
+    questions: [
+      {
+        text: "Does this example work?",
+        type: "radio",
+        answers: [
+          { text: "Yes", correct: true },
+          { text: "No" }
+        ]
+      }
+    ]
+  };
+  const area = document.body;
+  ccm.start(component, config, area);
 </script>
+<body></body>
 ```
+
+Each component defines its own configuration options, such as `questions` for Quiz, and provides their default values in its `config` object.
 
 # 🏗️ Structure of a Component
 
@@ -75,13 +72,13 @@ export const component = {
   },
   Instance: function () {
     this.start = async () => {
-      this.element.innerHTML = "Hello " + this.name;
+      this.element.textContent = "Hello " + this.name;
     };
   }
 };
 ```
 
-Usage of the `hello` component:
+Save the module above as `ccm.hello.mjs` next to the following HTML file and serve both over HTTP:
 
 ```html
 <!DOCTYPE html>
