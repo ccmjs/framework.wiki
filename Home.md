@@ -125,7 +125,7 @@ Dependencies in ccmjs are expressed declaratively and resolved automatically at 
 
 # 🧭 Design Philosophy
 
-ccmjs keeps its core focused on runtime composition. Applications can add [[Routing]], [🔐 User Authentication](https://github.com/ccmjs/user), or [[Internationalization]] through optional components.
+ccmjs keeps its core focused on runtime composition. Applications can add [[Internationalization]], [🔐 User Authentication](https://github.com/ccmjs/user), or [[Routing]] through optional components.
 
 To ensure interoperability between independently developed components, ccmjs relies on a set of established conventions. 
 These conventions define common patterns for configuration structures, naming, and interaction between components. 
