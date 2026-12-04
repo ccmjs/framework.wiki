@@ -39,7 +39,7 @@ In this example, `ccm.start()` loads the Quiz component from its CDN URL and sta
 <body></body>
 ```
 
-Each component defines its own configuration options, such as `questions` for Quiz, and provides their default values in its `config` object.
+Each component defines its own configuration options and provides their default values in its `config` object.
 
 # 🏗️ Structure of a Component
 
