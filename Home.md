@@ -1,4 +1,4 @@
-**ccmjs** is a browser framework for loading reusable components, configuring them, and composing them into web apps at runtime.
+**ccmjs** is a browser framework for loading, configuring, and composing reusable components at runtime.
 
 👉 For a quick start, see the [README](https://github.com/ccmjs/framework).
 
@@ -13,7 +13,7 @@ ccm.start(component, config, area);
 
 `ccm.start()` creates an instance of `component` with the supplied `config` and starts it in the chosen page element (`area`). It returns a Promise that resolves to the started instance.
 
-In this example, `ccm.start()` loads the Quiz component from its CDN URL and starts an instance with the supplied configuration. The configuration defines a single-choice question, its answer choices, and which answer is correct. The instance renders the quiz in `document.body`.
+In this example, `ccm.start()` loads the [🧩 Quiz Component](https://github.com/ccmjs/quiz) from its CDN URL and starts an instance with the supplied configuration. The configuration defines a single-choice question, its answer choices, and which answer is correct. The instance renders the quiz in `document.body`.
 
 ```html
 <!doctype html>
@@ -59,7 +59,7 @@ export const component = {
 
 Inside `start()`, the component renders into `this.element`. Configuration values such as `name` in the Hello example below are available on the instance as `this.name`. The framework handles reserved properties separately and resolves declarative dependencies before the instance starts.
 
-Example of a `hello` component:
+Example of the [🧩 Hello Component](https://github.com/ccmjs/hello):
 
 ```js
 export const component = {
@@ -97,7 +97,7 @@ The page displays `Hello Mika`.
 ccmjs offers the following services:
 
 * [[📦 Loading Resources]]: `ccm.load()`
-* [[🧩 Embedding Components]] covers `ccm.component()`, `ccm.instance()`, and `ccm.start()`. You can also embed a component directly in HTML with the `<ccm-app>` element.
+* [[🧩 Embedding Components]] covers `ccm.component()`, `ccm.instance()`, and `ccm.start()`.
 * [[🗄️ Data Management]]: `ccm.store()`, `ccm.get()`
 
 In addition, ccmjs also offers useful [[🧰 Helper Functions]] for component developers under `ccm.helper`.
