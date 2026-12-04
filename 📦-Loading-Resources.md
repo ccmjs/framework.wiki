@@ -6,13 +6,13 @@ Resource loading follows the same dependency model that is used for components a
 Examples:
 
 ```js
-const data = await ccm.load('data.json'); // {"foo":"bar"}
+const data = await ccm.load('./data.json'); // {"foo":"bar"}
 ```
 
 Load multiple resources:
 
 ```js
-const results = await ccm.load('data.json', 'hello.html'); // [{"foo":"bar"}, "Hello, world!"]
+const results = await ccm.load('./data.json', './hello.html'); // [{"foo":"bar"}, "Hello, world!"]
 ```
 
 # 🧾 Syntax
@@ -54,31 +54,31 @@ Example:
 
 ```js
 ccm.load(
-  'hello.html',     // Array Level 0: Parallel
+  './hello.html',     // Array Level 0: Parallel
   [
-    'style.css',    // Array Level 1: Sequential
-    'image.png',
+    './style.css',    // Array Level 1: Sequential
+    './image.png',
     [
-      'data.json',  // Array Level 2: Parallel
-      'script.js'
+      './data.json',  // Array Level 2: Parallel
+      './script.js'
     ],
-    'logo.gif'
+    './logo.gif'
   ],
-  'picture.jpg'
+  './picture.jpg'
 );
 ```
 
 The example loads the resources in the following timeline:
 
-Resource      | Timeline
---------------|-------------------------
-`hello.html`  | ******------------------
-`style.css`   | ******------------------
-`image.png`   | ------******------------
-`data.json`   | ------------******------
-`script.js`   | ------------******------
-`logo.gif`    | ------------------******
-`picture.jpg` | ******------------------
+Resource        | Timeline
+----------------|-------------------------
+`./hello.html`  | ******------------------
+`./style.css`   | ******------------------
+`./image.png`   | ------******------------
+`./data.json`   | ------------******------
+`./script.js`   | ------------******------
+`./logo.gif`    | ------------------******
+`./picture.jpg` | ******------------------
 
 # 🧩 Resource Objects
 
@@ -87,7 +87,7 @@ Instead of a string, a resource may also be passed as an object.
 Example:
 
 ```js
-ccm.load({ url: 'script.js', type: 'module' });
+ccm.load({ url: './script.js', type: 'module' });
 ```
 
 Configurable Properties:
@@ -112,7 +112,7 @@ const host = document.createElement('div');
 const root = host.attachShadow({ mode: 'open' });
 
 ccm.load({
-  url: 'styles.css',
+  url: './styles.css',
   context: root      // the <link> element will be appended here
 });
 ```
@@ -120,10 +120,10 @@ ccm.load({
 If a ccmjs instance is passed as `context`, the resource is automatically loaded into the instance’s Shadow DOM root.
 
 ```js
-const instance = await ccm.instance( 'ccm.quiz.js' );
+const instance = await ccm.instance( './ccm.quiz.mjs' );
 
 ccm.load({
-  url: 'styles.css',
+  url: './styles.css',
   context: instance
 });
 ```
@@ -138,34 +138,33 @@ All common web image formats are supported, including PNG, JPEG, SVG, WebP, and 
 
 `ccm.load()` supports loading CSS and JavaScript files with [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity).
 
-Example:
+This example assumes that `./script.js` is an empty file (0 bytes). Even a single newline changes its SHA-384 hash.
 
 ```js
 ccm.load({
-  url: 'script.js',
+  url: './script.js',
   attr: {
-    integrity: 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=',
+    integrity: 'sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb',
     crossorigin: 'anonymous'
   }
 });
 ```
 
-The `<head>` then contains:
+To load `./script.js`, `ccm.load()` adds the following `<script>` element to the document head.
 
 ```html
-<script src="script.js"
-        integrity="sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU="
+<script src="./script.js"
+        integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb"
         crossorigin="anonymous"></script>
 ```
 
-`ccm.load()` also supports SRI when loading JavaScript modules:
+`ccm.load()` also supports SRI for JavaScript modules. Here, `./module.mjs` is also empty (0 bytes), so its SHA-384 hash is the same as for `./script.js`.
 
 ```js
-const exports = await ccm.load({
-  url: 'script.js',
-  type: 'module',
+await ccm.load({
+  url: './module.mjs',
   attr: {
-    integrity: 'sha384-HUXdHqTt4miSLn4X4gaWsM8XlJuzTYeaIeI23MDnpjnUW2vRxWiDnG4XZBM49Vs9',
+    integrity: 'sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb',
     crossorigin: 'anonymous'
   }
 });
@@ -182,15 +181,15 @@ This is done by appending one or more hash fragments (`#`) to the module URL.
 Example:
 
 ```js
-const data = await ccm.load('module.mjs#data');
+const data = await ccm.load('./module.mjs#data');
 ```
 
-Note: When loading specific module exports (e.g. `module.mjs#data`), the browser still downloads the entire module file. The export selection happens client-side after the module has been imported. This mechanism improves dependency clarity and configuration expressiveness, but it does not reduce the network transfer size.
+Note: When loading specific module exports (e.g. `./module.mjs#data`), the browser still downloads the entire module file. The export selection happens client-side after the module has been imported. This mechanism improves dependency clarity and configuration expressiveness, but it does not reduce the network transfer size.
 
 You can also access nested properties using dot notation:
 
 ```js
-const value = await ccm.load('module.mjs#data.foo');
+const value = await ccm.load('./module.mjs#data.foo');
 ```
 
 This returns the property `foo` of the exported object `data`.
@@ -198,7 +197,7 @@ This returns the property `foo` of the exported object `data`.
 Multiple exports can be requested by adding additional hash fragments:
 
 ```js
-const result = await ccm.load('module.mjs#data#name');
+const result = await ccm.load('./module.mjs#data#name');
 ```
 
 Result:
@@ -258,7 +257,7 @@ When the resource type is `'xml'` (either detected from the file extension or se
 Example:
 
 ```js
-const xml = await ccm.load( 'config.xml' );
+const xml = await ccm.load( './config.xml' );
 
 console.log( xml instanceof Document );   // true
 console.log( xml.querySelector('title')?.textContent );
