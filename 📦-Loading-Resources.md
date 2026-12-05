@@ -1,5 +1,5 @@
-In ccmjs, resources are treated as declarative dependencies that are resolved at runtime.
-Resource loading follows the same dependency model that is used for components and datasets.
+In ccmjs, resources are treated as [declarative dependencies](Home#-declarative-dependencies) that are resolved at runtime.
+Resource loading follows the same dependency model that is used for [components](🧩-Embedding-Components) and [ datasets](🗄️-Data-Management).
 
 `ccm.load()` is the low-level service that powers this mechanism and can also be used directly.
 
@@ -23,8 +23,8 @@ ccm.load( ...resources ) → Promise<any>
 
 Parameters:
 
-* `...resources` — One or more resources to load (URLs or resource objects).  
-Resources can be provided individually or nested in arrays to control parallel and sequential loading.
+* `...resources` — One or more resources to load (URLs or [resource objects](#-resource-objects)).  
+Resources can be provided individually or nested in arrays to control [parallel and sequential loading](#-parallelsequential-loading).
 
 Returns:
 
@@ -35,13 +35,14 @@ A Promise that
 
 # ⚠️ Error Handling
 
-If at least one resource fails, the Promise is rejected — but all resources are still attempted to be loaded.
-This means:
+If a resource fails, `ccm.load()` continues loading the remaining resources, including later entries in a sequential group. Once all loads have finished, the promise rejects.
 
-* Successful resources appear normally in the result array.
-* Failed resources appear at their corresponding index as an Error object.
-* The Promise rejects with the entire result array, allowing detailed inspection.
-* The order of results always matches the order of the input resources.
+* **Single URL or resource object** — `catch` receives the `Error` directly.
+* **Multiple arguments or an array** — `catch` receives the collected results, with successful values and an `Error` for each failed resource. Nested groups keep their results together.
+
+Within each group, results appear in the order the resources were specified. A resource that returns `null` keeps its position in the result array, even if another resource fails.
+
+For stylesheet, image, and classic script load failures, `error.message` includes the resource URL and `error.cause` holds the original browser event. If an HTTP data request returns an error status, `error.status` contains the HTTP status code.
 
 # 🔀 Parallel/Sequential Loading
 
@@ -96,9 +97,11 @@ Property | Type    | Description | Applies to resource types
 ---------|---------|-------------|--------------------------
 url      | string  | Required. URL of the resource. |
 type     | string  | Explicit resource type (`'css'`, `'image'`, `'js'`, `'module'`, `'json'`, `'xml'`). If omitted, the type is inferred from the file extension. Unknown extensions default to `'json'`. |
-context  | Element | DOM context into which the resource will be loaded (default: `<head>`). | css, js
-attr     | object  | HTML attributes to apply to the generated `<link>`/`<script>` tag. | css, js
-params   | object  | HTTP GET/POST parameters to send. | json
+context  | `Element`, `ShadowRoot`, or ccmjs instance | Where to insert the stylesheet or script. Defaults to `document.head`. For a ccmjs instance, the framework uses its shadow root, or its host element if Shadow DOM is disabled. | css, js
+attr     | object | HTML attributes for the generated `<link>` or `<script>` element. For modules, `attr.integrity` specifies the hash used to verify the module source. | css, js, module (`integrity` only)
+params   | object | Request parameters. With `method: 'POST'`, they are sent as a JSON body. Otherwise, they are appended to the URL as query parameters. | json, xml
+method   | string | HTTP request method. Defaults to `'GET'`. Use `'POST'` to send `params` in the request body. | json, xml
+headers  | `HeadersInit` | Request headers, for example `{ 'Accept': 'application/json' }`. When sending `params` as a JSON body, ccmjs sets `Content-Type` to `application/json` unless you supply it. | json, xml
 
 # 🌑 Shadow DOM Support
 
@@ -110,19 +113,21 @@ Example:
 ```js
 const host = document.createElement('div');
 const root = host.attachShadow({ mode: 'open' });
+document.body.append(host);
 
-ccm.load({
+await ccm.load({
   url: './styles.css',
-  context: root      // the <link> element will be appended here
+  context: root        // the <link> element will be appended here
 });
 ```
 
-If a ccmjs instance is passed as `context`, the resource is automatically loaded into the instance’s Shadow DOM root.
+With `context: instance`, `ccm.load()` appends the stylesheet’s `<link>` element to the instance’s shadow root by default. If the instance was created with `root: false`, it appends the link to the host element (`instance.host`).
 
 ```js
 const instance = await ccm.instance( './ccm.quiz.mjs' );
+document.body.append(instance.host);
 
-ccm.load({
+await ccm.load({
   url: './styles.css',
   context: instance
 });
@@ -164,14 +169,12 @@ To load `./script.js`, `ccm.load()` adds the following `<script>` element to the
 await ccm.load({
   url: './module.mjs',
   attr: {
-    integrity: 'sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb',
-    crossorigin: 'anonymous'
+    integrity: 'sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb'
   }
 });
 ```
 
-Behind the scenes, module files are first fetched and verified against the SRI hash.
-Only if the hash matches, the verified source code is executed as a module (via a Blob URL), without a second network request.
+`ccm.load()` fetches the module once, verifies its hash, and imports the verified source from a Blob URL. The browser uses that Blob URL as the module’s base URL. It has no directory against which the browser can resolve a relative import such as `import './helper.mjs'`.
 
 # 📦 Loading Module Exports
 
