@@ -229,7 +229,7 @@ In ccmjs, dependencies are not limited to resources, components, or data — fun
 
 When loading data, `ccm.load()` internally calls the browser’s [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
 The value of `resource.url` becomes the fetch URL, and the remaining fields of the resource object are passed to `fetch()` as the `init` object.
-The returned value depends on the response content type and is automatically parsed as JSON when possible.
+For a successful response, `ccm.load()` reads the body as text and attempts to parse it as JSON regardless of the response’s `Content-Type` header. If parsing succeeds, the promise resolves with the parsed value, including `null`. If parsing fails, it resolves with the original text.
 
 Example transformation:
 
@@ -266,7 +266,7 @@ console.log( xml instanceof Document );   // true
 console.log( xml.querySelector('title')?.textContent );
 ```
 
-`ccm.load()` uses `fetch()` internally, reads the response as text, and parses it via the browser’s XML parser ([DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser)). The resulting Document behaves like any other XML DOM document: elements can be queried, modified, and traversed.
+`ccm.load()` reads the response as text and passes it to the browser’s XML parser. If the request succeeds but the XML is malformed, the promise still resolves with a `Document` containing a `<parsererror>` element. You can check for it with `xml.querySelector('parsererror')`. [DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser)
 
 # ⚖️ Differentiation
 
