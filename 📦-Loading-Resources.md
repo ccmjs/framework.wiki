@@ -97,13 +97,13 @@ Property | Type    | Description | Applies to resource types
 ---------|---------|-------------|--------------------------
 `url` | `string` | Required. URL of the resource. | All resource types
 `type` | `string` | Explicit resource type (`'css'`, `'image'`, `'js'`, `'module'`, `'json'`, `'xml'`). If omitted, the type is inferred from the file extension. Unknown extensions default to `'json'`. | All resource types
-`context` | `Element`, `ShadowRoot`, or `ccmjs instance` | Where to insert the stylesheet or script. Defaults to `document.head`. For a `ccmjs instance`, the framework uses its shadow root, or its host element if Shadow DOM is disabled. | `css`, `js`
-`attr` | `object` | HTML attributes for the generated `<link>` or `<script>` element. For modules, `attr.integrity` specifies the hash used to verify the module source. | `css` and `js` (HTML attributes), `module` (`attr.integrity` only)
+`context` | [`Element`](https://developer.mozilla.org/en-US/docs/Web/API/Element), [`ShadowRoot`](https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot), or [`ccmjs instance`](🧩-Embedding-Components#return-value-1) | Where to insert the stylesheet or script. Defaults to `document.head`. For a `ccmjs instance`, the framework uses its shadow root, or its host element if Shadow DOM is disabled. | `css`, `js`
+`attr` | `object` | HTML attributes for the generated `<link>` or `<script>` element. For modules, [`attr.integrity`](#-loading-with-sri) specifies the hash used to verify the module source. | `css` and `js` (HTML attributes), `module` ([`attr.integrity`](#-loading-with-sri) only)
 `params` | `object` | Request parameters. With `method: 'POST'`, they are sent as a JSON body. Otherwise, they are appended to the URL as query parameters. | `json`, `xml`
 `method` | `string` | HTTP request method. Defaults to `'GET'`. Use `'POST'` to send `params` in the request body. | `json`, `xml`
-`headers` | `HeadersInit` | Request headers, for example `{ 'Accept': 'application/json' }`. When sending `params` as a JSON body, ccmjs sets `Content-Type` to `application/json` unless you supply it. | `json`, `xml`
+`headers` | [`HeadersInit`](https://developer.mozilla.org/en-US/docs/Web/API/Headers/Headers#parameters) | Request headers, for example `{ 'Accept': 'application/json' }`. When sending `params` as a JSON body, ccmjs sets `Content-Type` to `application/json` unless you supply it. | `json`, `xml`
 
-For `json` and `xml` resources, you can also use standard Fetch options such as `body`, `signal`, `credentials`, and `cache`. If you supply both `body` and `params` with `method: 'POST'`, ccmjs uses `params` to build the request body.
+For `json` and `xml` resources, you can also use [standard Fetch options](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit) such as `body`, `signal`, `credentials`, and `cache`. If you supply both `body` and `params` with `method: 'POST'`, ccmjs uses `params` to build the request body.
 
 # 🌑 Shadow DOM Support
 
