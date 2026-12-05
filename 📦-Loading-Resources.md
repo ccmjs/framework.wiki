@@ -40,7 +40,7 @@ If a resource fails, `ccm.load()` continues loading the remaining resources, inc
 * **Single URL or resource object** — `catch` receives the `Error` directly.
 * **Multiple arguments or an array** — `catch` receives the collected results, with successful values and an `Error` for each failed resource. Nested groups keep their results together.
 
-Within each group, results appear in the order the resources were specified. A resource that returns `null` keeps its position in the result array, even if another resource fails.
+Within each group, results appear in the order the resources were specified. A `null` result keeps its position in the array. If a module loads successfully but the requested export is missing, its entry is `undefined`. Both values keep their positions even if another resource fails.
 
 For stylesheet, image, and classic script load failures, `error.message` includes the resource URL and `error.cause` holds the original browser event. If an HTTP data request returns an error status, `error.status` contains the HTTP status code.
 
@@ -184,15 +184,15 @@ This is done by appending one or more hash fragments (`#`) to the module URL.
 Example:
 
 ```js
-const data = await ccm.load('./module.mjs#data');
+const data = await ccm.load('./profile.mjs#data');
 ```
 
-Note: When loading specific module exports (e.g. `./module.mjs#data`), the browser still downloads the entire module file. The export selection happens client-side after the module has been imported. This mechanism improves dependency clarity and configuration expressiveness, but it does not reduce the network transfer size.
+Note: When loading specific module exports (e.g. `./profile.mjs#data`), the browser still downloads the entire module file. The export selection happens client-side after the module has been imported. This mechanism improves dependency clarity and configuration expressiveness, but it does not reduce the network transfer size.
 
 You can also access nested properties using dot notation:
 
 ```js
-const value = await ccm.load('./module.mjs#data.foo');
+const value = await ccm.load('./profile.mjs#data.foo');
 ```
 
 This returns the property `foo` of the exported object `data`.
@@ -200,7 +200,7 @@ This returns the property `foo` of the exported object `data`.
 Multiple exports can be requested by adding additional hash fragments:
 
 ```js
-const result = await ccm.load('./module.mjs#data#name');
+const result = await ccm.load('./profile.mjs#data#name');
 ```
 
 Result:
