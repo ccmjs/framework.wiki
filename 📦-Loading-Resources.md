@@ -270,8 +270,11 @@ console.log( xml.querySelector('title')?.textContent );
 
 # ⚖️ Differentiation
 
-Unlike `fetch()`, `ccm.load()`
-- integrates directly into CCM’s declarative dependency system,
-- supports structured parallel/sequential resolution,
-- automatically injects resources into DOM or Shadow DOM contexts,
-- and provides built-in support for SRI, and XML parsing.
+`fetch()` supports Subresource Integrity (SRI) through its `integrity` option and returns a `Response`. With `ccm.load()`, a single call can verify a module against its expected hash, import it, and return a named export.
+
+```js
+// integrity is the expected SRI hash of the entire settings.mjs file.
+const theme = await ccm.load({ url: './settings.mjs#theme', attr: { integrity } });
+```
+
+`ccm.load()` also integrates with ccmjs declarative dependencies, loads groups of resources in parallel or in sequence, inserts stylesheets and scripts into a document or shadow root, and parses XML into a `Document`.
