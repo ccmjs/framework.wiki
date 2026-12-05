@@ -216,11 +216,11 @@ This mechanism is particularly useful for declaring dependencies on specific fun
 
 ```js
 {
-  mapper: [ "ccm.load", "./mapper.mjs#json2json" ]
+  transform: [ "ccm.load", "./mapper.mjs#json2json" ]
 }
 ```
 
-The property `mapper` will contain the exported function `json2json`.
+When ccmjs resolves this configuration, the exported function `json2json` becomes available to the component instance as `this.transform`.
 This enables **fine-grained declarative dependencies** inside ccmjs configurations.
 
 In ccmjs, dependencies are not limited to resources, components, or data — functions can also be injected declaratively.
