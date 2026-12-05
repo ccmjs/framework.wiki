@@ -1,5 +1,5 @@
 In ccmjs, resources are treated as [declarative dependencies](Home#-declarative-dependencies) that are resolved at runtime.
-Resource loading follows the same dependency model that is used for [components](🧩-Embedding-Components) and [ datasets](🗄️-Data-Management).
+Resource loading follows the same dependency model that is used for [components](🧩-Embedding-Components) and [datasets](🗄️-Data-Management).
 
 `ccm.load()` is the low-level service that powers this mechanism and can also be used directly.
 
